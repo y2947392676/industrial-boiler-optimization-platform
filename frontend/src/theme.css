@@ -1,0 +1,70 @@
+/*
+  统一视觉 token（Claude，2026-10-11）。本文件最后引入，作为颜色、字体与状态色的唯一来源。
+  规则：颜色只表达“可点击”（--accent）和“状态”（--ok/--warn/--alarm/--idle），其余为中性石墨灰。
+  图表：实测 = --series-measured 实线；需求/设定/预测 = --series-target 虚线；对照 PI/基线 = --series-reference 虚线。
+  说明见 docs/research/2026-10-11/claude-frontend-redesign/改动说明.md
+*/
+:root{
+  --font-sans:'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Noto Sans SC',system-ui,sans-serif;
+  --font-mono:'Cascadia Mono',Consolas,'SFMono-Regular',ui-monospace,'Microsoft YaHei UI',monospace;
+
+  --bg:#151619;
+  --surface-inset:#1b1d20;
+  --panel:#202225;
+  --surface-raised:#2a2c30;
+  --border:#373a3e;
+  --text-primary:#eceef0;
+  --text-secondary:#c2c6cb;
+  --muted:#a9aeb5;
+
+  --accent:#6fa8ff;
+  --accent-strong:#2f74e0;
+  --accent-soft:#22324a;
+  --cyan:var(--accent);
+  --focus:#a9caff;
+
+  --ok:#3dbe8b;
+  --warn:#f0a43a;
+  --alarm:#f2655a;
+  --idle:#80868e;
+
+  /* 字号档位（Claude，2026-10-24 精修）：12 只用于图表刻度与极小徽标，次要文字与说明 13，正文 14。 */
+  --fs-caption:12px;
+  --fs-meta:13px;
+  --fs-body:14px;
+
+  --series-measured:#e6e8eb;
+  --series-target:#6fa8ff;
+  --series-reference:#8a919a;
+}
+html,body{background:var(--bg);color:var(--text-primary)}
+body,button,input,select,textarea{font-family:var(--font-sans)}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* 浏览器默认把 <small> 缩小一档，12px 父级会变成 10px；这里设底线，组件里显式指定的字号仍然优先。 */
+small{font-size:max(var(--fs-caption),.83em)}
+/* 数字统一等宽排列，回放时不左右抖动。 */
+b,strong,dd,td,output,[class*=value],[class*=number],[class*=kpi]{font-variant-numeric:tabular-nums}
+
+/* 数据性质只在顶栏显示一次（取代侧栏底部、页面内的重复徽标）。中性色，不用琥珀色，以免被读成告警。 */
+.enterprise-shell .environment-chip{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:min(420px,38vw);background:var(--surface-raised);border:1px solid var(--border);border-radius:6px;color:var(--text-secondary);font-size:13px;padding:6px 10px;margin-right:4px}
+.enterprise-shell .environment-chip>span:first-child{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--idle)}
+.enterprise-shell .environment-chip>.environment-chip-text{display:block;width:auto;height:auto;background:none;border-radius:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){.enterprise-shell .environment-chip{display:inline-flex;max-width:34vw;font-size:var(--fs-meta);padding:5px 8px}}
+@media(max-width:420px){.enterprise-shell .environment-chip{max-width:26vw}}
+/* 手机顶栏（2026-10-24 精修）：数据性质必须完整可读。省掉面包屑页名（页面标题已说明），标签占剩余宽度并换行，不截断。 */
+@media(max-width:520px){
+ .enterprise-shell .header-page{display:none}
+ .enterprise-shell .header-actions{flex:1 1 auto;min-width:0;justify-content:flex-end}
+ .enterprise-shell .environment-chip{flex:1 1 auto;max-width:none;align-items:flex-start;padding:4px 7px}
+ .enterprise-shell .environment-chip>span:first-child{margin-top:5px}
+ .enterprise-shell .environment-chip>.environment-chip-text{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3;font-size:var(--fs-caption)}
+}
+
+/* 浮动运维助手按钮（52px，右下 16px）占用的区域：桌面留右侧边距，所有宽度留底部空间，按钮不压住页面内容。 */
+.has-agent-launcher .enterprise-shell .console-main{padding-bottom:88px}
+@media(min-width:901px){.has-agent-launcher .enterprise-shell .console-main{padding-right:84px}}
+
+/* 标题旁的 ⓘ 说明（InfoHint）：与标题同一行，展开的文字换到下一行占满宽度。 */
+.info-hint-row{display:flex;flex-wrap:wrap;align-items:center;column-gap:2px;min-width:0}
+:root .info-hint-row>.info-hint{display:contents}
+:root .info-hint-row .info-hint-text{flex-basis:100%}

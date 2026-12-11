@@ -1,0 +1,34 @@
+{
+ "kind": "hotwater",
+ "blender": "5.2.2 LTS",
+ "pipes": 25,
+ "triangles": 36008,
+ "outputs": {
+  "frontend/src/v2/assets/plant-v3/hotwater/plant-scene.glb": {
+   "bytes": 1387980,
+   "sha256": "a34a1720bed5793211012811a653743abf8a633fe3aa5be1019f395e9399f56e"
+  },
+  "frontend/src/v2/assets/plant-v3/hotwater/pipes.json": {
+   "bytes": 7233,
+   "sha256": "8d5d9f6030692a67611cf55503eecf76071598302ae6a9a457760d2ae2708ded"
+  },
+  "frontend/src/v2/assets/plant-v3/hotwater/anchors.json": {
+   "bytes": 6506,
+   "sha256": "38c327aff6d4f181ae431676be95ad59e2c9c7227fb2c24707943304022de208"
+  },
+  "assets/plant/v3/hotwater/hotwater.blend": {
+   "bytes": 390731,
+   "sha256": "9d5a4143f429e61a9774413365101d85b41840c92bd56ea45e1921e222016fce"
+  },
+  "assets/plant/v3/hotwater/textures/ground.png": {
+   "bytes": 2000206,
+   "sha256": "68a60500e22907b76caed579183ddabb10efde9c7a449b8dae6981e6d1c533d9"
+  }
+ },
+ "sources": [
+  "Dryad metadata.csv tag 305: Raypak XTherm 1505A x2",
+  "Raypak 6200.11 p.4",
+  "Raypak 8652"
+ ],
+ "note": "Two real Raypak XTherm 1505A boilers (Dryad metadata) in a reference high-bay plant hall; hall, pumps, manifolds and other equipment are a reference arrangement."
+}

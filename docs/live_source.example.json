@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source": {
+    "key": "factory-gateway",
+    "name": "待接入的工厂采集网关",
+    "nature": "live",
+    "description": "接口配置示例；建立来源不代表已经连接现场设备。",
+    "metadata": {"connection_status": "not_connected", "timezone": "UTC", "example_only": true}
+  },
+  "assets": [{"key": "boiler-01", "name": "现场锅炉 01", "kind": "boiler"}],
+  "points": [{"key": "steam-pressure", "asset_key": "boiler-01", "name": "蒸汽压力", "unit": "bar(a)", "description": "仅为配置示例。投用前按设备核实测点、绝压/表压、单位和范围。"}]
+}

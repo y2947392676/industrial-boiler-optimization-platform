@@ -1,0 +1,134 @@
+/*
+  Redesigned operator UI (2026-10-24). Control-room dark grey after ISA-101 practice:
+  neutral grey for structure and equipment; colour only for alarm priority and focus.
+  Every colour and size comes from these tokens; components never hard-code colours.
+*/
+:root {
+  --bg: #1a1b1d;
+  --surface: #222326;
+  --surface-2: #2a2b2f;
+  --surface-3: #323439;
+  --line: #36383c;
+  --line-strong: #4a4d53;
+  --text: #e8e9ea;
+  --text-2: #babcbf;
+  --muted: #94979c;
+  --accent: #7fa8de;
+  --accent-strong: #3d6fb3;
+  --accent-soft: #24324a;
+  --focus: #a9c8f3;
+  --alarm-high: #f0675f;    /* 2026-12-09: was #e5534b, 4.2:1 on --surface; now >=4.5:1 on bg/surface */
+  --alarm-high-soft: #3a2223;
+  --alarm-medium: #ee8a35;
+  --alarm-medium-soft: #3a2a1c;
+  --alarm-low: #e3c14e;
+  --alarm-low-soft: #35301b;
+  --stale: #878a90;         /* was #7d8086 (4.4:1) */
+  --text-strong: #ffffff;
+  --ok: #6be3a6;            /* normal / running state on the data wall (always paired with text) */
+  --tour: #e9ae65;          /* process tour and selected step (not an alarm colour) */
+
+  /* Data wall (overview side panels and 3D overlays, 2026-12-09): one blue family, alpha steps for lines and fills. */
+  --wall-rgb: 88 176 255;
+  --wall-blue: #3aa0ff;
+  --wall-title: #e6f3ff;
+  --wall-text: #9db4cc;
+  --wall-value: #8fdcff;
+  --wall-line: rgb(var(--wall-rgb) / .3);
+  --wall-line-weak: rgb(var(--wall-rgb) / .16);
+  --wall-fill: rgb(var(--wall-rgb) / .12);
+  --wall-fill-strong: rgb(var(--wall-rgb) / .22);
+  --wall-glow: rgb(var(--wall-rgb) / .45);
+  --wall-panel: linear-gradient(180deg, rgba(10, 24, 44, .92), rgba(7, 15, 28, .88));
+  --stage-ground: #2e3034;  /* ground plane in the 3D scenes */
+  --halo: #111214;          /* dark outline behind pointer lines */
+  --scrim: rgba(0, 0, 0, .55);
+  --accent-hover: #4a7cc0;
+  --ok-text: #4caf7d;       /* "passed / diagnosed" on knowledge pages */
+  /* Media swatches of the earlier 3D scenes (must match their scene colours). */
+  --media-air: #dfe6ee;
+  --media-water: #a9c8f3;
+  --media-supply: #d2503e;
+  --media-return: #4f86d6;
+  /* Chart series (ECharts draws on canvas, so pages read these through chart-colors.ts). */
+  --series-main: #e6e8eb;   /* measured / actual / chosen */
+  --series-model: #7fa8de;  /* model, prediction, PI baseline */
+  --series-ref: #94979c;    /* setpoint, demand, adjusted baseline */
+  --series-band: #5d7493;   /* forecast band, upper/lower limits */
+  --series-alt: #e3a64a;    /* third method (grey-box MPC) */
+  --series-faded: #7d8187;
+  --series-actual: #9aa3ad; /* actual values after the forecast origin */  /* clean / other points */
+  --series-event: #ee8a35;  /* event marker, trigger, origin */
+  --stage-bg: #2a2c30;      /* behind the 3D scenes (matches scene.background) */
+  --fire-from: #ff7a2f;
+  --fire-to: #ffc46b;
+  --overlay: rgba(18, 20, 24, .9);
+  --overlay-weak: rgba(10, 14, 20, .72);
+  --shadow: 0 4px 16px rgba(0, 0, 0, .3);
+  --hairline: rgba(255, 255, 255, .12);   /* thin light border on dark glass */
+  --hairline-weak: rgba(255, 255, 255, .06);
+  --shadow-side: -8px 0 24px rgba(0, 0, 0, .4);
+  --shadow-lg: 0 6px 24px rgba(0, 0, 0, .45);
+
+  --fs-tiny: 11px;
+  --fs-caption: 12px;
+  --fs-meta: 13px;
+  --fs-body: 14px;
+  --fs-h3: 16px;
+  --fs-h2: 19px;
+  --fs-h1: 23px;
+  --fs-lead: 20px;
+  --fs-value-sm: 22px;
+  --fs-value: 26px;
+
+  --font: 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, 'SFMono-Regular', ui-monospace, monospace;
+
+  --radius-sm: 3px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+  --header-h: 56px;
+  --nav-w: 216px;
+  --drawer-w: 440px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: var(--fs-body)/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: var(--fs-h1); font-weight: 600; letter-spacing: -.2px; }
+h2 { font-size: var(--fs-h2); font-weight: 600; }
+h3 { font-size: var(--fs-h3); font-weight: 600; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.meta { font-size: var(--fs-meta); color: var(--text-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 6px 12px;
+  border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--surface-2); cursor: pointer; font-size: var(--fs-body); }
+.btn:hover { background: var(--surface-3); }
+.btn.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--text-strong); }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.ghost { background: transparent; border-color: transparent; }
+.btn.ghost:hover { background: var(--surface-2); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.panel-head > * { min-width: 0; }
+.panel-body { padding: 14px 16px; }
+
+select.field, input.field { min-height: 36px; padding: 6px 10px; border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); }
+/* Web Interface Guidelines (2026-12-09): no double-tap zoom delay on controls; native select options readable in Windows dark mode. */
+button, a, select, summary, [role='button'] { touch-action: manipulation; }
+select.field option { background: var(--surface); color: var(--text); }
+
+@media (max-width: 900px) {
+  .btn { min-height: 44px; }
+  select.field, input.field { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

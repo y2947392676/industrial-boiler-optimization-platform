@@ -1,0 +1,9 @@
+Django>=5.2.18,<5.3
+mysqlclient>=2.2.7,<3
+waitress==3.0.2
+numpy>=2.2,<3
+scipy>=1.15,<2
+scikit-learn>=1.6,<2
+joblib>=1.4,<2
+matplotlib>=3.11,<4
+iapws==1.5.4

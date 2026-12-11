@@ -1,0 +1,178 @@
+{
+  "plan_id": "evaluation-v1",
+  "seed": 20261019,
+  "description": "Historical replay; fixed 21 synthetic faults. Do not retune after viewing detection results.",
+  "faults": [
+    {
+      "id": "E1",
+      "type": "noise",
+      "point_key": "steam_flow",
+      "offset": 300,
+      "length": 36,
+      "magnitude_sigma": 4
+    },
+    {
+      "id": "E2",
+      "type": "oscillation",
+      "point_key": "steam_pressure",
+      "offset": 600,
+      "length": 36,
+      "magnitude_sigma": 5,
+      "period": 6
+    },
+    {
+      "id": "E3",
+      "type": "spike_train",
+      "point_key": "steam_temperature_c",
+      "offset": 900,
+      "length": 24,
+      "magnitude_sigma": 8
+    },
+    {
+      "id": "E4",
+      "type": "step",
+      "point_key": "steam_flow",
+      "offset": 1200,
+      "length": 120,
+      "magnitude_sigma": 8
+    },
+    {
+      "id": "E5",
+      "type": "drift",
+      "point_key": "steam_pressure",
+      "offset": 1500,
+      "length": 240,
+      "magnitude_sigma": 10
+    },
+    {
+      "id": "E6",
+      "type": "freeze",
+      "point_key": "steam_temperature_c",
+      "offset": 1800,
+      "length": 60,
+      "magnitude_sigma": 0
+    },
+    {
+      "id": "E7",
+      "type": "dropout",
+      "point_key": "steam_flow",
+      "offset": 2100,
+      "length": 12,
+      "magnitude_sigma": 0
+    },
+    {
+      "id": "E8",
+      "type": "noise",
+      "point_key": "steam_pressure",
+      "offset": 2400,
+      "length": 36,
+      "magnitude_sigma": 4
+    },
+    {
+      "id": "E9",
+      "type": "oscillation",
+      "point_key": "steam_temperature_c",
+      "offset": 2700,
+      "length": 36,
+      "magnitude_sigma": 5,
+      "period": 6
+    },
+    {
+      "id": "E10",
+      "type": "spike_train",
+      "point_key": "steam_flow",
+      "offset": 3000,
+      "length": 24,
+      "magnitude_sigma": 8
+    },
+    {
+      "id": "E11",
+      "type": "step",
+      "point_key": "steam_pressure",
+      "offset": 3300,
+      "length": 120,
+      "magnitude_sigma": 8
+    },
+    {
+      "id": "E12",
+      "type": "drift",
+      "point_key": "steam_temperature_c",
+      "offset": 3600,
+      "length": 240,
+      "magnitude_sigma": 10
+    },
+    {
+      "id": "E13",
+      "type": "freeze",
+      "point_key": "steam_flow",
+      "offset": 3900,
+      "length": 60,
+      "magnitude_sigma": 0
+    },
+    {
+      "id": "E14",
+      "type": "dropout",
+      "point_key": "steam_pressure",
+      "offset": 4200,
+      "length": 12,
+      "magnitude_sigma": 0
+    },
+    {
+      "id": "E15",
+      "type": "noise",
+      "point_key": "steam_temperature_c",
+      "offset": 4500,
+      "length": 36,
+      "magnitude_sigma": 4
+    },
+    {
+      "id": "E16",
+      "type": "oscillation",
+      "point_key": "steam_flow",
+      "offset": 4800,
+      "length": 36,
+      "magnitude_sigma": 5,
+      "period": 6
+    },
+    {
+      "id": "E17",
+      "type": "spike_train",
+      "point_key": "steam_pressure",
+      "offset": 5100,
+      "length": 24,
+      "magnitude_sigma": 8
+    },
+    {
+      "id": "E18",
+      "type": "step",
+      "point_key": "steam_temperature_c",
+      "offset": 5400,
+      "length": 120,
+      "magnitude_sigma": 8
+    },
+    {
+      "id": "E19",
+      "type": "drift",
+      "point_key": "steam_flow",
+      "offset": 5700,
+      "length": 240,
+      "magnitude_sigma": 10
+    },
+    {
+      "id": "E20",
+      "type": "freeze",
+      "point_key": "steam_pressure",
+      "offset": 6000,
+      "length": 60,
+      "magnitude_sigma": 0
+    },
+    {
+      "id": "E21",
+      "type": "dropout",
+      "point_key": "steam_temperature_c",
+      "offset": 6300,
+      "length": 12,
+      "magnitude_sigma": 0
+    }
+  ]
+}

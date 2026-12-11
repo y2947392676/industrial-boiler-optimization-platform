@@ -1,0 +1,65 @@
+// Read-only browser regressions. Faults and historical records are local route fixtures.
+const {chromium}=require('C:/Users/hywu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const url='http://127.0.0.1:8000',out=path.resolve(__dirname,'../tmp/second-review-2026-10-04/data');
+fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+ const report={passed:false,checks:[],browserErrors:[]},check=(name,value)=>{assert.ok(value,name);report.checks.push(name)};
+ try{
+  const page=await browser.newPage({viewport:{width:1536,height:960},reducedMotion:'reduce'});
+  await page.addInitScript(()=>localStorage.setItem('steamlab-language','zh'));
+  await page.route('**/*',route=>route.request().url().startsWith(url)&&['GET','HEAD'].includes(route.request().method())?route.continue():route.abort());
+  page.on('pageerror',error=>report.browserErrors.push(error.message));
+  const bootPromise=page.waitForResponse(r=>r.url().endsWith('/api/bootstrap/'));
+  await page.goto(url+'/legacy/',{waitUntil:'networkidle'});const boot=await(await bootPromise).json();
+  await page.locator('.nav-item').nth(1).click();
+  await page.locator('[data-loaded-interval]').waitFor();
+  check('Initial full source interval is explicit',(await page.locator('[data-loaded-interval]').innerText()).includes('#0–86399'));
+  await page.locator('.range-toolbar input').nth(0).fill('100');await page.locator('.range-toolbar input').nth(1).fill('160');
+  check('Edited interval is visibly pending',(await page.locator('[data-loaded-interval]').innerText()).includes('尚未应用'));
+  let failWindow=true;
+  await page.route('**/api/history/**',async route=>{const q=new URL(route.request().url()).searchParams;if(q.get('start_index')==='100'&&failWindow){failWindow=false;return route.fulfill({status:503,json:{error:'review fixture: temporary source failure'}})}return route.continue()});
+  await page.locator('.range-toolbar .primary-button').click();
+  await page.locator('[data-workspace="data"] .error-banner').waitFor();
+  check('Failed interval keeps old interval explicitly labelled',(await page.locator('[data-loaded-interval]').innerText()).includes('#0–86399'));
+  check('Failure states old records are retained',(await page.locator('.error-banner').innerText()).includes('上次成功载入'));
+  await page.screenshot({path:path.join(out,'interval-failure.png'),fullPage:true});
+  await page.locator('.error-banner button').click();
+  await page.waitForFunction(()=>document.querySelector('[data-loaded-interval]')?.textContent.includes('#100–160'));
+  check('Retry loads exact inclusive source rows',(await page.locator('.result-table tbody tr').first().innerText()).startsWith('100'));
+  check('Pending state clears after successful load',!await page.locator('.loaded-interval.pending').count());
+  await page.unroute('**/api/history/**');
+  let failSource=true;
+  await page.route('**/api/history/**',route=>{if(new URL(route.request().url()).searchParams.get('source')==='steamgen'&&failSource){failSource=false;return route.fulfill({status:503,json:{error:'review fixture: missing source'}})}return route.continue()});
+  await page.locator('.source-option').nth(1).click();await page.locator('.error-banner').waitFor();
+  check('Failed source switch never retains another source plot',await page.locator('[data-workspace="data"] .trend-chart').count()===0);
+  check('Failed source switch never retains another source provenance',await page.locator('.provenance').count()===0);
+  await page.locator('.error-banner button').click();await page.locator('[data-loaded-interval]').waitFor();
+  check('Failed source switch can recover by retry',(await page.locator('.source-option.selected').innerText()).includes('STEAMGEN'));
+  await page.unroute('**/api/history/**');
+  await page.route('**/api/history/**',route=>route.fulfill({json:{source:'demand',metadata:{units:{steam_klb_h:'klb/h'}},rows:[{time_s:0,steam_klb_h:10},{time_s:20,steam_klb_h:12}],row_indices:[0,4],window_start:0,window_end:4,total_rows:5,returned_rows:2,time_axis:{mode:'index',checked_rows:5,reason_codes:['invalid_or_missing_time']}}}));
+  await page.locator('.source-option').nth(2).click();await page.waitForFunction(()=>document.querySelector('[data-workspace="data"]')?.textContent.includes('包含显示抽样跳过的记录'));
+  check('Hidden source timestamp defects produce an explicit row-axis explanation',true);
+  await page.unroute('**/api/history/**');
+  const a=structuredClone(boot.simulation),b=structuredClone(boot.simulation);a.experiment_id='review-a';b.experiment_id='review-b';b.timesteps.pop();
+  const entries=[a,b].map(run=>({id:run.experiment_id,created_at:'2026-10-04T09:00:00Z',configuration:run.configuration,kpis:run.kpis,metadata:run.metadata}));
+  let failPair=true,mismatchPair=false;
+  await page.route('**/api/experiments/',route=>route.fulfill({json:{experiments:entries}}));
+  await page.route('**/api/experiments/review-*/',route=>{if(route.request().url().endsWith('review-b/')&&failPair){failPair=false;return route.fulfill({status:503,json:{error:'review fixture: read interrupted'}})}return route.fulfill({json:route.request().url().endsWith('review-a/')||mismatchPair?a:b})});
+  await page.locator('.nav-item').nth(5).click();await page.locator('input[type="checkbox"]').nth(0).check();await page.locator('input[type="checkbox"]').nth(1).check();
+  await page.locator('[data-workspace="experiments"] .error-banner').waitFor();await page.getByRole('button',{name:'重试比较',exact:true}).click();
+  await page.locator('.comparison-status').waitFor();
+  check('Comparison retry restores selected records',true);
+  check('Truncated saved trajectory cannot receive matching-condition status',await page.locator('.comparison-status.caution').count()===1);
+  check('Missing time-grid evidence is explained in Chinese',(await page.locator('.comparison-status').innerText()).includes('完整时间网格'));
+  await page.screenshot({path:path.join(out,'comparison-incomplete.png'),fullPage:true});
+  await page.locator('input[type="checkbox"]').nth(1).uncheck();mismatchPair=true;await page.locator('input[type="checkbox"]').nth(1).check();
+  await page.locator('[data-workspace="experiments"] .error-banner').waitFor();
+  check('Mismatched experiment IDs are rejected instead of misattributed',(await page.locator('.error-banner').innerText()).includes('所选记录不一致'));
+  check('Rejected experiment response does not leave a stale comparison',await page.locator('.comparison-status').count()===0);
+  mismatchPair=false;await page.getByRole('button',{name:'重试比较',exact:true}).click();await page.locator('.comparison-status').waitFor();
+  for(const locale of ['EN','RU']){await page.locator('.language-switch').getByRole('button',{name:locale,exact:true}).click();await page.setViewportSize({width:390,height:844});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));const size=await page.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth}));check(locale+' comparison fits mobile viewport',size.scroll<=size.w+2)}
+  check('No uncaught browser errors',report.browserErrors.length===0);report.passed=true;
+ }finally{fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(report,null,2));await browser.close();console.log(JSON.stringify(report,null,2))}
+})().catch(error=>{console.error(error);process.exitCode=1});

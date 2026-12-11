@@ -1,0 +1,2 @@
+# Runtime manifests validate the bytes of source and data files across platforms.
+* -text

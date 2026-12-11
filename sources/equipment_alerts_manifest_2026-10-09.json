@@ -1,0 +1,116 @@
+{
+  "project": "工业锅炉智能优化平台",
+  "date": "2026-10-09",
+  "scope": "用户授权本地设备与测点预警；规则条件识别，不声称真实故障根因或现场验收。",
+  "references": [
+    {
+      "title": "ThingsBoard alarms",
+      "url": "https://thingsboard.io/docs/user-guide/alarms/",
+      "used_for": "确认与异常消退独立记录",
+      "accessed_on": "2026-10-09"
+    },
+    {
+      "title": "ThingsBoard alarm rules",
+      "url": "https://thingsboard.io/docs/user-guide/alarm-rules/",
+      "used_for": "连续触发与恢复条件的设计参考",
+      "accessed_on": "2026-10-09"
+    }
+  ],
+  "evidence": [
+    {
+      "project_relative_path": "docs/设备预警与定位_2026-10-09.md",
+      "bytes": 3662,
+      "sha256": "57b6c621d12b665066056c6f11fd5e91d661ed9f9cda858ff308a7b909345b92"
+    },
+    {
+      "project_relative_path": "docs/设备预警接口.md",
+      "bytes": 8761,
+      "sha256": "a5c239660af107222323a83ba63a8ac23bc4c8a5292fd980944e4214583359c4"
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-09/alerts/mysql-backend-tests.log",
+      "bytes": 679,
+      "sha256": "63f6ec93a4ff65b47b5da6949f3cab57953ee2f760ba772946b227ba8072a372"
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-09/alerts/mysql-alerts-final-tests.log",
+      "bytes": 318,
+      "sha256": "e7db5626244e51f2fe844a4dbbd986fe8b4a5f5d6a29d0f32a3d0d203e77f638"
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-09/alerts/historical-evaluation.log",
+      "bytes": 4481,
+      "sha256": "8906bb58093350f2f9fef6207f50fb03a934bcfe7ff694082f21caf45d9a345c"
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-09/alerts/live-smoke.json",
+      "bytes": 1143,
+      "sha256": "b37b2c99f8c77551d853ef9fb82856d326709d84188c68d61854a6e9fdc33e64"
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-09/alerts/ui-validation.json",
+      "bytes": 1533,
+      "sha256": "b339a77e37e8caab0ffc987457d85873771ac364cf59146c5284f70acad75ae6"
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-09/alerts/supervisor-smoke.json",
+      "bytes": 2385,
+      "sha256": "eddd477dc8d2ca88c8ced8fe809ecfb731686d844eb773af7875032485cfb50e"
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-09/alerts/deployment-verification.json",
+      "bytes": 6628,
+      "sha256": "a22366ff3727c78821efe37ee9ab3766fd3a0aad021f89c55787704c673ccd48"
+    },
+    {
+      "project_relative_path": "scripts/alerts-live-smoke.py",
+      "bytes": 12608,
+      "sha256": "e64696d21a06ac2ae179fb8777b6b509e92b22bbbba61612758b14fe1f13dd07"
+    },
+    {
+      "project_relative_path": "scripts/alerts-ui-check.cjs",
+      "bytes": 3621,
+      "sha256": "a2ceb70ebc44d6fb36d740ecc616be28e771f55606d2d1ed82d8d9c1b69a0976"
+    },
+    {
+      "project_relative_path": "docs/assets/alerts-2026-10-09/warnings-en-1440.png",
+      "bytes": 186320,
+      "sha256": "15819576f805540b29f72a3787c6330a4b947775d95b1857abb31471806e2ba2"
+    },
+    {
+      "project_relative_path": "docs/assets/alerts-2026-10-09/warnings-en-375.png",
+      "bytes": 149405,
+      "sha256": "f11ff278ddee9885cbe6e7996fab08d4db637071f17d4c1037a64359155e9091"
+    },
+    {
+      "project_relative_path": "docs/assets/alerts-2026-10-09/warnings-ru-1440.png",
+      "bytes": 202752,
+      "sha256": "d0a152afbdfbf55173e81357ffb31404a118482af2f796595170af833e479897"
+    },
+    {
+      "project_relative_path": "docs/assets/alerts-2026-10-09/warnings-ru-375.png",
+      "bytes": 163547,
+      "sha256": "35df23102acb3140c05979071b64bd33398eadaa5b5d93e1927e23b73fcd91fb"
+    },
+    {
+      "project_relative_path": "docs/assets/alerts-2026-10-09/warnings-zh-1440.png",
+      "bytes": 191808,
+      "sha256": "98b444036126b1e4016bc551b0aa6ee7bf6e6c9c78879216c00a6da937bc912e"
+    },
+    {
+      "project_relative_path": "docs/assets/alerts-2026-10-09/warnings-zh-375.png",
+      "bytes": 154209,
+      "sha256": "eaf47a9239a821dafb0d4bbc01fe4222589e787967d8e6802d24ac4008fe49e9"
+    }
+  ],
+  "public_data_source_manifest": "sources/industrial_data_manifest_2026-10-09.json",
+  "validation": {
+    "mysql_full_backend_tests_initial": 212,
+    "mysql_final_alerts_tests": 46,
+    "isolated_synthetic_monitor_checks": 15,
+    "browser_variants": 6,
+    "historical_episodes": 2,
+    "real_factory_connected": false,
+    "phone_notifications_connected": false
+  }
+}

@@ -1,0 +1,3628 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "generated_at_utc": "2026-10-03T18:54:05.314685+00:00",
+  "scope": "Supplementary chronological public-data baseline comparison; no original artifact replacement and no controller integration.",
+  "script": "scripts/evaluate_public_baselines.py",
+  "script_sha256": "e7c72e12c6087b34d3a675a975a5d996b6677277b92afdf51e02abc8d6d6397d",
+  "feature_script_sha256": "b84be9a7dee486eb18ccc2dba79a3f3901740e5c8a9e950ad3a9c7be96af9ed0",
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.5.3",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "datasets": {
+    "steamgen": {
+      "source_id": "steamgen",
+      "source_kind": "simulation_benchmark",
+      "primary_target": "pressure_psi",
+      "definition": {
+        "inputs": [
+          "fuel",
+          "air",
+          "level_ref",
+          "load",
+          "pressure_psi",
+          "oxygen_pct",
+          "level",
+          "steam_kg_s"
+        ],
+        "lookback_steps": 6,
+        "lookback_seconds": 18,
+        "forecast_steps": 1,
+        "forecast_seconds": 3,
+        "targets": [
+          "pressure_psi",
+          "steam_kg_s"
+        ],
+        "units": [
+          "psi",
+          "kg/s"
+        ],
+        "scope": "One-step teacher-forced dynamic benchmark, not a free-running multistep or closed-loop ANN validation."
+      },
+      "split": {
+        "method": "chronological 70/15/15 by source row timestamp",
+        "train_samples": 6714,
+        "validation_samples": 1440,
+        "test_samples": 1440,
+        "train_target_last": 20157.0,
+        "validation_target_first": 20160.0,
+        "validation_target_last": 24477.0,
+        "test_target_first": 24480.0,
+        "test_target_last": 28797.0,
+        "source_train_end_index": 6720,
+        "source_validation_end_index": 8160,
+        "segment_windows_checked": false
+      },
+      "models": {
+        "persistence": {
+          "validation": {
+            "pressure_psi": {
+              "mae": 1.9966179720593775,
+              "rmse": 2.5653221416009475,
+              "unit": "psi"
+            },
+            "steam_kg_s": {
+              "mae": 0.292282951205147,
+              "rmse": 0.38994454698949743,
+              "unit": "kg/s"
+            }
+          },
+          "test": {
+            "pressure_psi": {
+              "mae": 1.7591914386979577,
+              "rmse": 2.317978621768698,
+              "unit": "psi"
+            },
+            "steam_kg_s": {
+              "mae": 0.2867025681266272,
+              "rmse": 0.42905765940146084,
+              "unit": "kg/s"
+            }
+          }
+        },
+        "ridge": {
+          "validation": {
+            "pressure_psi": {
+              "mae": 0.6051426435387164,
+              "rmse": 0.7502188720123814,
+              "unit": "psi"
+            },
+            "steam_kg_s": {
+              "mae": 0.09530040211967632,
+              "rmse": 0.12854411112406575,
+              "unit": "kg/s"
+            }
+          },
+          "test": {
+            "pressure_psi": {
+              "mae": 0.6044101375857031,
+              "rmse": 0.7614936532802489,
+              "unit": "psi"
+            },
+            "steam_kg_s": {
+              "mae": 0.08458208353521393,
+              "rmse": 0.11219228507246495,
+              "unit": "kg/s"
+            }
+          },
+          "alpha": 1.0,
+          "warnings": []
+        },
+        "residual_mlp": {
+          "validation": {
+            "pressure_psi": {
+              "mae": 0.6413831590870761,
+              "rmse": 0.8009068759743505,
+              "unit": "psi"
+            },
+            "steam_kg_s": {
+              "mae": 0.05655454815212181,
+              "rmse": 0.0776913364524451,
+              "unit": "kg/s"
+            }
+          },
+          "test": {
+            "pressure_psi": {
+              "mae": 0.6315341059932823,
+              "rmse": 0.7969893682074851,
+              "unit": "psi"
+            },
+            "steam_kg_s": {
+              "mae": 0.05584804704958117,
+              "rmse": 0.07409268920126783,
+              "unit": "kg/s"
+            }
+          },
+          "training": {
+            "epochs": 140,
+            "seed": 42,
+            "fit_scalers_on": "training only",
+            "warnings": [
+              "Stochastic Optimizer: Maximum iterations (140) reached and the optimization hasn't converged yet."
+            ],
+            "duration_s": 1.8780715000175405,
+            "sklearn_version": "1.9.1"
+          },
+          "retrained": false
+        }
+      },
+      "selection": {
+        "selected_for_forecasting": "ridge",
+        "rule": "Lowest primary-target validation MAE among persistence, validation-selected Ridge, and the saved ANN. No test score selects alpha or model. Ties follow model order.",
+        "model_order": [
+          "persistence",
+          "ridge",
+          "residual_mlp"
+        ],
+        "selected_by_target_validation_mae": {
+          "pressure_psi": "ridge",
+          "steam_kg_s": "residual_mlp"
+        },
+        "per_target_note": "Per-target winners are diagnostics; no combined or per-target routed model is deployed.",
+        "deployment_status": "Offline comparison only; no controller or saved model artifact changed."
+      },
+      "ridge_selection": {
+        "alpha_grid": [
+          0.01,
+          0.1,
+          1.0,
+          10.0,
+          100.0,
+          1000.0,
+          10000.0
+        ],
+        "selected_alpha": 1.0,
+        "primary_target": "pressure_psi",
+        "metric": "validation MAE",
+        "tie_break": "First/smallest alpha in the fixed ascending grid",
+        "definition": "Training-only StandardScaler on identical ANN features and residual targets; multi-output Ridge with intercept, SVD solver; add persistence after inverse transform.",
+        "fit_scope": "Training rows only. No refit on train+validation.",
+        "validation_candidates": [
+          {
+            "alpha": 0.01,
+            "validation": {
+              "pressure_psi": {
+                "mae": 0.6074108514613343,
+                "rmse": 0.7535692152689257,
+                "unit": "psi"
+              },
+              "steam_kg_s": {
+                "mae": 0.09471757002233884,
+                "rmse": 0.1279381211760453,
+                "unit": "kg/s"
+              }
+            }
+          },
+          {
+            "alpha": 0.1,
+            "validation": {
+              "pressure_psi": {
+                "mae": 0.6058668046551037,
+                "rmse": 0.7516889220048191,
+                "unit": "psi"
+              },
+              "steam_kg_s": {
+                "mae": 0.09483509466698987,
+                "rmse": 0.12804751152173494,
+                "unit": "kg/s"
+              }
+            }
+          },
+          {
+            "alpha": 1.0,
+            "validation": {
+              "pressure_psi": {
+                "mae": 0.6051426435387164,
+                "rmse": 0.7502188720123814,
+                "unit": "psi"
+              },
+              "steam_kg_s": {
+                "mae": 0.09530040211967632,
+                "rmse": 0.12854411112406575,
+                "unit": "kg/s"
+              }
+            }
+          },
+          {
+            "alpha": 10.0,
+            "validation": {
+              "pressure_psi": {
+                "mae": 0.607156882703268,
+                "rmse": 0.7530763767219518,
+                "unit": "psi"
+              },
+              "steam_kg_s": {
+                "mae": 0.0965729509656689,
+                "rmse": 0.12997541234118515,
+                "unit": "kg/s"
+              }
+            }
+          },
+          {
+            "alpha": 100.0,
+            "validation": {
+              "pressure_psi": {
+                "mae": 0.6198914669652642,
+                "rmse": 0.7731376940884848,
+                "unit": "psi"
+              },
+              "steam_kg_s": {
+                "mae": 0.09758741359762241,
+                "rmse": 0.13273852194327676,
+                "unit": "kg/s"
+              }
+            }
+          },
+          {
+            "alpha": 1000.0,
+            "validation": {
+              "pressure_psi": {
+                "mae": 0.7555327416468046,
+                "rmse": 0.9445269669081784,
+                "unit": "psi"
+              },
+              "steam_kg_s": {
+                "mae": 0.1138424039124831,
+                "rmse": 0.16538444204818353,
+                "unit": "kg/s"
+              }
+            }
+          },
+          {
+            "alpha": 10000.0,
+            "validation": {
+              "pressure_psi": {
+                "mae": 1.1860151992626384,
+                "rmse": 1.5130905072753178,
+                "unit": "psi"
+              },
+              "steam_kg_s": {
+                "mae": 0.20923830925054668,
+                "rmse": 0.2855687123132982,
+                "unit": "kg/s"
+              }
+            }
+          }
+        ]
+      },
+      "holdout_preview": [
+        {
+          "time": 24480.0,
+          "actual": 171.86058126807117,
+          "persistence": 171.1316632975018,
+          "ridge": 171.49641484149058,
+          "residual_mlp": 171.26877585697426
+        },
+        {
+          "time": 24498.0,
+          "actual": 184.39498602533104,
+          "persistence": 180.9172000915972,
+          "ridge": 185.0370094822044,
+          "residual_mlp": 185.53795531016993
+        },
+        {
+          "time": 24519.0,
+          "actual": 201.25451519267253,
+          "persistence": 198.61952548304734,
+          "ridge": 200.12276756471326,
+          "residual_mlp": 199.38712944722596
+        },
+        {
+          "time": 24537.0,
+          "actual": 211.9594579167659,
+          "persistence": 209.5886317953569,
+          "ridge": 211.3647483574408,
+          "residual_mlp": 211.27605248587687
+        },
+        {
+          "time": 24558.0,
+          "actual": 227.78982070706638,
+          "persistence": 224.72117121151263,
+          "ridge": 228.30451771670988,
+          "residual_mlp": 228.80844719641325
+        },
+        {
+          "time": 24576.0,
+          "actual": 239.03539088035822,
+          "persistence": 236.26736341105587,
+          "ridge": 238.0377167886142,
+          "residual_mlp": 238.18472415434803
+        },
+        {
+          "time": 24597.0,
+          "actual": 246.80814353512685,
+          "persistence": 246.53025313216366,
+          "ridge": 247.0582723457853,
+          "residual_mlp": 246.74943561087767
+        },
+        {
+          "time": 24615.0,
+          "actual": 250.13184587785196,
+          "persistence": 250.51373727604482,
+          "ridge": 249.29262574999663,
+          "residual_mlp": 249.25811447300288
+        },
+        {
+          "time": 24636.0,
+          "actual": 249.45962332593396,
+          "persistence": 251.23097614768162,
+          "ridge": 250.08737508523814,
+          "residual_mlp": 249.9119678638528
+        },
+        {
+          "time": 24657.0,
+          "actual": 252.0895133581328,
+          "persistence": 252.5186304935185,
+          "ridge": 253.27113904331992,
+          "residual_mlp": 253.1998791667456
+        },
+        {
+          "time": 24675.0,
+          "actual": 252.08012460964005,
+          "persistence": 252.7698672471338,
+          "ridge": 253.1734649078721,
+          "residual_mlp": 252.95132687647876
+        },
+        {
+          "time": 24696.0,
+          "actual": 252.90155684399815,
+          "persistence": 251.21627774730158,
+          "ridge": 252.51476399093113,
+          "residual_mlp": 252.26812896864934
+        },
+        {
+          "time": 24714.0,
+          "actual": 252.5784585368976,
+          "persistence": 251.76234858971299,
+          "ridge": 251.6934315694196,
+          "residual_mlp": 251.37509167241905
+        },
+        {
+          "time": 24735.0,
+          "actual": 256.7739014369377,
+          "persistence": 256.9130933387058,
+          "ridge": 256.7400894313422,
+          "residual_mlp": 256.7054203868647
+        },
+        {
+          "time": 24753.0,
+          "actual": 271.7491812307682,
+          "persistence": 270.72471445876107,
+          "ridge": 272.12360341400085,
+          "residual_mlp": 272.2214666952479
+        },
+        {
+          "time": 24774.0,
+          "actual": 289.19255360757666,
+          "persistence": 285.022295287522,
+          "ridge": 289.0017515399946,
+          "residual_mlp": 289.3997598177029
+        },
+        {
+          "time": 24795.0,
+          "actual": 307.464758074292,
+          "persistence": 305.11461724549065,
+          "ridge": 306.97610253629193,
+          "residual_mlp": 306.7706723051933
+        },
+        {
+          "time": 24813.0,
+          "actual": 323.3918899432262,
+          "persistence": 321.1228877148213,
+          "ridge": 324.49920281248916,
+          "residual_mlp": 324.455248741975
+        },
+        {
+          "time": 24834.0,
+          "actual": 345.8517154275981,
+          "persistence": 341.539924465391,
+          "ridge": 344.6719132585921,
+          "residual_mlp": 344.83201209688957
+        },
+        {
+          "time": 24852.0,
+          "actual": 354.4443781261909,
+          "persistence": 355.2503582135515,
+          "ridge": 356.09136065920876,
+          "residual_mlp": 355.9357305933984
+        },
+        {
+          "time": 24873.0,
+          "actual": 367.4624718858971,
+          "persistence": 367.03168938169887,
+          "ridge": 368.48745676913234,
+          "residual_mlp": 368.46167715335645
+        },
+        {
+          "time": 24891.0,
+          "actual": 376.34236465676605,
+          "persistence": 373.0442410706554,
+          "ridge": 375.4029986972459,
+          "residual_mlp": 375.41339952997015
+        },
+        {
+          "time": 24912.0,
+          "actual": 386.99667595386046,
+          "persistence": 383.2243866669207,
+          "ridge": 386.761137707214,
+          "residual_mlp": 386.8103870334838
+        },
+        {
+          "time": 24933.0,
+          "actual": 398.4148806359796,
+          "persistence": 398.6584761652992,
+          "ridge": 398.9888081273349,
+          "residual_mlp": 399.16448842268636
+        },
+        {
+          "time": 24951.0,
+          "actual": 407.95937786581794,
+          "persistence": 405.6503680634042,
+          "ridge": 406.5573027635231,
+          "residual_mlp": 406.25717058763814
+        },
+        {
+          "time": 24972.0,
+          "actual": 422.7697788549773,
+          "persistence": 419.5703709781995,
+          "ridge": 423.4975373411309,
+          "residual_mlp": 423.6118905123624
+        },
+        {
+          "time": 24990.0,
+          "actual": 427.01610676298736,
+          "persistence": 427.1369211856887,
+          "ridge": 426.6613319136386,
+          "residual_mlp": 426.5467080820562
+        },
+        {
+          "time": 25011.0,
+          "actual": 421.6948491904751,
+          "persistence": 423.95296799513926,
+          "ridge": 420.84638875018703,
+          "residual_mlp": 420.87369850838
+        },
+        {
+          "time": 25029.0,
+          "actual": 409.4350859875317,
+          "persistence": 410.4561800057248,
+          "ridge": 409.24100145645764,
+          "residual_mlp": 409.051965910167
+        },
+        {
+          "time": 25050.0,
+          "actual": 399.19575379586223,
+          "persistence": 401.3247458510717,
+          "ridge": 398.6017186434612,
+          "residual_mlp": 398.35050393110646
+        },
+        {
+          "time": 25071.0,
+          "actual": 386.3738557264286,
+          "persistence": 389.8943447827329,
+          "ridge": 387.060847086226,
+          "residual_mlp": 386.74928832009306
+        },
+        {
+          "time": 25089.0,
+          "actual": 372.53677666501443,
+          "persistence": 376.27814853579406,
+          "ridge": 373.1084108999337,
+          "residual_mlp": 373.0100115695117
+        },
+        {
+          "time": 25110.0,
+          "actual": 360.31232880002955,
+          "persistence": 361.43082349267775,
+          "ridge": 361.3742328709542,
+          "residual_mlp": 361.2083133631348
+        },
+        {
+          "time": 25128.0,
+          "actual": 352.02187544107994,
+          "persistence": 352.1831638169209,
+          "ridge": 351.7708944136055,
+          "residual_mlp": 351.7505167835903
+        },
+        {
+          "time": 25149.0,
+          "actual": 345.7771959884189,
+          "persistence": 349.45666320447623,
+          "ridge": 346.48628517703077,
+          "residual_mlp": 346.5871322352211
+        },
+        {
+          "time": 25167.0,
+          "actual": 342.9535630419314,
+          "persistence": 346.38532388043404,
+          "ridge": 344.2738704577385,
+          "residual_mlp": 344.21852402932194
+        },
+        {
+          "time": 25188.0,
+          "actual": 338.6133760505229,
+          "persistence": 337.81439851879827,
+          "ridge": 337.9879775309407,
+          "residual_mlp": 338.1977775880141
+        },
+        {
+          "time": 25209.0,
+          "actual": 326.3131444326174,
+          "persistence": 333.9817952675123,
+          "ridge": 325.8754348101701,
+          "residual_mlp": 326.7248481477632
+        },
+        {
+          "time": 25227.0,
+          "actual": 290.3956472945757,
+          "persistence": 295.86748045627843,
+          "ridge": 290.3800783662386,
+          "residual_mlp": 290.26396035136486
+        },
+        {
+          "time": 25248.0,
+          "actual": 269.8709107590541,
+          "persistence": 274.15921421517504,
+          "ridge": 270.61076782212774,
+          "residual_mlp": 270.6532078084347
+        },
+        {
+          "time": 25266.0,
+          "actual": 257.81402785442737,
+          "persistence": 259.8960993095302,
+          "ridge": 257.3608846093924,
+          "residual_mlp": 257.041081703904
+        },
+        {
+          "time": 25287.0,
+          "actual": 244.2446141540164,
+          "persistence": 244.48448989580197,
+          "ridge": 244.76794899298673,
+          "residual_mlp": 245.07534175098772
+        },
+        {
+          "time": 25305.0,
+          "actual": 235.1502406327064,
+          "persistence": 238.22046637925501,
+          "ridge": 236.2065221614534,
+          "residual_mlp": 236.18118795119526
+        },
+        {
+          "time": 25326.0,
+          "actual": 234.34852302365394,
+          "persistence": 231.10134180720976,
+          "ridge": 233.34035636999994,
+          "residual_mlp": 233.15491377479285
+        },
+        {
+          "time": 25347.0,
+          "actual": 229.45545176412892,
+          "persistence": 228.50178301402516,
+          "ridge": 229.48815515342613,
+          "residual_mlp": 229.62496498317842
+        },
+        {
+          "time": 25365.0,
+          "actual": 233.27253834041508,
+          "persistence": 234.48872057257617,
+          "ridge": 233.1737883403038,
+          "residual_mlp": 233.086637588885
+        },
+        {
+          "time": 25386.0,
+          "actual": 228.01399742149817,
+          "persistence": 225.4842394833681,
+          "ridge": 227.76857267223593,
+          "residual_mlp": 228.12115254505113
+        },
+        {
+          "time": 25404.0,
+          "actual": 226.36112927318686,
+          "persistence": 226.59090061884027,
+          "ridge": 226.73092910867823,
+          "residual_mlp": 226.72828859577865
+        },
+        {
+          "time": 25425.0,
+          "actual": 224.46117298514704,
+          "persistence": 225.2233172821179,
+          "ridge": 225.03057502689413,
+          "residual_mlp": 225.2720725037449
+        },
+        {
+          "time": 25443.0,
+          "actual": 227.98416613789777,
+          "persistence": 230.62652215015748,
+          "ridge": 228.77310802791973,
+          "residual_mlp": 228.86740235269468
+        },
+        {
+          "time": 25464.0,
+          "actual": 250.90135608414187,
+          "persistence": 247.23649067055956,
+          "ridge": 250.41648355150372,
+          "residual_mlp": 250.42975152257267
+        },
+        {
+          "time": 25485.0,
+          "actual": 265.04006614728667,
+          "persistence": 265.6969594910663,
+          "ridge": 266.0882705581512,
+          "residual_mlp": 266.18575271363073
+        },
+        {
+          "time": 25503.0,
+          "actual": 265.65914790178726,
+          "persistence": 263.65989386401503,
+          "ridge": 266.6281581298162,
+          "residual_mlp": 266.45608132473546
+        },
+        {
+          "time": 25524.0,
+          "actual": 271.8382836348818,
+          "persistence": 272.3172899578899,
+          "ridge": 271.90676457753636,
+          "residual_mlp": 272.05299928435
+        },
+        {
+          "time": 25542.0,
+          "actual": 269.48369764334217,
+          "persistence": 268.36294864551195,
+          "ridge": 269.5650506192061,
+          "residual_mlp": 269.8184782926877
+        },
+        {
+          "time": 25563.0,
+          "actual": 266.0964673697675,
+          "persistence": 267.68235496912877,
+          "ridge": 267.3371912511558,
+          "residual_mlp": 267.3790021003888
+        },
+        {
+          "time": 25581.0,
+          "actual": 270.03320910307957,
+          "persistence": 268.1010136088829,
+          "ridge": 270.1082027994331,
+          "residual_mlp": 270.00036339747703
+        },
+        {
+          "time": 25602.0,
+          "actual": 271.45180040500804,
+          "persistence": 270.44829497239164,
+          "ridge": 270.99315579495914,
+          "residual_mlp": 270.9505373008781
+        },
+        {
+          "time": 25623.0,
+          "actual": 273.60068126372806,
+          "persistence": 275.0361822610391,
+          "ridge": 272.6984714183311,
+          "residual_mlp": 272.60850540025183
+        },
+        {
+          "time": 25641.0,
+          "actual": 273.75132777442263,
+          "persistence": 274.0629175539632,
+          "ridge": 274.05877922559336,
+          "residual_mlp": 273.9163387394777
+        },
+        {
+          "time": 25662.0,
+          "actual": 272.9256560065548,
+          "persistence": 271.49137302447065,
+          "ridge": 273.24726866442984,
+          "residual_mlp": 273.18050380256125
+        },
+        {
+          "time": 25680.0,
+          "actual": 267.2021609526666,
+          "persistence": 269.426939365281,
+          "ridge": 267.3334535753267,
+          "residual_mlp": 267.18730595548044
+        },
+        {
+          "time": 25701.0,
+          "actual": 248.59629855818977,
+          "persistence": 252.92375229219977,
+          "ridge": 249.11639922473185,
+          "residual_mlp": 249.08825953853918
+        },
+        {
+          "time": 25719.0,
+          "actual": 231.36232575701808,
+          "persistence": 236.44143109003778,
+          "ridge": 231.14175341331222,
+          "residual_mlp": 231.6435909593479
+        },
+        {
+          "time": 25740.0,
+          "actual": 212.87688282278833,
+          "persistence": 215.13251221346877,
+          "ridge": 213.22781086858126,
+          "residual_mlp": 213.3198466170493
+        },
+        {
+          "time": 25761.0,
+          "actual": 200.95912872965653,
+          "persistence": 202.70038413374522,
+          "ridge": 200.55085042818527,
+          "residual_mlp": 200.50739412981744
+        },
+        {
+          "time": 25779.0,
+          "actual": 199.10123966679623,
+          "persistence": 198.81480202760832,
+          "ridge": 199.3044618236099,
+          "residual_mlp": 199.313743731337
+        },
+        {
+          "time": 25800.0,
+          "actual": 196.81646988969754,
+          "persistence": 198.29383661904984,
+          "ridge": 196.77916872914196,
+          "residual_mlp": 196.61943730347454
+        },
+        {
+          "time": 25818.0,
+          "actual": 196.6439107038605,
+          "persistence": 194.83138006805362,
+          "ridge": 195.8303617528625,
+          "residual_mlp": 195.6729286832806
+        },
+        {
+          "time": 25839.0,
+          "actual": 192.13639326624866,
+          "persistence": 193.28553912149036,
+          "ridge": 192.91524435558975,
+          "residual_mlp": 192.9218016338803
+        },
+        {
+          "time": 25857.0,
+          "actual": 187.64359439141487,
+          "persistence": 189.5646617256421,
+          "ridge": 188.77664437110732,
+          "residual_mlp": 188.8502908248278
+        },
+        {
+          "time": 25878.0,
+          "actual": 179.4048318171571,
+          "persistence": 182.0425869490703,
+          "ridge": 180.3861708517109,
+          "residual_mlp": 180.30026740014907
+        },
+        {
+          "time": 25899.0,
+          "actual": 175.11594386518658,
+          "persistence": 176.0137839122952,
+          "ridge": 176.8667408894082,
+          "residual_mlp": 176.94621406688674
+        },
+        {
+          "time": 25917.0,
+          "actual": 173.25129241229422,
+          "persistence": 174.01459835626767,
+          "ridge": 173.6356601743151,
+          "residual_mlp": 173.245510883247
+        },
+        {
+          "time": 25938.0,
+          "actual": 207.92249693587607,
+          "persistence": 197.98007593710474,
+          "ridge": 207.14178207946972,
+          "residual_mlp": 205.9475688774455
+        },
+        {
+          "time": 25956.0,
+          "actual": 252.57466830279012,
+          "persistence": 245.59482969244672,
+          "ridge": 252.80852897676306,
+          "residual_mlp": 251.93194666935827
+        },
+        {
+          "time": 25977.0,
+          "actual": 300.0621740240439,
+          "persistence": 294.10573816096434,
+          "ridge": 299.62491456651946,
+          "residual_mlp": 300.02839001082833
+        },
+        {
+          "time": 25995.0,
+          "actual": 331.1132849009688,
+          "persistence": 327.0664815200193,
+          "ridge": 331.9093924017626,
+          "residual_mlp": 332.1787937475298
+        },
+        {
+          "time": 26016.0,
+          "actual": 363.29288964687044,
+          "persistence": 360.27837423945056,
+          "ridge": 363.57346355055626,
+          "residual_mlp": 363.5923077029093
+        },
+        {
+          "time": 26037.0,
+          "actual": 385.9939974737115,
+          "persistence": 381.86813646533886,
+          "ridge": 386.1848862398743,
+          "residual_mlp": 386.5433762310839
+        },
+        {
+          "time": 26055.0,
+          "actual": 397.8005248213635,
+          "persistence": 395.53178313837554,
+          "ridge": 397.7952019684264,
+          "residual_mlp": 397.81714082045085
+        },
+        {
+          "time": 26076.0,
+          "actual": 420.21445630238134,
+          "persistence": 417.3384041969182,
+          "ridge": 420.6395111722134,
+          "residual_mlp": 420.9490471137499
+        },
+        {
+          "time": 26094.0,
+          "actual": 437.1421174299274,
+          "persistence": 434.9114703633575,
+          "ridge": 437.3318535259743,
+          "residual_mlp": 437.1586222317706
+        },
+        {
+          "time": 26115.0,
+          "actual": 449.4000195309142,
+          "persistence": 445.1627013400061,
+          "ridge": 448.56707987221523,
+          "residual_mlp": 448.917461343083
+        },
+        {
+          "time": 26133.0,
+          "actual": 454.70514110455684,
+          "persistence": 451.53600598462435,
+          "ridge": 454.936004017236,
+          "residual_mlp": 454.94652921554814
+        },
+        {
+          "time": 26154.0,
+          "actual": 465.7659490682921,
+          "persistence": 463.6550795625475,
+          "ridge": 465.5592927434145,
+          "residual_mlp": 465.5324308344512
+        },
+        {
+          "time": 26175.0,
+          "actual": 467.1097392965329,
+          "persistence": 468.102246425443,
+          "ridge": 467.98829925145384,
+          "residual_mlp": 467.7397298375416
+        },
+        {
+          "time": 26193.0,
+          "actual": 461.0712793610951,
+          "persistence": 461.99372202328084,
+          "ridge": 463.1461192480767,
+          "residual_mlp": 462.74752623292005
+        },
+        {
+          "time": 26214.0,
+          "actual": 454.61939732886793,
+          "persistence": 455.1040142251334,
+          "ridge": 453.6026323443462,
+          "residual_mlp": 453.38211386561
+        },
+        {
+          "time": 26232.0,
+          "actual": 450.08840142645164,
+          "persistence": 451.46384797864954,
+          "ridge": 449.0146901758496,
+          "residual_mlp": 448.8063523740923
+        },
+        {
+          "time": 26253.0,
+          "actual": 444.2842305106822,
+          "persistence": 444.6826729278921,
+          "ridge": 443.4515116785015,
+          "residual_mlp": 443.30302750498004
+        },
+        {
+          "time": 26271.0,
+          "actual": 432.42417039009473,
+          "persistence": 436.1887894355729,
+          "ridge": 432.86048076879916,
+          "residual_mlp": 432.49009033597525
+        },
+        {
+          "time": 26292.0,
+          "actual": 433.0812372077972,
+          "persistence": 433.857217147374,
+          "ridge": 433.96872663515416,
+          "residual_mlp": 433.7573714442533
+        },
+        {
+          "time": 26313.0,
+          "actual": 417.9551858280017,
+          "persistence": 420.1488467467858,
+          "ridge": 418.29503131844393,
+          "residual_mlp": 418.30637808187106
+        },
+        {
+          "time": 26331.0,
+          "actual": 416.66111825252926,
+          "persistence": 416.33296355686866,
+          "ridge": 415.6155754340097,
+          "residual_mlp": 415.4451332581766
+        },
+        {
+          "time": 26352.0,
+          "actual": 411.97129554078936,
+          "persistence": 414.27935546704174,
+          "ridge": 411.6879599538733,
+          "residual_mlp": 411.77090547582526
+        },
+        {
+          "time": 26370.0,
+          "actual": 413.84387081120315,
+          "persistence": 411.7125091100998,
+          "ridge": 413.6133787059115,
+          "residual_mlp": 413.56266136343083
+        },
+        {
+          "time": 26391.0,
+          "actual": 408.41253865694495,
+          "persistence": 409.09013367259706,
+          "ridge": 409.05658757581904,
+          "residual_mlp": 408.8561036560479
+        },
+        {
+          "time": 26409.0,
+          "actual": 392.79423565916903,
+          "persistence": 398.78819570192445,
+          "ridge": 391.7387038434204,
+          "residual_mlp": 392.36357083554446
+        },
+        {
+          "time": 26430.0,
+          "actual": 349.58424785359045,
+          "persistence": 356.774934475803,
+          "ridge": 349.99942332339964,
+          "residual_mlp": 350.81297919600325
+        },
+        {
+          "time": 26451.0,
+          "actual": 315.8168839936202,
+          "persistence": 320.72623033287914,
+          "ridge": 316.26207103887697,
+          "residual_mlp": 316.764959206814
+        },
+        {
+          "time": 26469.0,
+          "actual": 288.68101573841193,
+          "persistence": 294.9123446194456,
+          "ridge": 289.4610482890145,
+          "residual_mlp": 289.96491122161785
+        },
+        {
+          "time": 26490.0,
+          "actual": 262.8180076479049,
+          "persistence": 266.7282459372386,
+          "ridge": 262.33446415462515,
+          "residual_mlp": 262.36005456759403
+        },
+        {
+          "time": 26508.0,
+          "actual": 247.88287971466116,
+          "persistence": 251.7834106489988,
+          "ridge": 246.90868081561564,
+          "residual_mlp": 247.4576381445686
+        },
+        {
+          "time": 26529.0,
+          "actual": 227.967745888589,
+          "persistence": 229.6625001385433,
+          "ridge": 228.20853375678763,
+          "residual_mlp": 228.1485259887115
+        },
+        {
+          "time": 26547.0,
+          "actual": 212.67687779970578,
+          "persistence": 217.57019218377505,
+          "ridge": 214.04496374627348,
+          "residual_mlp": 214.33548815347817
+        },
+        {
+          "time": 26568.0,
+          "actual": 205.14594669129536,
+          "persistence": 208.58994538264133,
+          "ridge": 206.25749112829985,
+          "residual_mlp": 206.04488044755382
+        },
+        {
+          "time": 26589.0,
+          "actual": 190.11600864003526,
+          "persistence": 191.80080963060064,
+          "ridge": 191.86242213803075,
+          "residual_mlp": 191.73149399978598
+        },
+        {
+          "time": 26607.0,
+          "actual": 185.29134761473148,
+          "persistence": 186.36132986274762,
+          "ridge": 185.86582445951382,
+          "residual_mlp": 185.78045429165337
+        },
+        {
+          "time": 26628.0,
+          "actual": 182.63955268471133,
+          "persistence": 184.01159755804952,
+          "ridge": 182.87695948108188,
+          "residual_mlp": 182.73243389999436
+        },
+        {
+          "time": 26646.0,
+          "actual": 184.56278972584937,
+          "persistence": 185.13225302224063,
+          "ridge": 185.0619507511732,
+          "residual_mlp": 185.4723079684267
+        },
+        {
+          "time": 26667.0,
+          "actual": 190.72366781069073,
+          "persistence": 189.10601748607402,
+          "ridge": 190.3066217297936,
+          "residual_mlp": 190.58558922990903
+        },
+        {
+          "time": 26685.0,
+          "actual": 196.31650708101836,
+          "persistence": 193.9203175530137,
+          "ridge": 195.43465273479612,
+          "residual_mlp": 195.43411435713554
+        },
+        {
+          "time": 26706.0,
+          "actual": 201.2782411545034,
+          "persistence": 198.4507970453692,
+          "ridge": 200.68939912090133,
+          "residual_mlp": 201.38090613721252
+        },
+        {
+          "time": 26727.0,
+          "actual": 217.64168046058694,
+          "persistence": 215.26698749823427,
+          "ridge": 217.45413772738104,
+          "residual_mlp": 217.83499896502053
+        },
+        {
+          "time": 26745.0,
+          "actual": 223.9010350873002,
+          "persistence": 220.87121516012928,
+          "ridge": 222.40655779622298,
+          "residual_mlp": 222.7455142777989
+        },
+        {
+          "time": 26766.0,
+          "actual": 230.86158582257536,
+          "persistence": 229.16392608209927,
+          "ridge": 230.2137585216366,
+          "residual_mlp": 230.66269688876116
+        },
+        {
+          "time": 26784.0,
+          "actual": 242.55624385799575,
+          "persistence": 239.19293084835292,
+          "ridge": 242.02697996073624,
+          "residual_mlp": 242.2965644914461
+        },
+        {
+          "time": 26805.0,
+          "actual": 249.75172400013267,
+          "persistence": 249.83347860386098,
+          "ridge": 250.1504810862179,
+          "residual_mlp": 250.29290813037684
+        },
+        {
+          "time": 26823.0,
+          "actual": 254.06352943370007,
+          "persistence": 251.64070278027972,
+          "ridge": 254.82420173438524,
+          "residual_mlp": 255.13468751710133
+        },
+        {
+          "time": 26844.0,
+          "actual": 263.57029024094965,
+          "persistence": 264.56955560047766,
+          "ridge": 264.4002626317701,
+          "residual_mlp": 264.4790642499417
+        },
+        {
+          "time": 26865.0,
+          "actual": 271.5270464588541,
+          "persistence": 270.02104928270836,
+          "ridge": 272.1240329993267,
+          "residual_mlp": 272.15036052852366
+        },
+        {
+          "time": 26883.0,
+          "actual": 283.85999413194713,
+          "persistence": 282.3765506626732,
+          "ridge": 284.13239307473543,
+          "residual_mlp": 284.0049386136019
+        },
+        {
+          "time": 26904.0,
+          "actual": 289.22520696613134,
+          "persistence": 287.6253940830964,
+          "ridge": 289.8062155501796,
+          "residual_mlp": 290.0076950398622
+        },
+        {
+          "time": 26922.0,
+          "actual": 291.0091792168794,
+          "persistence": 287.4256468778967,
+          "ridge": 289.170686082599,
+          "residual_mlp": 289.3986457056569
+        },
+        {
+          "time": 26943.0,
+          "actual": 299.59009368827833,
+          "persistence": 296.9905485347716,
+          "ridge": 298.9658654973595,
+          "residual_mlp": 299.31859968182766
+        },
+        {
+          "time": 26961.0,
+          "actual": 306.41796672218936,
+          "persistence": 305.282043974408,
+          "ridge": 305.792330374534,
+          "residual_mlp": 305.8546279996381
+        },
+        {
+          "time": 26982.0,
+          "actual": 316.34579841293663,
+          "persistence": 313.77089211943957,
+          "ridge": 314.72540363707935,
+          "residual_mlp": 314.9283578480896
+        },
+        {
+          "time": 27003.0,
+          "actual": 322.77302659707647,
+          "persistence": 322.6709901043211,
+          "ridge": 323.2993332056672,
+          "residual_mlp": 323.688165581914
+        },
+        {
+          "time": 27021.0,
+          "actual": 323.9817184719089,
+          "persistence": 321.6011010047391,
+          "ridge": 323.00710294441245,
+          "residual_mlp": 323.1941778752147
+        },
+        {
+          "time": 27042.0,
+          "actual": 327.7760414855656,
+          "persistence": 328.2738150592856,
+          "ridge": 327.51269749143944,
+          "residual_mlp": 327.93639851640745
+        },
+        {
+          "time": 27060.0,
+          "actual": 331.3426823239174,
+          "persistence": 331.92006657049694,
+          "ridge": 331.2746371047018,
+          "residual_mlp": 331.30815235323666
+        },
+        {
+          "time": 27081.0,
+          "actual": 334.0048022081954,
+          "persistence": 336.06723291097416,
+          "ridge": 334.4235249413469,
+          "residual_mlp": 334.82180361915823
+        },
+        {
+          "time": 27099.0,
+          "actual": 336.12885559040893,
+          "persistence": 336.723501233308,
+          "ridge": 336.71144432727027,
+          "residual_mlp": 336.9971058640107
+        },
+        {
+          "time": 27120.0,
+          "actual": 337.7935206952089,
+          "persistence": 336.348231416023,
+          "ridge": 337.76513146025604,
+          "residual_mlp": 337.6861922281064
+        },
+        {
+          "time": 27141.0,
+          "actual": 369.31905813563617,
+          "persistence": 364.0894564665325,
+          "ridge": 369.69468320406446,
+          "residual_mlp": 369.55552590420996
+        },
+        {
+          "time": 27159.0,
+          "actual": 387.27653934199594,
+          "persistence": 385.4280411092687,
+          "ridge": 386.98281129339125,
+          "residual_mlp": 386.82471461228977
+        },
+        {
+          "time": 27180.0,
+          "actual": 393.73731039856904,
+          "persistence": 393.62080197625136,
+          "ridge": 393.86037670836606,
+          "residual_mlp": 393.5306131368596
+        },
+        {
+          "time": 27198.0,
+          "actual": 389.5163824746638,
+          "persistence": 388.55199829801325,
+          "ridge": 388.91612667274643,
+          "residual_mlp": 388.9749487730877
+        },
+        {
+          "time": 27219.0,
+          "actual": 384.31156781708063,
+          "persistence": 385.79958507539357,
+          "ridge": 385.08980054001574,
+          "residual_mlp": 385.0919972604558
+        },
+        {
+          "time": 27237.0,
+          "actual": 376.066367664005,
+          "persistence": 379.1108630730978,
+          "ridge": 376.7177134866964,
+          "residual_mlp": 376.5338716547392
+        },
+        {
+          "time": 27258.0,
+          "actual": 368.74279692857806,
+          "persistence": 371.95317704301215,
+          "ridge": 369.0794217877446,
+          "residual_mlp": 369.2984263425532
+        },
+        {
+          "time": 27279.0,
+          "actual": 365.2653292480368,
+          "persistence": 367.45888644977015,
+          "ridge": 365.62192924608826,
+          "residual_mlp": 365.473043698829
+        },
+        {
+          "time": 27297.0,
+          "actual": 354.4140867010493,
+          "persistence": 353.6441056508291,
+          "ridge": 353.87229855809005,
+          "residual_mlp": 353.59524537310074
+        },
+        {
+          "time": 27318.0,
+          "actual": 342.6534011670636,
+          "persistence": 344.11877662121645,
+          "ridge": 342.28297588322226,
+          "residual_mlp": 342.1855399746996
+        },
+        {
+          "time": 27336.0,
+          "actual": 343.60421053292055,
+          "persistence": 343.74691476332794,
+          "ridge": 343.65656236939935,
+          "residual_mlp": 343.6070308058887
+        },
+        {
+          "time": 27357.0,
+          "actual": 336.1109387783077,
+          "persistence": 337.9209013978639,
+          "ridge": 336.55552360073904,
+          "residual_mlp": 336.5230630972727
+        },
+        {
+          "time": 27375.0,
+          "actual": 312.6863936753197,
+          "persistence": 318.20564196774933,
+          "ridge": 312.6184121225677,
+          "residual_mlp": 312.5399946513457
+        },
+        {
+          "time": 27396.0,
+          "actual": 287.4158965453429,
+          "persistence": 290.23853509748824,
+          "ridge": 286.57224275354866,
+          "residual_mlp": 286.612615346141
+        },
+        {
+          "time": 27417.0,
+          "actual": 266.91726171591654,
+          "persistence": 272.65477011125995,
+          "ridge": 268.1577952924346,
+          "residual_mlp": 268.4104853809436
+        },
+        {
+          "time": 27435.0,
+          "actual": 254.1953568768261,
+          "persistence": 255.02815070344494,
+          "ridge": 253.30599469065814,
+          "residual_mlp": 253.27852579205268
+        },
+        {
+          "time": 27456.0,
+          "actual": 249.50038095511036,
+          "persistence": 252.70532851054634,
+          "ridge": 250.43821134039686,
+          "residual_mlp": 250.61970639580943
+        },
+        {
+          "time": 27474.0,
+          "actual": 249.5634017778289,
+          "persistence": 249.83940901514276,
+          "ridge": 248.8698893174564,
+          "residual_mlp": 249.03326207349255
+        },
+        {
+          "time": 27495.0,
+          "actual": 245.1178272723051,
+          "persistence": 243.98481589336905,
+          "ridge": 245.23873303804115,
+          "residual_mlp": 245.36610127477803
+        },
+        {
+          "time": 27513.0,
+          "actual": 241.23860427832656,
+          "persistence": 240.20364815399049,
+          "ridge": 241.19241163864285,
+          "residual_mlp": 241.51344932858117
+        },
+        {
+          "time": 27534.0,
+          "actual": 234.45634360806523,
+          "persistence": 234.62786439994693,
+          "ridge": 233.9432911013022,
+          "residual_mlp": 234.26736625217393
+        },
+        {
+          "time": 27555.0,
+          "actual": 236.16598394731705,
+          "persistence": 236.00841925564507,
+          "ridge": 235.91661940954225,
+          "residual_mlp": 236.01463733588926
+        },
+        {
+          "time": 27573.0,
+          "actual": 230.64938931614873,
+          "persistence": 230.05405270076565,
+          "ridge": 230.32388007998705,
+          "residual_mlp": 230.2205028296223
+        },
+        {
+          "time": 27594.0,
+          "actual": 229.36750151189088,
+          "persistence": 231.26175043810966,
+          "ridge": 229.9122358353812,
+          "residual_mlp": 229.9097910692091
+        },
+        {
+          "time": 27612.0,
+          "actual": 232.9927857991935,
+          "persistence": 232.23793482400148,
+          "ridge": 233.727633822048,
+          "residual_mlp": 233.9056914060736
+        },
+        {
+          "time": 27633.0,
+          "actual": 230.32103967448134,
+          "persistence": 229.3584239329855,
+          "ridge": 230.53422959717142,
+          "residual_mlp": 231.01618488562613
+        },
+        {
+          "time": 27651.0,
+          "actual": 232.59376208678083,
+          "persistence": 233.33917341786199,
+          "ridge": 232.00298669644113,
+          "residual_mlp": 232.13244065316462
+        },
+        {
+          "time": 27672.0,
+          "actual": 228.70866849822826,
+          "persistence": 230.37648228537148,
+          "ridge": 229.3731791413672,
+          "residual_mlp": 229.65730944889262
+        },
+        {
+          "time": 27693.0,
+          "actual": 227.88471078013853,
+          "persistence": 227.81905554340375,
+          "ridge": 227.1887832541373,
+          "residual_mlp": 227.3338537388707
+        },
+        {
+          "time": 27711.0,
+          "actual": 226.54999117680754,
+          "persistence": 226.05225447016073,
+          "ridge": 227.18785453797517,
+          "residual_mlp": 227.24068340469336
+        },
+        {
+          "time": 27732.0,
+          "actual": 233.10639949590072,
+          "persistence": 232.54521179222698,
+          "ridge": 231.75627991122747,
+          "residual_mlp": 232.14737340928633
+        },
+        {
+          "time": 27750.0,
+          "actual": 233.93137288542766,
+          "persistence": 233.18154281234206,
+          "ridge": 233.47621368263523,
+          "residual_mlp": 233.73293557226637
+        },
+        {
+          "time": 27771.0,
+          "actual": 232.59508925261315,
+          "persistence": 231.87991095126054,
+          "ridge": 231.00528449726139,
+          "residual_mlp": 230.99016915443036
+        },
+        {
+          "time": 27789.0,
+          "actual": 231.91061411582243,
+          "persistence": 233.4120591654775,
+          "ridge": 232.87709596443602,
+          "residual_mlp": 232.743270464902
+        },
+        {
+          "time": 27810.0,
+          "actual": 229.1643245151697,
+          "persistence": 227.16217329785613,
+          "ridge": 228.2910922939029,
+          "residual_mlp": 228.17813856692968
+        },
+        {
+          "time": 27831.0,
+          "actual": 229.3141521099216,
+          "persistence": 229.29872114339653,
+          "ridge": 228.53199303613613,
+          "residual_mlp": 228.63649145564233
+        },
+        {
+          "time": 27849.0,
+          "actual": 235.0999261832464,
+          "persistence": 234.19108398046657,
+          "ridge": 235.73667399616363,
+          "residual_mlp": 235.67882664994175
+        },
+        {
+          "time": 27870.0,
+          "actual": 248.79910252511195,
+          "persistence": 247.82727466764862,
+          "ridge": 248.60037910272783,
+          "residual_mlp": 248.56227501101532
+        },
+        {
+          "time": 27888.0,
+          "actual": 256.68660950155345,
+          "persistence": 255.68014103196725,
+          "ridge": 258.79217319664485,
+          "residual_mlp": 258.68719852967905
+        },
+        {
+          "time": 27909.0,
+          "actual": 263.82940936532117,
+          "persistence": 262.8587645070744,
+          "ridge": 263.0943658698459,
+          "residual_mlp": 263.25839415293854
+        },
+        {
+          "time": 27927.0,
+          "actual": 264.36744087675163,
+          "persistence": 266.0737940530181,
+          "ridge": 265.09501392758096,
+          "residual_mlp": 265.09612612496056
+        },
+        {
+          "time": 27948.0,
+          "actual": 271.89200972493745,
+          "persistence": 268.8968916737149,
+          "ridge": 270.87998201074674,
+          "residual_mlp": 270.8320659296703
+        },
+        {
+          "time": 27969.0,
+          "actual": 269.94531154157613,
+          "persistence": 268.29099323884753,
+          "ridge": 269.7815145117652,
+          "residual_mlp": 269.78513337593654
+        },
+        {
+          "time": 27987.0,
+          "actual": 272.0056851800309,
+          "persistence": 272.49034309302516,
+          "ridge": 272.6440331026466,
+          "residual_mlp": 272.22722634103275
+        },
+        {
+          "time": 28008.0,
+          "actual": 270.68860060729025,
+          "persistence": 272.35601465189484,
+          "ridge": 270.71419742245683,
+          "residual_mlp": 270.52168075454483
+        },
+        {
+          "time": 28026.0,
+          "actual": 267.49788829056445,
+          "persistence": 269.48785721856785,
+          "ridge": 267.4543887704747,
+          "residual_mlp": 267.50443820874824
+        },
+        {
+          "time": 28047.0,
+          "actual": 269.97145157199583,
+          "persistence": 270.249654203036,
+          "ridge": 269.8300344599079,
+          "residual_mlp": 269.48328317205323
+        },
+        {
+          "time": 28065.0,
+          "actual": 269.4851048380338,
+          "persistence": 270.0904747281312,
+          "ridge": 268.44108494089005,
+          "residual_mlp": 268.47210318251825
+        },
+        {
+          "time": 28086.0,
+          "actual": 259.65897778421635,
+          "persistence": 264.12709200967385,
+          "ridge": 259.8213572167464,
+          "residual_mlp": 260.5420931062239
+        },
+        {
+          "time": 28107.0,
+          "actual": 241.28194725059078,
+          "persistence": 243.19497954016106,
+          "ridge": 241.19583857271286,
+          "residual_mlp": 241.38586350012758
+        },
+        {
+          "time": 28125.0,
+          "actual": 230.1938540798108,
+          "persistence": 231.0829241233624,
+          "ridge": 230.7574495343101,
+          "residual_mlp": 230.74413876668464
+        },
+        {
+          "time": 28146.0,
+          "actual": 225.33062715798167,
+          "persistence": 224.93584734319177,
+          "ridge": 225.44314758210103,
+          "residual_mlp": 225.4444945026958
+        },
+        {
+          "time": 28164.0,
+          "actual": 220.81180946748526,
+          "persistence": 224.4971675994492,
+          "ridge": 222.2865488263209,
+          "residual_mlp": 222.10986557277232
+        },
+        {
+          "time": 28185.0,
+          "actual": 221.7032491685434,
+          "persistence": 220.5848585842627,
+          "ridge": 221.64364809251092,
+          "residual_mlp": 221.70376508809917
+        },
+        {
+          "time": 28203.0,
+          "actual": 220.84606429658427,
+          "persistence": 220.9837446012844,
+          "ridge": 221.65553598769483,
+          "residual_mlp": 222.23857058545542
+        },
+        {
+          "time": 28224.0,
+          "actual": 221.53944649040884,
+          "persistence": 219.83443561753035,
+          "ridge": 221.41449469462034,
+          "residual_mlp": 221.146181558742
+        },
+        {
+          "time": 28245.0,
+          "actual": 220.89383746315977,
+          "persistence": 220.87592153581977,
+          "ridge": 220.3327789521853,
+          "residual_mlp": 220.4898058762206
+        },
+        {
+          "time": 28263.0,
+          "actual": 218.26449735703866,
+          "persistence": 218.80741289383636,
+          "ridge": 218.86611184098737,
+          "residual_mlp": 218.95968835939848
+        },
+        {
+          "time": 28284.0,
+          "actual": 222.15015441276333,
+          "persistence": 221.55148986205407,
+          "ridge": 222.06102409352755,
+          "residual_mlp": 222.4205111923221
+        },
+        {
+          "time": 28302.0,
+          "actual": 220.72128195210846,
+          "persistence": 224.04431269760676,
+          "ridge": 222.0630445986287,
+          "residual_mlp": 221.81351134681387
+        },
+        {
+          "time": 28323.0,
+          "actual": 216.90004023830772,
+          "persistence": 217.13577802441728,
+          "ridge": 217.54290726731378,
+          "residual_mlp": 217.93990655794715
+        },
+        {
+          "time": 28341.0,
+          "actual": 233.6217048953041,
+          "persistence": 229.77810071859628,
+          "ridge": 233.57004913257074,
+          "residual_mlp": 233.55660063563394
+        },
+        {
+          "time": 28362.0,
+          "actual": 250.4151884843446,
+          "persistence": 246.4827291990163,
+          "ridge": 250.00333349937108,
+          "residual_mlp": 250.55443056668958
+        },
+        {
+          "time": 28383.0,
+          "actual": 265.9385635795403,
+          "persistence": 264.5460883938341,
+          "ridge": 266.04987197002777,
+          "residual_mlp": 266.09646273717055
+        },
+        {
+          "time": 28401.0,
+          "actual": 274.26628261194577,
+          "persistence": 273.391735917456,
+          "ridge": 274.97550156996886,
+          "residual_mlp": 274.8891818324036
+        },
+        {
+          "time": 28422.0,
+          "actual": 287.0672600407608,
+          "persistence": 287.3377300211284,
+          "ridge": 288.09098805271043,
+          "residual_mlp": 288.0490462309519
+        },
+        {
+          "time": 28440.0,
+          "actual": 291.5923896889704,
+          "persistence": 291.80444026937477,
+          "ridge": 292.4224327362895,
+          "residual_mlp": 292.4075487934243
+        },
+        {
+          "time": 28461.0,
+          "actual": 300.25060153572855,
+          "persistence": 299.8828125314908,
+          "ridge": 300.0670089385211,
+          "residual_mlp": 300.16641340515423
+        },
+        {
+          "time": 28479.0,
+          "actual": 310.3979193008972,
+          "persistence": 308.6818091756344,
+          "ridge": 309.77675710007037,
+          "residual_mlp": 309.9609171788325
+        },
+        {
+          "time": 28500.0,
+          "actual": 315.93557381597816,
+          "persistence": 316.4322320670405,
+          "ridge": 316.0296540734807,
+          "residual_mlp": 315.8492655497465
+        },
+        {
+          "time": 28521.0,
+          "actual": 319.43243724716086,
+          "persistence": 316.5460420338764,
+          "ridge": 317.9919150035838,
+          "residual_mlp": 317.79744931015836
+        },
+        {
+          "time": 28539.0,
+          "actual": 320.98750741050713,
+          "persistence": 322.69914773653363,
+          "ridge": 321.1981242591641,
+          "residual_mlp": 321.13454452394984
+        },
+        {
+          "time": 28560.0,
+          "actual": 321.93867272466673,
+          "persistence": 320.9109459722814,
+          "ridge": 322.5872829597766,
+          "residual_mlp": 322.6112721361348
+        },
+        {
+          "time": 28578.0,
+          "actual": 311.9694745713882,
+          "persistence": 314.27420610159294,
+          "ridge": 311.7979822986079,
+          "residual_mlp": 312.2016099628825
+        },
+        {
+          "time": 28599.0,
+          "actual": 301.3016843112188,
+          "persistence": 303.77745339691484,
+          "ridge": 301.4324746158453,
+          "residual_mlp": 301.6876237785975
+        },
+        {
+          "time": 28617.0,
+          "actual": 292.730665756219,
+          "persistence": 294.3211037230099,
+          "ridge": 292.74204990466257,
+          "residual_mlp": 292.7516555094337
+        },
+        {
+          "time": 28638.0,
+          "actual": 288.50274529920307,
+          "persistence": 290.3114209553119,
+          "ridge": 289.8425575155154,
+          "residual_mlp": 289.5867272551187
+        },
+        {
+          "time": 28659.0,
+          "actual": 280.44406751882326,
+          "persistence": 281.18034445050296,
+          "ridge": 281.2011129424726,
+          "residual_mlp": 281.5424217119093
+        },
+        {
+          "time": 28677.0,
+          "actual": 278.76459287633816,
+          "persistence": 277.31627481008235,
+          "ridge": 278.70342558991075,
+          "residual_mlp": 278.887789079642
+        },
+        {
+          "time": 28698.0,
+          "actual": 264.0131620830521,
+          "persistence": 266.2201181631156,
+          "ridge": 266.0396874076437,
+          "residual_mlp": 266.2110333382379
+        },
+        {
+          "time": 28716.0,
+          "actual": 255.93477500023224,
+          "persistence": 259.49147118118606,
+          "ridge": 257.03701352928226,
+          "residual_mlp": 257.51014644907843
+        },
+        {
+          "time": 28737.0,
+          "actual": 254.50027360522742,
+          "persistence": 255.88106062864966,
+          "ridge": 254.50822409097015,
+          "residual_mlp": 254.83929049907007
+        },
+        {
+          "time": 28755.0,
+          "actual": 252.17701902165024,
+          "persistence": 250.53172641552018,
+          "ridge": 251.75498343927833,
+          "residual_mlp": 252.09579413115935
+        },
+        {
+          "time": 28776.0,
+          "actual": 245.50729984212975,
+          "persistence": 244.1155453674792,
+          "ridge": 244.80930523980078,
+          "residual_mlp": 245.2511238469072
+        },
+        {
+          "time": 28797.0,
+          "actual": 246.87129167444243,
+          "persistence": 247.95636529550578,
+          "ridge": 246.5873671917039,
+          "residual_mlp": 246.6069168459785
+        }
+      ],
+      "verification": {
+        "original_test_metrics_reproduced": true,
+        "normalization_matches_saved_ann": true,
+        "original_evidence_unchanged": true,
+        "validation_origins_before_latest_training_target": 0,
+        "test_origins_before_latest_validation_target": 0
+      },
+      "provenance": {
+        "file_sha256": {
+          "data\\processed\\steamgen.json": "3d9422b2994dc059bd43190f77a4a3954d4d5c447b97dfa44771643d58c160fa",
+          "data\\models\\steamgen.joblib": "d6a437bc9e4b0f1d52e6c121f9e5b7acc88ec84c553a8594bc36ea9f60732893",
+          "data\\models\\steamgen_report.json": "ceece6af442a457fbb31ab8fc19cc048bf17a5c5a6299bfdcb295154f3eecaa8"
+        },
+        "example_builder": "scripts/train_models.py::steamgen_examples"
+      },
+      "limitations": [
+        "One-step teacher-forced dynamic benchmark, not a free-running multistep or closed-loop ANN validation.",
+        "The existing test split was previously inspected, including during the earlier exploratory Ridge review. This expanded comparison is post-hoc, not a new untouched confirmation dataset.",
+        "Original target-time splits are preserved for comparability. Demand horizon boundary origins may precede the latest training/selection label; no boundary purging is claimed.",
+        "No rolling-origin folds, uncertainty intervals, or cross-plant generalization are established by this report.",
+        "Prediction improvements are not measured fuel savings or proof of closed-loop control stability.",
+        "Original ANN convergence warnings remain applicable; no ANN retraining occurred."
+      ],
+      "duration_s": 0.8971458000014536
+    },
+    "demand": {
+      "source_id": "demand",
+      "source_kind": "historical_operating_targets",
+      "primary_target": "steam_klb_h",
+      "definition": {
+        "inputs": [
+          "past_16_steam_targets",
+          "past_4_differences",
+          "known_target_calendar"
+        ],
+        "lookback_steps": 16,
+        "lookback_seconds": 14400,
+        "forecast_steps": 4,
+        "forecast_seconds": 3600,
+        "targets": [
+          "steam_klb_h"
+        ],
+        "units": [
+          "klb/h"
+        ],
+        "scope": "One-hour-ahead forecast of historical process-steam operating targets; not verified end-user metered consumption."
+      },
+      "split": {
+        "method": "chronological 70/15/15 by source row timestamp",
+        "train_samples": 17999,
+        "validation_samples": 3894,
+        "test_samples": 3837,
+        "train_target_last": "2021-11-06T14:15:00",
+        "validation_target_first": "2021-11-06T14:30:00",
+        "validation_target_last": "2021-12-17T03:45:00",
+        "test_target_first": "2021-12-17T04:00:00",
+        "test_target_last": "2022-01-26T18:45:00",
+        "source_train_end_index": 18170,
+        "source_validation_end_index": 22064,
+        "segment_windows_checked": true
+      },
+      "models": {
+        "persistence": {
+          "validation": {
+            "steam_klb_h": {
+              "mae": 14.421724244992296,
+              "rmse": 32.158218907735716,
+              "unit": "klb/h"
+            }
+          },
+          "test": {
+            "steam_klb_h": {
+              "mae": 10.65697336721397,
+              "rmse": 34.52103866563964,
+              "unit": "klb/h"
+            }
+          }
+        },
+        "ridge": {
+          "validation": {
+            "steam_klb_h": {
+              "mae": 16.746911753150936,
+              "rmse": 32.06380413269046,
+              "unit": "klb/h"
+            }
+          },
+          "test": {
+            "steam_klb_h": {
+              "mae": 12.350753861498356,
+              "rmse": 34.19478677565132,
+              "unit": "klb/h"
+            }
+          },
+          "alpha": 10000.0,
+          "warnings": []
+        },
+        "residual_mlp": {
+          "validation": {
+            "steam_klb_h": {
+              "mae": 16.873030254849247,
+              "rmse": 33.103210843533574,
+              "unit": "klb/h"
+            }
+          },
+          "test": {
+            "steam_klb_h": {
+              "mae": 14.707013326022423,
+              "rmse": 36.05188355910596,
+              "unit": "klb/h"
+            }
+          },
+          "training": {
+            "epochs": 140,
+            "seed": 42,
+            "fit_scalers_on": "training only",
+            "warnings": [
+              "Stochastic Optimizer: Maximum iterations (140) reached and the optimization hasn't converged yet."
+            ],
+            "duration_s": 4.369091300002765,
+            "sklearn_version": "1.9.1"
+          },
+          "retrained": false
+        }
+      },
+      "selection": {
+        "selected_for_forecasting": "persistence",
+        "rule": "Lowest primary-target validation MAE among persistence, validation-selected Ridge, and the saved ANN. No test score selects alpha or model. Ties follow model order.",
+        "model_order": [
+          "persistence",
+          "ridge",
+          "residual_mlp"
+        ],
+        "selected_by_target_validation_mae": {
+          "steam_klb_h": "persistence"
+        },
+        "per_target_note": "Per-target winners are diagnostics; no combined or per-target routed model is deployed.",
+        "deployment_status": "Offline comparison only; no controller or saved model artifact changed."
+      },
+      "ridge_selection": {
+        "alpha_grid": [
+          0.01,
+          0.1,
+          1.0,
+          10.0,
+          100.0,
+          1000.0,
+          10000.0
+        ],
+        "selected_alpha": 10000.0,
+        "primary_target": "steam_klb_h",
+        "metric": "validation MAE",
+        "tie_break": "First/smallest alpha in the fixed ascending grid",
+        "definition": "Training-only StandardScaler on identical ANN features and residual targets; multi-output Ridge with intercept, SVD solver; add persistence after inverse transform.",
+        "fit_scope": "Training rows only. No refit on train+validation.",
+        "validation_candidates": [
+          {
+            "alpha": 0.01,
+            "validation": {
+              "steam_klb_h": {
+                "mae": 17.091110320048674,
+                "rmse": 32.08268627004937,
+                "unit": "klb/h"
+              }
+            }
+          },
+          {
+            "alpha": 0.1,
+            "validation": {
+              "steam_klb_h": {
+                "mae": 17.09107667782912,
+                "rmse": 32.08266377798696,
+                "unit": "klb/h"
+              }
+            }
+          },
+          {
+            "alpha": 1.0,
+            "validation": {
+              "steam_klb_h": {
+                "mae": 17.090742381771122,
+                "rmse": 32.08244065793515,
+                "unit": "klb/h"
+              }
+            }
+          },
+          {
+            "alpha": 10.0,
+            "validation": {
+              "steam_klb_h": {
+                "mae": 17.08765745602278,
+                "rmse": 32.0803709184734,
+                "unit": "klb/h"
+              }
+            }
+          },
+          {
+            "alpha": 100.0,
+            "validation": {
+              "steam_klb_h": {
+                "mae": 17.067505985516103,
+                "rmse": 32.06732222366442,
+                "unit": "klb/h"
+              }
+            }
+          },
+          {
+            "alpha": 1000.0,
+            "validation": {
+              "steam_klb_h": {
+                "mae": 16.980356025131766,
+                "rmse": 32.02926942918023,
+                "unit": "klb/h"
+              }
+            }
+          },
+          {
+            "alpha": 10000.0,
+            "validation": {
+              "steam_klb_h": {
+                "mae": 16.746911753150936,
+                "rmse": 32.06380413269046,
+                "unit": "klb/h"
+              }
+            }
+          }
+        ]
+      },
+      "holdout_preview": [
+        {
+          "time": "2021-12-17T04:00:00",
+          "actual": 868.7274,
+          "persistence": 870.8024,
+          "ridge": 863.967309279373,
+          "residual_mlp": 867.568674462155
+        },
+        {
+          "time": "2021-12-17T08:15:00",
+          "actual": 491.73822,
+          "persistence": 491.39325,
+          "ridge": 507.34490558114095,
+          "residual_mlp": 603.1220191457757
+        },
+        {
+          "time": "2021-12-17T12:45:00",
+          "actual": 484.32343,
+          "persistence": 485.08646,
+          "ridge": 486.71164796370914,
+          "residual_mlp": 487.6919101282913
+        },
+        {
+          "time": "2021-12-17T17:00:00",
+          "actual": 488.2349,
+          "persistence": 486.35123,
+          "ridge": 485.9496448583742,
+          "residual_mlp": 484.38016330362035
+        },
+        {
+          "time": "2021-12-17T21:30:00",
+          "actual": 486.78696,
+          "persistence": 486.86877,
+          "ridge": 488.7585807848251,
+          "residual_mlp": 492.3929448870681
+        },
+        {
+          "time": "2021-12-18T01:45:00",
+          "actual": 486.47473,
+          "persistence": 482.16223,
+          "ridge": 486.8804143170202,
+          "residual_mlp": 488.9263011629643
+        },
+        {
+          "time": "2021-12-18T06:15:00",
+          "actual": 486.51102,
+          "persistence": 486.05142,
+          "ridge": 491.08353825929964,
+          "residual_mlp": 492.77867262752164
+        },
+        {
+          "time": "2021-12-18T10:30:00",
+          "actual": 485.33823,
+          "persistence": 485.7732,
+          "ridge": 488.36569961566755,
+          "residual_mlp": 490.4650833426114
+        },
+        {
+          "time": "2021-12-18T15:00:00",
+          "actual": 489.58777,
+          "persistence": 488.83246,
+          "ridge": 488.60740749330176,
+          "residual_mlp": 489.1409788111229
+        },
+        {
+          "time": "2021-12-18T19:15:00",
+          "actual": 479.66504,
+          "persistence": 485.592,
+          "ridge": 486.07273076526536,
+          "residual_mlp": 490.74673269987545
+        },
+        {
+          "time": "2021-12-18T23:45:00",
+          "actual": 476.75647,
+          "persistence": 479.84958,
+          "ridge": 483.61167723032935,
+          "residual_mlp": 481.51855109546614
+        },
+        {
+          "time": "2021-12-19T04:00:00",
+          "actual": 473.0669,
+          "persistence": 475.9912,
+          "ridge": 481.59364413073564,
+          "residual_mlp": 478.50160870838755
+        },
+        {
+          "time": "2021-12-19T08:30:00",
+          "actual": 472.8621,
+          "persistence": 473.47528,
+          "ridge": 477.86840007860053,
+          "residual_mlp": 483.6799625262326
+        },
+        {
+          "time": "2021-12-19T12:45:00",
+          "actual": 511.6087,
+          "persistence": 507.83075,
+          "ridge": 504.97595066177536,
+          "residual_mlp": 487.0327595859977
+        },
+        {
+          "time": "2021-12-19T17:15:00",
+          "actual": 531.6447,
+          "persistence": 527.4084,
+          "ridge": 525.6740359308062,
+          "residual_mlp": 520.9261828027622
+        },
+        {
+          "time": "2021-12-19T21:30:00",
+          "actual": 486.5718,
+          "persistence": 501.0925,
+          "ridge": 502.98907632031165,
+          "residual_mlp": 502.66584556371004
+        },
+        {
+          "time": "2021-12-20T02:00:00",
+          "actual": 481.61703,
+          "persistence": 481.7028,
+          "ridge": 486.85595605306224,
+          "residual_mlp": 493.77342185612434
+        },
+        {
+          "time": "2021-12-20T06:15:00",
+          "actual": 477.83258,
+          "persistence": 478.8663,
+          "ridge": 484.4164416752966,
+          "residual_mlp": 478.96187181892407
+        },
+        {
+          "time": "2021-12-20T10:45:00",
+          "actual": 472.57782,
+          "persistence": 473.29263,
+          "ridge": 476.49111897485454,
+          "residual_mlp": 486.01978529431534
+        },
+        {
+          "time": "2021-12-20T15:00:00",
+          "actual": 470.1157,
+          "persistence": 468.84494,
+          "ridge": 469.66099821531367,
+          "residual_mlp": 472.49508981867064
+        },
+        {
+          "time": "2021-12-20T19:30:00",
+          "actual": 477.426,
+          "persistence": 477.37054,
+          "ridge": 477.9753177644896,
+          "residual_mlp": 480.98969484559115
+        },
+        {
+          "time": "2021-12-20T23:45:00",
+          "actual": 479.48392,
+          "persistence": 480.985,
+          "ridge": 484.4310724272983,
+          "residual_mlp": 487.79294817573344
+        },
+        {
+          "time": "2021-12-21T04:15:00",
+          "actual": 474.90338,
+          "persistence": 475.504,
+          "ridge": 481.56146092914014,
+          "residual_mlp": 487.89873186228044
+        },
+        {
+          "time": "2021-12-21T08:30:00",
+          "actual": 469.293,
+          "persistence": 471.80774,
+          "ridge": 476.7003749928427,
+          "residual_mlp": 472.12283334494185
+        },
+        {
+          "time": "2021-12-21T13:00:00",
+          "actual": 502.69385,
+          "persistence": 509.42612,
+          "ridge": 507.5703275818253,
+          "residual_mlp": 488.3556307806715
+        },
+        {
+          "time": "2021-12-21T17:15:00",
+          "actual": 479.08768,
+          "persistence": 476.911,
+          "ridge": 477.9388172370416,
+          "residual_mlp": 487.0712079349366
+        },
+        {
+          "time": "2021-12-21T21:45:00",
+          "actual": 486.41486,
+          "persistence": 482.86154,
+          "ridge": 484.9020300924534,
+          "residual_mlp": 489.9062781792666
+        },
+        {
+          "time": "2021-12-22T02:00:00",
+          "actual": 478.02197,
+          "persistence": 479.93863,
+          "ridge": 485.39984094276167,
+          "residual_mlp": 490.1989111503633
+        },
+        {
+          "time": "2021-12-22T06:30:00",
+          "actual": 478.9741,
+          "persistence": 478.64236,
+          "ridge": 484.2667720654699,
+          "residual_mlp": 474.2414767265793
+        },
+        {
+          "time": "2021-12-22T10:45:00",
+          "actual": 475.95096,
+          "persistence": 475.1335,
+          "ridge": 478.429442060318,
+          "residual_mlp": 476.91650095036084
+        },
+        {
+          "time": "2021-12-22T15:15:00",
+          "actual": 483.50583,
+          "persistence": 479.11148,
+          "ridge": 479.451724113237,
+          "residual_mlp": 481.73519837385584
+        },
+        {
+          "time": "2021-12-22T19:30:00",
+          "actual": 490.8154,
+          "persistence": 491.62994,
+          "ridge": 492.07202803423655,
+          "residual_mlp": 484.65589584751206
+        },
+        {
+          "time": "2021-12-23T00:00:00",
+          "actual": 488.0661,
+          "persistence": 491.35852,
+          "ridge": 494.9260861367049,
+          "residual_mlp": 490.24153375507024
+        },
+        {
+          "time": "2021-12-23T04:30:00",
+          "actual": 482.51147,
+          "persistence": 485.1485,
+          "ridge": 490.85284008443324,
+          "residual_mlp": 488.417243721396
+        },
+        {
+          "time": "2021-12-23T08:45:00",
+          "actual": 484.36407,
+          "persistence": 484.55,
+          "ridge": 488.67900561540904,
+          "residual_mlp": 483.644874401779
+        },
+        {
+          "time": "2021-12-23T13:15:00",
+          "actual": 484.9699,
+          "persistence": 484.66183,
+          "ridge": 485.8088846447873,
+          "residual_mlp": 485.24483169384854
+        },
+        {
+          "time": "2021-12-23T17:30:00",
+          "actual": 491.75388,
+          "persistence": 493.08322,
+          "ridge": 492.60962493394726,
+          "residual_mlp": 482.8681380749066
+        },
+        {
+          "time": "2021-12-23T22:00:00",
+          "actual": 490.12448,
+          "persistence": 488.83044,
+          "ridge": 491.1520089843957,
+          "residual_mlp": 478.91594471631663
+        },
+        {
+          "time": "2021-12-24T02:15:00",
+          "actual": 491.12775,
+          "persistence": 490.44434,
+          "ridge": 495.20289588079333,
+          "residual_mlp": 496.09701536401195
+        },
+        {
+          "time": "2021-12-24T06:45:00",
+          "actual": 488.23367,
+          "persistence": 490.61148,
+          "ridge": 495.48091690392715,
+          "residual_mlp": 493.75061552332494
+        },
+        {
+          "time": "2021-12-24T11:00:00",
+          "actual": 489.7193,
+          "persistence": 490.2172,
+          "ridge": 492.42130136983894,
+          "residual_mlp": 489.4894235825126
+        },
+        {
+          "time": "2021-12-24T15:30:00",
+          "actual": 489.8529,
+          "persistence": 489.72537,
+          "ridge": 489.5163950159707,
+          "residual_mlp": 488.50840403490014
+        },
+        {
+          "time": "2021-12-24T19:45:00",
+          "actual": 484.71667,
+          "persistence": 485.79935,
+          "ridge": 486.6783305205409,
+          "residual_mlp": 496.61965535185243
+        },
+        {
+          "time": "2021-12-25T00:15:00",
+          "actual": 487.48108,
+          "persistence": 486.7294,
+          "ridge": 490.0093407244957,
+          "residual_mlp": 488.4346654934884
+        },
+        {
+          "time": "2021-12-25T04:30:00",
+          "actual": 486.3971,
+          "persistence": 486.048,
+          "ridge": 491.4934487953631,
+          "residual_mlp": 489.473082431625
+        },
+        {
+          "time": "2021-12-25T09:00:00",
+          "actual": 488.55722,
+          "persistence": 488.33163,
+          "ridge": 491.85042490342835,
+          "residual_mlp": 493.3742375841987
+        },
+        {
+          "time": "2021-12-25T13:15:00",
+          "actual": 482.6033,
+          "persistence": 482.2927,
+          "ridge": 483.2370333645014,
+          "residual_mlp": 485.0634202963863
+        },
+        {
+          "time": "2021-12-25T17:45:00",
+          "actual": 485.1194,
+          "persistence": 488.34464,
+          "ridge": 487.97171896024605,
+          "residual_mlp": 486.06579586038725
+        },
+        {
+          "time": "2021-12-25T22:00:00",
+          "actual": 485.61526,
+          "persistence": 482.57648,
+          "ridge": 484.8781362641435,
+          "residual_mlp": 485.4482092975367
+        },
+        {
+          "time": "2021-12-26T02:30:00",
+          "actual": 484.90515,
+          "persistence": 487.85034,
+          "ridge": 492.52237072028356,
+          "residual_mlp": 491.3380247478419
+        },
+        {
+          "time": "2021-12-26T06:45:00",
+          "actual": 489.75623,
+          "persistence": 488.66052,
+          "ridge": 493.40821568309974,
+          "residual_mlp": 484.57294583703015
+        },
+        {
+          "time": "2021-12-26T11:15:00",
+          "actual": 489.1927,
+          "persistence": 488.93134,
+          "ridge": 490.88507176730695,
+          "residual_mlp": 494.8678334232679
+        },
+        {
+          "time": "2021-12-26T15:30:00",
+          "actual": 489.1357,
+          "persistence": 489.7728,
+          "ridge": 489.483384251638,
+          "residual_mlp": 488.9350111634868
+        },
+        {
+          "time": "2021-12-26T20:00:00",
+          "actual": 483.78372,
+          "persistence": 484.48105,
+          "ridge": 485.43539800353966,
+          "residual_mlp": 479.3824209957496
+        },
+        {
+          "time": "2021-12-27T00:15:00",
+          "actual": 485.54462,
+          "persistence": 485.45776,
+          "ridge": 489.2072400809231,
+          "residual_mlp": 493.09634369019074
+        },
+        {
+          "time": "2021-12-27T04:45:00",
+          "actual": 486.76807,
+          "persistence": 484.666,
+          "ridge": 490.33788356258606,
+          "residual_mlp": 495.88960230517074
+        },
+        {
+          "time": "2021-12-27T09:00:00",
+          "actual": 488.44803,
+          "persistence": 487.70303,
+          "ridge": 491.3465202039505,
+          "residual_mlp": 491.19942379244
+        },
+        {
+          "time": "2021-12-27T13:30:00",
+          "actual": 488.39075,
+          "persistence": 485.36365,
+          "ridge": 486.23024887443125,
+          "residual_mlp": 489.00481231875
+        },
+        {
+          "time": "2021-12-27T17:45:00",
+          "actual": 484.55432,
+          "persistence": 485.1059,
+          "ridge": 485.21005883195323,
+          "residual_mlp": 477.4746623372398
+        },
+        {
+          "time": "2021-12-27T22:15:00",
+          "actual": 484.20535,
+          "persistence": 559.6638,
+          "ridge": 557.7476002128517,
+          "residual_mlp": 534.1766685257255
+        },
+        {
+          "time": "2021-12-28T02:30:00",
+          "actual": 483.84613,
+          "persistence": 485.2785,
+          "ridge": 490.5266813714411,
+          "residual_mlp": 493.5107707003523
+        },
+        {
+          "time": "2021-12-28T07:00:00",
+          "actual": 483.21872,
+          "persistence": 485.55338,
+          "ridge": 490.5969328165527,
+          "residual_mlp": 480.207145077004
+        },
+        {
+          "time": "2021-12-28T11:15:00",
+          "actual": 472.88382,
+          "persistence": 475.23743,
+          "ridge": 478.3057022697395,
+          "residual_mlp": 484.34451096019785
+        },
+        {
+          "time": "2021-12-28T15:45:00",
+          "actual": 483.6701,
+          "persistence": 483.78882,
+          "ridge": 483.70349131142285,
+          "residual_mlp": 487.425594928948
+        },
+        {
+          "time": "2021-12-28T20:15:00",
+          "actual": 481.09988,
+          "persistence": 481.60428,
+          "ridge": 483.0787153747113,
+          "residual_mlp": 494.16912838781514
+        },
+        {
+          "time": "2021-12-29T00:30:00",
+          "actual": 480.51822,
+          "persistence": 481.8971,
+          "ridge": 486.16323151028854,
+          "residual_mlp": 482.7618640386882
+        },
+        {
+          "time": "2021-12-29T05:00:00",
+          "actual": 483.52634,
+          "persistence": 482.90063,
+          "ridge": 488.62472957892584,
+          "residual_mlp": 489.18810054373864
+        },
+        {
+          "time": "2021-12-29T09:15:00",
+          "actual": 479.32114,
+          "persistence": 479.91956,
+          "ridge": 484.2732127219535,
+          "residual_mlp": 484.2138440434268
+        },
+        {
+          "time": "2021-12-29T13:45:00",
+          "actual": 479.68033,
+          "persistence": 479.684,
+          "ridge": 480.7253184418687,
+          "residual_mlp": 479.2322515065978
+        },
+        {
+          "time": "2021-12-29T18:00:00",
+          "actual": 479.22964,
+          "persistence": 479.7751,
+          "ridge": 480.27753690967535,
+          "residual_mlp": 475.0467950163278
+        },
+        {
+          "time": "2021-12-29T22:30:00",
+          "actual": 479.09103,
+          "persistence": 479.03464,
+          "ridge": 481.85868816436636,
+          "residual_mlp": 472.2670847996502
+        },
+        {
+          "time": "2021-12-30T02:45:00",
+          "actual": 521.6007,
+          "persistence": 524.88715,
+          "ridge": 527.4639487433501,
+          "residual_mlp": 517.578580150144
+        },
+        {
+          "time": "2021-12-30T07:15:00",
+          "actual": 865.1637,
+          "persistence": 876.4238,
+          "ridge": 853.7126843028606,
+          "residual_mlp": 878.7674868698531
+        },
+        {
+          "time": "2021-12-30T11:30:00",
+          "actual": 796.079,
+          "persistence": 800.36725,
+          "ridge": 793.6961100532268,
+          "residual_mlp": 800.7278471090958
+        },
+        {
+          "time": "2021-12-30T16:00:00",
+          "actual": 802.119,
+          "persistence": 799.9252,
+          "ridge": 789.8643867203311,
+          "residual_mlp": 804.5817335870289
+        },
+        {
+          "time": "2021-12-30T20:15:00",
+          "actual": 802.0349,
+          "persistence": 798.1033,
+          "ridge": 789.6246342073422,
+          "residual_mlp": 796.0411115108369
+        },
+        {
+          "time": "2021-12-31T00:45:00",
+          "actual": 794.74695,
+          "persistence": 799.74854,
+          "ridge": 793.7794195742212,
+          "residual_mlp": 788.6636298931274
+        },
+        {
+          "time": "2021-12-31T05:00:00",
+          "actual": 803.4264,
+          "persistence": 798.73987,
+          "ridge": 794.0762510001969,
+          "residual_mlp": 796.3304773533013
+        },
+        {
+          "time": "2021-12-31T09:30:00",
+          "actual": 796.56433,
+          "persistence": 794.9742,
+          "ridge": 788.8787420153966,
+          "residual_mlp": 803.0554411527628
+        },
+        {
+          "time": "2021-12-31T13:45:00",
+          "actual": 800.5116,
+          "persistence": 800.5293,
+          "ridge": 790.8344575518341,
+          "residual_mlp": 796.093163087002
+        },
+        {
+          "time": "2021-12-31T18:15:00",
+          "actual": 802.30286,
+          "persistence": 805.4436,
+          "ridge": 795.1147357621007,
+          "residual_mlp": 801.6996839283381
+        },
+        {
+          "time": "2021-12-31T22:30:00",
+          "actual": 797.5982,
+          "persistence": 799.0541,
+          "ridge": 791.7821946547376,
+          "residual_mlp": 804.186944419684
+        },
+        {
+          "time": "2022-01-01T03:00:00",
+          "actual": 829.7301,
+          "persistence": 832.24664,
+          "ridge": 825.1992322439792,
+          "residual_mlp": 822.8439814502979
+        },
+        {
+          "time": "2022-01-01T07:15:00",
+          "actual": 827.67285,
+          "persistence": 834.0437,
+          "ridge": 827.2889215106079,
+          "residual_mlp": 830.7241869981449
+        },
+        {
+          "time": "2022-01-01T11:45:00",
+          "actual": 827.57874,
+          "persistence": 827.98425,
+          "ridge": 818.6250748286527,
+          "residual_mlp": 829.8910640204077
+        },
+        {
+          "time": "2022-01-01T16:00:00",
+          "actual": 833.562,
+          "persistence": 832.6833,
+          "ridge": 821.0806553726919,
+          "residual_mlp": 819.7714973276994
+        },
+        {
+          "time": "2022-01-01T20:30:00",
+          "actual": 827.5252,
+          "persistence": 831.5355,
+          "ridge": 821.8672025062989,
+          "residual_mlp": 830.9890793271032
+        },
+        {
+          "time": "2022-01-02T00:45:00",
+          "actual": 831.74115,
+          "persistence": 830.693,
+          "ridge": 823.0746766949384,
+          "residual_mlp": 808.7576587843563
+        },
+        {
+          "time": "2022-01-02T05:15:00",
+          "actual": 828.58984,
+          "persistence": 831.6962,
+          "ridge": 825.9004733671237,
+          "residual_mlp": 831.3253075367932
+        },
+        {
+          "time": "2022-01-02T09:30:00",
+          "actual": 858.9418,
+          "persistence": 863.0664,
+          "ridge": 851.8534678175511,
+          "residual_mlp": 849.4523428991412
+        },
+        {
+          "time": "2022-01-02T14:00:00",
+          "actual": 882.16907,
+          "persistence": 867.1703,
+          "ridge": 854.3321059631337,
+          "residual_mlp": 861.7137457866111
+        },
+        {
+          "time": "2022-01-02T18:15:00",
+          "actual": 929.8914,
+          "persistence": 929.0491,
+          "ridge": 910.0194595056803,
+          "residual_mlp": 901.6049384539256
+        },
+        {
+          "time": "2022-01-02T22:45:00",
+          "actual": 895.2983,
+          "persistence": 894.7196,
+          "ridge": 885.0067272937973,
+          "residual_mlp": 869.160499511167
+        },
+        {
+          "time": "2022-01-03T03:00:00",
+          "actual": 925.96924,
+          "persistence": 926.0814,
+          "ridge": 915.3898202511211,
+          "residual_mlp": 928.1719259404097
+        },
+        {
+          "time": "2022-01-03T07:30:00",
+          "actual": 948.45935,
+          "persistence": 949.2916,
+          "ridge": 938.4938122901709,
+          "residual_mlp": 955.6595566108767
+        },
+        {
+          "time": "2022-01-03T12:00:00",
+          "actual": 985.345,
+          "persistence": 985.88293,
+          "ridge": 966.4546893992632,
+          "residual_mlp": 1004.7331610352609
+        },
+        {
+          "time": "2022-01-03T21:30:00",
+          "actual": 981.0254,
+          "persistence": 976.95496,
+          "ridge": 961.5458677091675,
+          "residual_mlp": 963.3690466601568
+        },
+        {
+          "time": "2022-01-04T02:00:00",
+          "actual": 915.5856,
+          "persistence": 918.1153,
+          "ridge": 910.9229901569416,
+          "residual_mlp": 887.0278044626679
+        },
+        {
+          "time": "2022-01-04T06:15:00",
+          "actual": 985.7379,
+          "persistence": 984.5775,
+          "ridge": 968.7511366435373,
+          "residual_mlp": 950.2578296306717
+        },
+        {
+          "time": "2022-01-04T10:45:00",
+          "actual": 556.8768,
+          "persistence": 886.41034,
+          "ridge": 882.9096508742941,
+          "residual_mlp": 862.6695784953895
+        },
+        {
+          "time": "2022-01-04T15:00:00",
+          "actual": 593.6722,
+          "persistence": 607.2185,
+          "ridge": 603.6258558572281,
+          "residual_mlp": 545.281941967301
+        },
+        {
+          "time": "2022-01-04T19:30:00",
+          "actual": 614.1019,
+          "persistence": 599.06085,
+          "ridge": 596.1607905974267,
+          "residual_mlp": 593.0991557374908
+        },
+        {
+          "time": "2022-01-04T23:45:00",
+          "actual": 596.91626,
+          "persistence": 609.63135,
+          "ridge": 609.0959899325585,
+          "residual_mlp": 600.800836867676
+        },
+        {
+          "time": "2022-01-05T04:15:00",
+          "actual": 587.54565,
+          "persistence": 582.66626,
+          "ridge": 586.547289912288,
+          "residual_mlp": 590.9327792869497
+        },
+        {
+          "time": "2022-01-05T08:30:00",
+          "actual": 596.45483,
+          "persistence": 570.6343,
+          "ridge": 572.5696491555882,
+          "residual_mlp": 578.2977141940734
+        },
+        {
+          "time": "2022-01-05T13:00:00",
+          "actual": 570.4775,
+          "persistence": 581.51886,
+          "ridge": 579.7535126835143,
+          "residual_mlp": 578.047703993164
+        },
+        {
+          "time": "2022-01-05T17:15:00",
+          "actual": 588.71124,
+          "persistence": 582.75793,
+          "ridge": 578.9175176496478,
+          "residual_mlp": 563.1166907764839
+        },
+        {
+          "time": "2022-01-05T21:45:00",
+          "actual": 881.334,
+          "persistence": 886.4104,
+          "ridge": 862.0923294357891,
+          "residual_mlp": 642.7616645695455
+        },
+        {
+          "time": "2022-01-06T02:00:00",
+          "actual": 845.9922,
+          "persistence": 846.312,
+          "ridge": 838.0999193729555,
+          "residual_mlp": 821.1605657652732
+        },
+        {
+          "time": "2022-01-06T06:30:00",
+          "actual": 487.14703,
+          "persistence": 486.96158,
+          "ridge": 503.3695452168218,
+          "residual_mlp": 598.0533014130556
+        },
+        {
+          "time": "2022-01-06T10:45:00",
+          "actual": 487.77408,
+          "persistence": 487.8301,
+          "ridge": 490.44605657680984,
+          "residual_mlp": 487.12184943085134
+        },
+        {
+          "time": "2022-01-06T15:15:00",
+          "actual": 489.4654,
+          "persistence": 488.9087,
+          "ridge": 488.96881144293087,
+          "residual_mlp": 492.7912181092519
+        },
+        {
+          "time": "2022-01-06T19:30:00",
+          "actual": 487.85635,
+          "persistence": 489.3134,
+          "ridge": 490.0016848473642,
+          "residual_mlp": 487.9002756671886
+        },
+        {
+          "time": "2022-01-07T00:00:00",
+          "actual": 494.99713,
+          "persistence": 489.57245,
+          "ridge": 493.0194712045964,
+          "residual_mlp": 495.21165707690704
+        },
+        {
+          "time": "2022-01-07T04:15:00",
+          "actual": 495.54782,
+          "persistence": 495.74808,
+          "ridge": 500.76385405231946,
+          "residual_mlp": 494.72089952214424
+        },
+        {
+          "time": "2022-01-07T08:45:00",
+          "actual": 491.17938,
+          "persistence": 495.95312,
+          "ridge": 499.58985972802947,
+          "residual_mlp": 498.1089363308516
+        },
+        {
+          "time": "2022-01-07T13:00:00",
+          "actual": 496.58133,
+          "persistence": 496.28763,
+          "ridge": 496.93299367681146,
+          "residual_mlp": 494.5854680290368
+        },
+        {
+          "time": "2022-01-07T17:30:00",
+          "actual": 497.1727,
+          "persistence": 497.2143,
+          "ridge": 496.715400017185,
+          "residual_mlp": 497.9238341659021
+        },
+        {
+          "time": "2022-01-07T21:45:00",
+          "actual": 492.26245,
+          "persistence": 489.2378,
+          "ridge": 491.3038762801154,
+          "residual_mlp": 493.55892813226757
+        },
+        {
+          "time": "2022-01-08T02:15:00",
+          "actual": 492.48047,
+          "persistence": 492.36505,
+          "ridge": 496.93609767841673,
+          "residual_mlp": 495.8130572590179
+        },
+        {
+          "time": "2022-01-08T06:30:00",
+          "actual": 523.09827,
+          "persistence": 520.94403,
+          "ridge": 523.9253402150495,
+          "residual_mlp": 515.4637025052291
+        },
+        {
+          "time": "2022-01-08T11:00:00",
+          "actual": 493.5927,
+          "persistence": 493.63474,
+          "ridge": 496.5243323516202,
+          "residual_mlp": 508.99676665631654
+        },
+        {
+          "time": "2022-01-08T15:15:00",
+          "actual": 494.71545,
+          "persistence": 494.14432,
+          "ridge": 493.7460119543746,
+          "residual_mlp": 494.81687045982136
+        },
+        {
+          "time": "2022-01-08T19:45:00",
+          "actual": 578.1045,
+          "persistence": 497.59705,
+          "ridge": 497.78530896809013,
+          "residual_mlp": 496.31802041217435
+        },
+        {
+          "time": "2022-01-09T00:00:00",
+          "actual": 497.2371,
+          "persistence": 496.5964,
+          "ridge": 502.45913997147034,
+          "residual_mlp": 507.89973622703457
+        },
+        {
+          "time": "2022-01-09T04:30:00",
+          "actual": 513.9316,
+          "persistence": 513.13165,
+          "ridge": 517.379763759968,
+          "residual_mlp": 503.81511960250464
+        },
+        {
+          "time": "2022-01-09T09:00:00",
+          "actual": 512.92786,
+          "persistence": 514.4521,
+          "ridge": 517.1755382893109,
+          "residual_mlp": 521.5905142626812
+        },
+        {
+          "time": "2022-01-09T13:15:00",
+          "actual": 512.4789,
+          "persistence": 512.2437,
+          "ridge": 512.1719836944973,
+          "residual_mlp": 511.7891432825549
+        },
+        {
+          "time": "2022-01-09T17:45:00",
+          "actual": 514.51373,
+          "persistence": 513.06195,
+          "ridge": 511.9674881777283,
+          "residual_mlp": 505.739170080872
+        },
+        {
+          "time": "2022-01-09T22:00:00",
+          "actual": 513.4335,
+          "persistence": 513.4578,
+          "ridge": 514.6787866454349,
+          "residual_mlp": 509.45741170583324
+        },
+        {
+          "time": "2022-01-10T02:30:00",
+          "actual": 504.84116,
+          "persistence": 504.717,
+          "ridge": 509.5178702624747,
+          "residual_mlp": 513.9631240711145
+        },
+        {
+          "time": "2022-01-10T06:45:00",
+          "actual": 504.79572,
+          "persistence": 504.3334,
+          "ridge": 508.81542626560054,
+          "residual_mlp": 501.77002336833584
+        },
+        {
+          "time": "2022-01-10T11:15:00",
+          "actual": 502.7896,
+          "persistence": 503.7569,
+          "ridge": 505.42771633525143,
+          "residual_mlp": 512.3472128234772
+        },
+        {
+          "time": "2022-01-10T15:30:00",
+          "actual": 503.03256,
+          "persistence": 502.6049,
+          "ridge": 502.0789385886275,
+          "residual_mlp": 501.37668717249306
+        },
+        {
+          "time": "2022-01-10T20:00:00",
+          "actual": 506.52472,
+          "persistence": 508.20612,
+          "ridge": 508.1886125493296,
+          "residual_mlp": 510.27281629458366
+        },
+        {
+          "time": "2022-01-11T00:15:00",
+          "actual": 518.63727,
+          "persistence": 517.60754,
+          "ridge": 519.7872431703564,
+          "residual_mlp": 512.1850533891705
+        },
+        {
+          "time": "2022-01-11T04:45:00",
+          "actual": 501.52377,
+          "persistence": 510.6173,
+          "ridge": 515.6815142360475,
+          "residual_mlp": 517.1650953393156
+        },
+        {
+          "time": "2022-01-11T09:00:00",
+          "actual": 506.88577,
+          "persistence": 507.6867,
+          "ridge": 510.94570100066113,
+          "residual_mlp": 509.4507927946054
+        },
+        {
+          "time": "2022-01-11T13:30:00",
+          "actual": 506.7952,
+          "persistence": 505.1431,
+          "ridge": 505.5674463597651,
+          "residual_mlp": 507.18306867845837
+        },
+        {
+          "time": "2022-01-11T17:45:00",
+          "actual": 510.1264,
+          "persistence": 508.45245,
+          "ridge": 507.6904380510463,
+          "residual_mlp": 509.6858168326633
+        },
+        {
+          "time": "2022-01-11T22:15:00",
+          "actual": 512.14984,
+          "persistence": 511.3807,
+          "ridge": 513.1329569083241,
+          "residual_mlp": 514.5401856587519
+        },
+        {
+          "time": "2022-01-12T02:30:00",
+          "actual": 530.0645,
+          "persistence": 510.7221,
+          "ridge": 515.2966914173702,
+          "residual_mlp": 517.4400724811704
+        },
+        {
+          "time": "2022-01-12T07:00:00",
+          "actual": 533.0977,
+          "persistence": 529.15393,
+          "ridge": 532.7222313911061,
+          "residual_mlp": 526.3016284632331
+        },
+        {
+          "time": "2022-01-12T11:15:00",
+          "actual": 551.5153,
+          "persistence": 547.3015,
+          "ridge": 547.053929138552,
+          "residual_mlp": 538.5274173378115
+        },
+        {
+          "time": "2022-01-12T15:45:00",
+          "actual": 836.00806,
+          "persistence": 859.996,
+          "ridge": 821.7037552884998,
+          "residual_mlp": 820.4115270018373
+        },
+        {
+          "time": "2022-01-12T20:00:00",
+          "actual": 557.31305,
+          "persistence": 573.39166,
+          "ridge": 580.7757995775204,
+          "residual_mlp": 536.7117528527791
+        },
+        {
+          "time": "2022-01-13T00:30:00",
+          "actual": 629.5878,
+          "persistence": 643.28064,
+          "ridge": 638.6864797598888,
+          "residual_mlp": 620.4733982902325
+        },
+        {
+          "time": "2022-01-13T04:45:00",
+          "actual": 592.57544,
+          "persistence": 647.3748,
+          "ridge": 646.1594801414374,
+          "residual_mlp": 640.0336191152729
+        },
+        {
+          "time": "2022-01-13T09:15:00",
+          "actual": 631.16516,
+          "persistence": 654.35895,
+          "ridge": 651.9011590919259,
+          "residual_mlp": 654.0439587335131
+        },
+        {
+          "time": "2022-01-13T13:30:00",
+          "actual": 647.646,
+          "persistence": 640.051,
+          "ridge": 635.593380434815,
+          "residual_mlp": 640.4322525785994
+        },
+        {
+          "time": "2022-01-13T18:00:00",
+          "actual": 638.8634,
+          "persistence": 640.1212,
+          "ridge": 633.7958529170871,
+          "residual_mlp": 605.8098253334167
+        },
+        {
+          "time": "2022-01-13T22:15:00",
+          "actual": 635.15125,
+          "persistence": 630.7657,
+          "ridge": 628.6991249445495,
+          "residual_mlp": 629.011437330091
+        },
+        {
+          "time": "2022-01-14T02:45:00",
+          "actual": 619.93756,
+          "persistence": 611.2356,
+          "ridge": 613.6454962410887,
+          "residual_mlp": 608.6545757286868
+        },
+        {
+          "time": "2022-01-14T07:00:00",
+          "actual": 628.38086,
+          "persistence": 621.4938,
+          "ridge": 622.7656854589709,
+          "residual_mlp": 629.0883643385091
+        },
+        {
+          "time": "2022-01-14T11:30:00",
+          "actual": 629.3477,
+          "persistence": 640.15625,
+          "ridge": 636.0066516829542,
+          "residual_mlp": 631.5997429624969
+        },
+        {
+          "time": "2022-01-14T15:45:00",
+          "actual": 628.44116,
+          "persistence": 636.3418,
+          "ridge": 630.4603622483536,
+          "residual_mlp": 640.5735597049388
+        },
+        {
+          "time": "2022-01-14T20:15:00",
+          "actual": 617.4038,
+          "persistence": 621.5798,
+          "ridge": 619.5395281906849,
+          "residual_mlp": 619.1808413436486
+        },
+        {
+          "time": "2022-01-15T00:45:00",
+          "actual": 628.80884,
+          "persistence": 624.11926,
+          "ridge": 623.3688168348191,
+          "residual_mlp": 620.0228729151139
+        },
+        {
+          "time": "2022-01-15T05:00:00",
+          "actual": 583.0154,
+          "persistence": 647.8552,
+          "ridge": 646.5647912575938,
+          "residual_mlp": 642.460923639639
+        },
+        {
+          "time": "2022-01-15T09:30:00",
+          "actual": 573.2383,
+          "persistence": 595.5918,
+          "ridge": 596.498663068725,
+          "residual_mlp": 594.0471587153555
+        },
+        {
+          "time": "2022-01-15T13:45:00",
+          "actual": 602.7127,
+          "persistence": 582.52856,
+          "ridge": 579.688294383206,
+          "residual_mlp": 586.2235782355434
+        },
+        {
+          "time": "2022-01-15T18:15:00",
+          "actual": 596.26904,
+          "persistence": 591.6144,
+          "ridge": 588.8712069382334,
+          "residual_mlp": 580.4042976034293
+        },
+        {
+          "time": "2022-01-15T22:30:00",
+          "actual": 617.1428,
+          "persistence": 596.1782,
+          "ridge": 593.9724345005001,
+          "residual_mlp": 585.5021104074207
+        },
+        {
+          "time": "2022-01-16T08:30:00",
+          "actual": 676.7244,
+          "persistence": 576.68024,
+          "ridge": 577.3766822238874,
+          "residual_mlp": 579.3066746773997
+        },
+        {
+          "time": "2022-01-16T12:45:00",
+          "actual": 647.4251,
+          "persistence": 649.3324,
+          "ridge": 646.6492241475464,
+          "residual_mlp": 652.252919621459
+        },
+        {
+          "time": "2022-01-16T17:15:00",
+          "actual": 564.9687,
+          "persistence": 575.83844,
+          "ridge": 577.2440023575762,
+          "residual_mlp": 504.49477618419314
+        },
+        {
+          "time": "2022-01-16T21:30:00",
+          "actual": 586.96545,
+          "persistence": 595.05945,
+          "ridge": 593.3846932191324,
+          "residual_mlp": 579.8697260782023
+        },
+        {
+          "time": "2022-01-17T02:00:00",
+          "actual": 661.80396,
+          "persistence": 655.5418,
+          "ridge": 650.4253432282039,
+          "residual_mlp": 635.148865564863
+        },
+        {
+          "time": "2022-01-17T06:15:00",
+          "actual": 627.9236,
+          "persistence": 627.68616,
+          "ridge": 629.8581658958166,
+          "residual_mlp": 659.8467148919048
+        },
+        {
+          "time": "2022-01-17T15:45:00",
+          "actual": 619.40515,
+          "persistence": 631.7618,
+          "ridge": 626.8571796137787,
+          "residual_mlp": 634.7249984354015
+        },
+        {
+          "time": "2022-01-17T20:00:00",
+          "actual": 618.0637,
+          "persistence": 617.204,
+          "ridge": 613.4496134282457,
+          "residual_mlp": 612.1137427854693
+        },
+        {
+          "time": "2022-01-18T00:30:00",
+          "actual": 568.5024,
+          "persistence": 618.5164,
+          "ridge": 618.1872279131816,
+          "residual_mlp": 611.7573132530345
+        },
+        {
+          "time": "2022-01-18T04:45:00",
+          "actual": 542.7717,
+          "persistence": 543.7853,
+          "ridge": 549.0513398009648,
+          "residual_mlp": 552.040774307786
+        },
+        {
+          "time": "2022-01-18T09:15:00",
+          "actual": 553.3243,
+          "persistence": 543.468,
+          "ridge": 545.3567653736292,
+          "residual_mlp": 549.8608873635559
+        },
+        {
+          "time": "2022-01-18T13:30:00",
+          "actual": 548.76764,
+          "persistence": 541.62695,
+          "ridge": 541.1540217222611,
+          "residual_mlp": 548.3231256924694
+        },
+        {
+          "time": "2022-01-18T18:00:00",
+          "actual": 564.69336,
+          "persistence": 560.23785,
+          "ridge": 557.7699318812139,
+          "residual_mlp": 550.224649883416
+        },
+        {
+          "time": "2022-01-18T22:15:00",
+          "actual": 577.18396,
+          "persistence": 575.4635,
+          "ridge": 574.351378269688,
+          "residual_mlp": 568.0676501844861
+        },
+        {
+          "time": "2022-01-19T02:45:00",
+          "actual": 556.9006,
+          "persistence": 564.70795,
+          "ridge": 560.3942975456265,
+          "residual_mlp": 603.9126780183486
+        },
+        {
+          "time": "2022-01-19T07:00:00",
+          "actual": 555.4845,
+          "persistence": 554.4835,
+          "ridge": 557.3289685921153,
+          "residual_mlp": 559.8182648299971
+        },
+        {
+          "time": "2022-01-19T11:30:00",
+          "actual": 549.0509,
+          "persistence": 559.1579,
+          "ridge": 558.8748225583628,
+          "residual_mlp": 560.0035514039467
+        },
+        {
+          "time": "2022-01-19T15:45:00",
+          "actual": 574.5597,
+          "persistence": 559.4177,
+          "ridge": 556.053049946731,
+          "residual_mlp": 547.477255293842
+        },
+        {
+          "time": "2022-01-19T20:15:00",
+          "actual": 589.7539,
+          "persistence": 585.86566,
+          "ridge": 583.7152493463269,
+          "residual_mlp": 573.8052141831027
+        },
+        {
+          "time": "2022-01-20T00:30:00",
+          "actual": 579.64026,
+          "persistence": 575.1908,
+          "ridge": 577.4728607579933,
+          "residual_mlp": 576.9444389475781
+        },
+        {
+          "time": "2022-01-20T05:00:00",
+          "actual": 565.73254,
+          "persistence": 551.9774,
+          "ridge": 555.6971509499407,
+          "residual_mlp": 552.1255115941963
+        },
+        {
+          "time": "2022-01-20T09:15:00",
+          "actual": 565.4703,
+          "persistence": 589.94653,
+          "ridge": 589.877956526502,
+          "residual_mlp": 597.4672325066743
+        },
+        {
+          "time": "2022-01-20T13:45:00",
+          "actual": 524.15094,
+          "persistence": 506.52533,
+          "ridge": 511.1547669769251,
+          "residual_mlp": 539.5796427872305
+        },
+        {
+          "time": "2022-01-20T18:00:00",
+          "actual": 504.62634,
+          "persistence": 527.10376,
+          "ridge": 526.3177083734183,
+          "residual_mlp": 517.4706623062066
+        },
+        {
+          "time": "2022-01-20T22:30:00",
+          "actual": 513.8852,
+          "persistence": 525.8926,
+          "ridge": 527.0624931947054,
+          "residual_mlp": 505.7905837850032
+        },
+        {
+          "time": "2022-01-21T03:00:00",
+          "actual": 454.23444,
+          "persistence": 464.76416,
+          "ridge": 472.03155908578566,
+          "residual_mlp": 472.254466213848
+        },
+        {
+          "time": "2022-01-21T07:15:00",
+          "actual": 490.0285,
+          "persistence": 469.00378,
+          "ridge": 475.34088799748764,
+          "residual_mlp": 472.6189410414625
+        },
+        {
+          "time": "2022-01-21T11:45:00",
+          "actual": 545.2369,
+          "persistence": 548.424,
+          "ridge": 547.3077955896382,
+          "residual_mlp": 538.8795435385719
+        },
+        {
+          "time": "2022-01-21T16:00:00",
+          "actual": 581.03595,
+          "persistence": 545.8684,
+          "ridge": 543.5660482940466,
+          "residual_mlp": 542.4016594961373
+        },
+        {
+          "time": "2022-01-21T20:30:00",
+          "actual": 538.6807,
+          "persistence": 549.7249,
+          "ridge": 549.6138000069234,
+          "residual_mlp": 549.8578790610138
+        },
+        {
+          "time": "2022-01-22T00:45:00",
+          "actual": 595.1333,
+          "persistence": 551.9477,
+          "ridge": 553.3811924279191,
+          "residual_mlp": 545.2452234666474
+        },
+        {
+          "time": "2022-01-22T05:15:00",
+          "actual": 544.99316,
+          "persistence": 540.4437,
+          "ridge": 544.4451928281705,
+          "residual_mlp": 541.2058231266388
+        },
+        {
+          "time": "2022-01-22T09:30:00",
+          "actual": 545.2924,
+          "persistence": 566.97375,
+          "ridge": 566.3457799253682,
+          "residual_mlp": 546.9367358408866
+        },
+        {
+          "time": "2022-01-22T14:00:00",
+          "actual": 545.3216,
+          "persistence": 569.14703,
+          "ridge": 564.9620083589778,
+          "residual_mlp": 558.5422183813807
+        },
+        {
+          "time": "2022-01-22T18:15:00",
+          "actual": 539.34375,
+          "persistence": 540.63446,
+          "ridge": 540.0514413369898,
+          "residual_mlp": 545.2698024920303
+        },
+        {
+          "time": "2022-01-22T22:45:00",
+          "actual": 514.5947,
+          "persistence": 528.9341,
+          "ridge": 530.11130610104,
+          "residual_mlp": 521.8637888052821
+        },
+        {
+          "time": "2022-01-23T03:00:00",
+          "actual": 535.3258,
+          "persistence": 530.50635,
+          "ridge": 535.5320371406763,
+          "residual_mlp": 535.1568839443299
+        },
+        {
+          "time": "2022-01-23T07:30:00",
+          "actual": 505.49323,
+          "persistence": 514.1476,
+          "ridge": 517.8722064974721,
+          "residual_mlp": 513.1515883350526
+        },
+        {
+          "time": "2022-01-23T11:45:00",
+          "actual": 546.8755,
+          "persistence": 520.14734,
+          "ridge": 520.3031029165112,
+          "residual_mlp": 509.97130596614085
+        },
+        {
+          "time": "2022-01-23T16:15:00",
+          "actual": 539.1212,
+          "persistence": 527.56384,
+          "ridge": 526.5548887465676,
+          "residual_mlp": 531.0520167481453
+        },
+        {
+          "time": "2022-01-23T20:30:00",
+          "actual": 554.47424,
+          "persistence": 543.54834,
+          "ridge": 541.4461617135345,
+          "residual_mlp": 519.2853007019424
+        },
+        {
+          "time": "2022-01-24T01:00:00",
+          "actual": 542.2385,
+          "persistence": 536.4819,
+          "ridge": 540.5371751728467,
+          "residual_mlp": 547.6816097972888
+        },
+        {
+          "time": "2022-01-24T05:15:00",
+          "actual": 551.1819,
+          "persistence": 544.8179,
+          "ridge": 548.6167631469533,
+          "residual_mlp": 550.651357602743
+        },
+        {
+          "time": "2022-01-24T09:45:00",
+          "actual": 528.3861,
+          "persistence": 537.0043,
+          "ridge": 538.9417300921672,
+          "residual_mlp": 544.8555052826779
+        },
+        {
+          "time": "2022-01-24T14:00:00",
+          "actual": 527.1781,
+          "persistence": 548.2708,
+          "ridge": 546.7698133749047,
+          "residual_mlp": 547.6920090870921
+        },
+        {
+          "time": "2022-01-24T18:30:00",
+          "actual": 538.00464,
+          "persistence": 551.0007,
+          "ridge": 547.819874275429,
+          "residual_mlp": 531.2449158766087
+        },
+        {
+          "time": "2022-01-24T22:45:00",
+          "actual": 530.7871,
+          "persistence": 538.6181,
+          "ridge": 535.5191074543783,
+          "residual_mlp": 537.5142540337614
+        },
+        {
+          "time": "2022-01-25T03:15:00",
+          "actual": 548.0106,
+          "persistence": 562.34906,
+          "ridge": 563.6691318358118,
+          "residual_mlp": 552.1523549098404
+        },
+        {
+          "time": "2022-01-25T07:30:00",
+          "actual": 549.2689,
+          "persistence": 538.3098,
+          "ridge": 541.2433654897801,
+          "residual_mlp": 535.4325238375498
+        },
+        {
+          "time": "2022-01-25T12:00:00",
+          "actual": 539.2496,
+          "persistence": 539.4227,
+          "ridge": 541.1877349947205,
+          "residual_mlp": 549.0577905400547
+        },
+        {
+          "time": "2022-01-25T16:15:00",
+          "actual": 547.04297,
+          "persistence": 539.7664,
+          "ridge": 538.7206629352606,
+          "residual_mlp": 542.1881374451794
+        },
+        {
+          "time": "2022-01-25T20:45:00",
+          "actual": 526.33484,
+          "persistence": 532.4134,
+          "ridge": 534.5955528132475,
+          "residual_mlp": 545.3927020544833
+        },
+        {
+          "time": "2022-01-26T01:00:00",
+          "actual": 538.97217,
+          "persistence": 539.11285,
+          "ridge": 541.6448221816415,
+          "residual_mlp": 533.8716464388892
+        },
+        {
+          "time": "2022-01-26T05:30:00",
+          "actual": 536.4011,
+          "persistence": 531.1674,
+          "ridge": 536.6977721937648,
+          "residual_mlp": 535.8889927982103
+        },
+        {
+          "time": "2022-01-26T09:45:00",
+          "actual": 522.12585,
+          "persistence": 546.03284,
+          "ridge": 546.4749799706635,
+          "residual_mlp": 536.1299122524628
+        },
+        {
+          "time": "2022-01-26T14:15:00",
+          "actual": 437.4563,
+          "persistence": 476.80164,
+          "ridge": 479.6231612601967,
+          "residual_mlp": 431.34902532347525
+        },
+        {
+          "time": "2022-01-26T18:45:00",
+          "actual": 443.52594,
+          "persistence": 437.15295,
+          "ridge": 439.4729818674937,
+          "residual_mlp": 434.3951584295305
+        }
+      ],
+      "verification": {
+        "original_test_metrics_reproduced": true,
+        "normalization_matches_saved_ann": true,
+        "original_evidence_unchanged": true,
+        "validation_origins_before_latest_training_target": 3,
+        "test_origins_before_latest_validation_target": 3
+      },
+      "provenance": {
+        "file_sha256": {
+          "data\\processed\\demand_history.json": "6e00e279704fc3d53909c4c2570d1afb72153e968a1b088bc91ec135db0c4d85",
+          "data\\models\\demand.joblib": "ee9e0a2da254d736eb20fe96091e97bb299eb61e810e96b34e3bf671a62a1d49",
+          "data\\models\\demand_report.json": "8af425b900fa4c652d59cd2d2322ae0268a5a45057b2e8265a254397f5f41405"
+        },
+        "example_builder": "scripts/train_models.py::demand_examples"
+      },
+      "limitations": [
+        "One-hour-ahead forecast of historical process-steam operating targets; not verified end-user metered consumption.",
+        "The existing test split was previously inspected, including during the earlier exploratory Ridge review. This expanded comparison is post-hoc, not a new untouched confirmation dataset.",
+        "Original target-time splits are preserved for comparability. Demand horizon boundary origins may precede the latest training/selection label; no boundary purging is claimed.",
+        "No rolling-origin folds, uncertainty intervals, or cross-plant generalization are established by this report.",
+        "Prediction improvements are not measured fuel savings or proof of closed-loop control stability.",
+        "Original ANN convergence warnings remain applicable; no ANN retraining occurred."
+      ],
+      "duration_s": 1.0334852000087267
+    }
+  }
+}

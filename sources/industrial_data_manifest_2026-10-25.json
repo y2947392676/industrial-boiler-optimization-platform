@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-10-25",
+  "selection": [
+    "tupras_boiler_2013",
+    "hydronic_dryad_2024_b305"
+  ],
+  "decision": "User approved both downloads (2026-10-25). OpenML 41170 was downloaded directly (MD5 matches the publisher). Dryad doi:10.5061/dryad.t4b8gtj8n could not be fetched automatically (API needs a bearer token; the web link is behind a bot-detection gate), so the user downloaded the package in a browser; four files were extracted unchanged and match the Dryad SHA-256 listing. Building 305 (2 condensing gas boilers) was selected; each dataset is its own public historical source, not merged into one plant.",
+  "sources": {
+    "tupras_boiler_2013": {
+      "license": "CC0-1.0",
+      "landing_url": "https://www.openml.org/search?type=data&id=41170",
+      "download": "https://openml.org/data/v1/download/19335704/TUPRASBoilerData.arff",
+      "publisher_md5": "45d12399e9c40b7d7e61514c3b1fdb5b"
+    },
+    "hydronic_dryad_2024_b305": {
+      "license": "CC0-1.0",
+      "landing_url": "https://datadryad.org/dataset/doi:10.5061/dryad.t4b8gtj8n",
+      "publisher_api": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.t4b8gtj8n",
+      "user_download": "doi_10_5061_dryad_t4b8gtj8n__v20240727.zip (1342557112 bytes, sha256 ee79271590cee1704457030d9cc15089233c5e48a926d9691ace141f1368413e; not kept in the project)",
+      "building_selection": "tag 305: both boilers have firing rate and inlet/outlet water temperature in plausible ranges; 293/294 only on/off firing; 108 temperatures look unconverted Fahrenheit; 112/240/244 contain -17.78 degC sensor zeros"
+    }
+  },
+  "knowledge_review_pending": "sources/public_data_manifest.json is fingerprinted by the assistant knowledge bundle; it was not changed. Adding these sources there requires a knowledge review first.",
+  "files": [
+    {
+      "path": "data/raw/tupras_openml_41170/TUPRASBoilerData.arff",
+      "bytes": 4840897,
+      "sha256": "76b91a1ca72045178c8e3619dd68b4296708d205dec773776e451b56792ca835"
+    },
+    {
+      "path": "data/public_ingestion/evidence/openml_41170_2026-10-25.json",
+      "bytes": 867,
+      "sha256": "c340b901999557cefde133362b5f62ab699d0dddb04d3db8e4b3f979fa395be0"
+    },
+    {
+      "path": "data/public_ingestion/tupras_boiler_2013/manifest.json",
+      "bytes": 5306,
+      "sha256": "b261be8110fd95ba138284ab64ee54322b79b32e95474681003469452fabecd8"
+    },
+    {
+      "path": "data/public_ingestion/tupras_boiler_2013/observations.csv",
+      "bytes": 16332246,
+      "sha256": "7e8915a0f1c8631b7f126249c3ced7a4f7fd23f6cba0a37d484cd015af6d272e"
+    },
+    {
+      "path": "data/public_ingestion/tupras_boiler_2013/quality_report.json",
+      "bytes": 5024,
+      "sha256": "309e5784e5b180adcc93ca3825e573d027c7beea95af738ebd43281dce56e3f0"
+    },
+    {
+      "path": "data/public_ingestion/prepare_tupras.py",
+      "bytes": 11345,
+      "sha256": "2a0b34e4272f125bb1a8e5539024ac1b82e2b0f93413ee55e3161c4494525704"
+    },
+    {
+      "path": "data/raw/hydronic_dryad_2024/ancilliary_data.rds",
+      "bytes": 45854699,
+      "sha256": "f5adb64f6a5754965b10a745df89699b76296f72d380ecafcfa5e0303cabcf32"
+    },
+    {
+      "path": "data/raw/hydronic_dryad_2024/metadata.csv",
+      "bytes": 25853,
+      "sha256": "95349d6ddbda55566dc04b652be43fa7700743bef7ae9272de2aed0412013e04"
+    },
+    {
+      "path": "data/raw/hydronic_dryad_2024/README.md",
+      "bytes": 10910,
+      "sha256": "5feb97cba613f081bc8848ad26f954cdf5a47e14995931c1d272f028dfd3e027"
+    },
+    {
+      "path": "data/raw/hydronic_dryad_2024/vars_available_by_building.csv",
+      "bytes": 22507,
+      "sha256": "a9514f1ed0cbad27ec905a7cf9a6c750f91de70fbd427b199efa277fd0909a5a"
+    },
+    {
+      "path": "data/public_ingestion/hydronic_dryad_2024_b305/manifest.json",
+      "bytes": 6207,
+      "sha256": "58845094b61defc3f21eb41cab02d9d10f69459ebaf5374a4292be84e0fbb301"
+    },
+    {
+      "path": "data/public_ingestion/hydronic_dryad_2024_b305/observations.csv",
+      "bytes": 19894306,
+      "sha256": "3ff263d9ab23f16f5f5e13730fe2eecf54234445bf4a135917004d3ff46ec530"
+    },
+    {
+      "path": "data/public_ingestion/hydronic_dryad_2024_b305/quality_report.json",
+      "bytes": 4687,
+      "sha256": "9b4e2436d179bb3719d1adc613cf9af76f3c09cebb5d1edbc9b09f1bbad898c2"
+    },
+    {
+      "path": "data/public_ingestion/prepare_hydronic.py",
+      "bytes": 11554,
+      "sha256": "8d6c5ed666e46df226a6bea96f6e9bddaf814abb52510453cb2bb0d3cd04b7f7"
+    }
+  ]
+}

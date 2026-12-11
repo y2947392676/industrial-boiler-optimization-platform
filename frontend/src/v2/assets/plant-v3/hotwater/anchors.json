@@ -1,0 +1,560 @@
+{
+ "boilers": [
+  {
+   "unit": "boiler-0",
+   "centre": [
+    -6.2,
+    0.952,
+    -2.4
+   ],
+   "anchors": {
+    "Burner": [
+     -6.2,
+     1.32,
+     -1.701
+    ],
+    "SupplyOutlet": [
+     -6.03,
+     1.43,
+     -3.319
+    ],
+    "ReturnInlet": [
+     -6.03,
+     0.52,
+     -3.319
+    ],
+    "FlueOutlet": [
+     -6.37,
+     1.925,
+     -2.799
+    ]
+   }
+  },
+  {
+   "unit": "boiler-1",
+   "centre": [
+    -4.799825,
+    0.952,
+    -2.4
+   ],
+   "anchors": {
+    "Burner": [
+     -4.799825,
+     1.32,
+     -1.701
+    ],
+    "SupplyOutlet": [
+     -4.629825,
+     1.43,
+     -3.319
+    ],
+    "ReturnInlet": [
+     -4.629825,
+     0.52,
+     -3.319
+    ],
+    "FlueOutlet": [
+     -4.969825,
+     1.925,
+     -2.799
+    ]
+   }
+  }
+ ],
+ "equipment": {
+  "system-pumps": [
+   4.6,
+   0.75,
+   -8.0
+  ],
+  "hydraulic-separator": [
+   -1.2,
+   2.0,
+   -6.4
+  ],
+  "manifolds": [
+   7.7,
+   2.5,
+   -10.8
+  ],
+  "expansion-tank": [
+   15.9,
+   1.4,
+   -9.8
+  ],
+  "water-treatment": [
+   15.2,
+   1.0,
+   -3.6
+  ]
+ },
+ "tour": [
+  {
+   "title": "overview",
+   "position": [
+    11,
+    10.5,
+    12
+   ],
+   "target": [
+    -3.0,
+    1.8,
+    -5.5
+   ]
+  },
+  {
+   "title": "boilers",
+   "nodes": [
+    "boiler-0__SupplyOutlet",
+    "boiler-1__SupplyOutlet"
+   ],
+   "position": [
+    -1.2999125000000005,
+    3.6,
+    3.4
+   ],
+   "target": [
+    -5.7999125000000005,
+    1.3,
+    -3.4
+   ]
+  },
+  {
+   "title": "burnerScreen",
+   "nodes": [
+    "boiler-{lit}__Burner"
+   ],
+   "position": [
+    -3.699912500000001,
+    2.0,
+    2.4
+   ],
+   "target": [
+    -5.499912500000001,
+    1.2,
+    -1.6
+   ]
+  },
+  {
+   "title": "connections",
+   "nodes": [
+    "boiler-{lit}__SupplyOutlet",
+    "boiler-{lit}__ReturnInlet"
+   ],
+   "position": [
+    -1.8999125000000006,
+    2.8,
+    -5.6
+   ],
+   "target": [
+    -5.499912500000001,
+    1.2,
+    -4.0
+   ]
+  },
+  {
+   "title": "separator",
+   "nodes": [
+    "hydraulic-separator"
+   ],
+   "position": [
+    3.5,
+    4.0,
+    -1.5
+   ],
+   "target": [
+    -1.2,
+    2.0,
+    -6.4
+   ]
+  },
+  {
+   "title": "pumps",
+   "nodes": [
+    "system-pumps"
+   ],
+   "position": [
+    10.0,
+    4.5,
+    -1.0
+   ],
+   "target": [
+    4.6,
+    1.5,
+    -8.5
+   ]
+  },
+  {
+   "title": "manifolds",
+   "nodes": [
+    "manifolds"
+   ],
+   "position": [
+    9.0,
+    6.5,
+    -2.0
+   ],
+   "target": [
+    7.7,
+    4.0,
+    -10.8
+   ]
+  },
+  {
+   "title": "overview",
+   "position": [
+    11,
+    10.5,
+    12
+   ],
+   "target": [
+    -3.0,
+    1.8,
+    -5.5
+   ]
+  }
+ ],
+ "effects": {
+  "displays": [
+   {
+    "node": "boiler-0__Display",
+    "boiler": 0
+   },
+   {
+    "node": "boiler-1__Display",
+    "boiler": 1
+   }
+  ],
+  "plumes": [
+   {
+    "anchor": "flue-0__Anchor_Plume",
+    "boiler": 0,
+    "scale": 1.0,
+    "colour": "steam"
+   },
+   {
+    "anchor": "flue-1__Anchor_Plume",
+    "boiler": 1,
+    "scale": 1.0,
+    "colour": "steam"
+   }
+  ]
+ },
+ "kind": "hotwater",
+ "camera": {
+  "position": [
+   11,
+   10.5,
+   12
+  ],
+  "target": [
+   -3.0,
+   1.8,
+   -5.5
+  ],
+  "fov": 35
+ },
+ "note": "Two real Raypak XTherm 1505A boilers (Dryad metadata) in a reference high-bay plant hall; hall, pumps, manifolds and other equipment are a reference arrangement.",
+ "pipe_ends": {
+  "supply-branch-0": [
+   [
+    -6.03,
+    1.43,
+    -3.319
+   ],
+   [
+    -6.03,
+    2.65,
+    -4.0
+   ]
+  ],
+  "return-branch-0": [
+   [
+    -6.03,
+    2.3,
+    -4.45
+   ],
+   [
+    -6.03,
+    0.52,
+    -3.319
+   ]
+  ],
+  "supply-branch-1": [
+   [
+    -4.63,
+    1.43,
+    -3.319
+   ],
+   [
+    -4.63,
+    2.65,
+    -4.0
+   ]
+  ],
+  "return-branch-1": [
+   [
+    -4.63,
+    2.3,
+    -4.45
+   ],
+   [
+    -4.63,
+    0.52,
+    -3.319
+   ]
+  ],
+  "supply-header-run": [
+   [
+    -6.65,
+    2.65,
+    -4.0
+   ],
+   [
+    -1.65,
+    2.65,
+    -6.4
+   ]
+  ],
+  "return-header-run": [
+   [
+    -1.65,
+    1.2,
+    -6.4
+   ],
+   [
+    -6.65,
+    2.3,
+    -4.45
+   ]
+  ],
+  "system-pumps__suctionmain": [
+   [
+    -0.75,
+    2.9,
+    -6.4
+   ],
+   [
+    7.4,
+    2.9,
+    -6.6
+   ]
+  ],
+  "manifolds__zoneS0": [
+   [
+    3.8,
+    3.96,
+    -10.4
+   ],
+   [
+    3.8,
+    8.6,
+    -11.8
+   ]
+  ],
+  "manifolds__zoneR0": [
+   [
+    4.25,
+    8.1,
+    -11.8
+   ],
+   [
+    4.25,
+    1.86,
+    -11.3
+   ]
+  ],
+  "manifolds__zoneS1": [
+   [
+    6.0,
+    3.96,
+    -10.4
+   ],
+   [
+    6.0,
+    8.6,
+    -11.8
+   ]
+  ],
+  "manifolds__zoneR1": [
+   [
+    6.45,
+    8.1,
+    -11.8
+   ],
+   [
+    6.45,
+    1.86,
+    -11.3
+   ]
+  ],
+  "manifolds__zoneS2": [
+   [
+    8.2,
+    3.96,
+    -10.4
+   ],
+   [
+    8.2,
+    8.6,
+    -11.8
+   ]
+  ],
+  "manifolds__zoneR2": [
+   [
+    8.65,
+    8.1,
+    -11.8
+   ],
+   [
+    8.65,
+    1.86,
+    -11.3
+   ]
+  ],
+  "manifolds__zoneS3": [
+   [
+    10.4,
+    3.96,
+    -10.4
+   ],
+   [
+    10.4,
+    8.6,
+    -11.8
+   ]
+  ],
+  "manifolds__zoneR3": [
+   [
+    10.85,
+    8.1,
+    -11.8
+   ],
+   [
+    10.85,
+    1.86,
+    -11.3
+   ]
+  ],
+  "manifolds__zoneS4": [
+   [
+    12.6,
+    3.96,
+    -10.4
+   ],
+   [
+    12.6,
+    8.6,
+    -11.8
+   ]
+  ],
+  "manifolds__zoneR4": [
+   [
+    13.05,
+    8.1,
+    -11.8
+   ],
+   [
+    13.05,
+    1.86,
+    -11.3
+   ]
+  ],
+  "manifolds__returnmain": [
+   [
+    1.8,
+    1.5,
+    -11.3
+   ],
+   [
+    -0.75,
+    1.5,
+    -6.4
+   ]
+  ],
+  "gas-main": [
+   [
+    19.0,
+    4.2,
+    -5.2
+   ],
+   [
+    -6.72,
+    4.2,
+    -5.2
+   ]
+  ],
+  "gas-drop-0": [
+   [
+    -6.42,
+    4.2,
+    -5.2
+   ],
+   [
+    -6.42,
+    1.6,
+    -3.249
+   ]
+  ],
+  "flue-0__vent": [
+   [
+    -6.37,
+    1.925,
+    -2.799
+   ],
+   [
+    -6.37,
+    12.0,
+    -2.799
+   ]
+  ],
+  "air-0": [
+   [
+    -6.03,
+    11.6,
+    -2.799
+   ],
+   [
+    -6.03,
+    1.925,
+    -2.799
+   ]
+  ],
+  "gas-drop-1": [
+   [
+    -5.02,
+    4.2,
+    -5.2
+   ],
+   [
+    -5.02,
+    1.6,
+    -3.249
+   ]
+  ],
+  "flue-1__vent": [
+   [
+    -4.97,
+    1.925,
+    -2.799
+   ],
+   [
+    -4.97,
+    12.0,
+    -2.799
+   ]
+  ],
+  "air-1": [
+   [
+    -4.63,
+    11.6,
+    -2.799
+   ],
+   [
+    -4.63,
+    1.925,
+    -2.799
+   ]
+  ]
+ }
+}

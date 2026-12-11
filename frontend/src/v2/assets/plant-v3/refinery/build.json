@@ -1,0 +1,32 @@
+{
+ "kind": "refinery",
+ "blender": "5.2.2 LTS",
+ "pipes": 8,
+ "triangles": 37056,
+ "outputs": {
+  "frontend/src/v2/assets/plant-v3/refinery/plant-scene.glb": {
+   "bytes": 1399020,
+   "sha256": "6b14cc65acb2594f39d950e09f1f7dfd6005f048ba1305e9c5ff18a5273ed146"
+  },
+  "frontend/src/v2/assets/plant-v3/refinery/pipes.json": {
+   "bytes": 4134,
+   "sha256": "73612b6b26f0bf19302184268b3f3c9b577d116188a92d988c973ab9f30d9d0e"
+  },
+  "frontend/src/v2/assets/plant-v3/refinery/anchors.json": {
+   "bytes": 4036,
+   "sha256": "137585766690c811592f1b2b920dadf798c41e01ef6a7a85981825d485535ddb"
+  },
+  "assets/plant/v3/refinery/refinery.blend": {
+   "bytes": 391362,
+   "sha256": "11ad9d4dfc21c2f5aa81b3323e803d8e803026245094f3cabf66101ca9646173"
+  },
+  "assets/plant/v3/refinery/textures/ground.png": {
+   "bytes": 1275180,
+   "sha256": "49098966caa5e5d90304823f07e30ef7081dc0106dd5e37cdf7185e3d6748417"
+  }
+ },
+ "sources": [
+  "OpenML 41170 TUPRASBoilerData: steam ~56 t/h, 432 degC, 68.6 kgf/cm2; feedwater ~52 t/h, 142 degC, 96 kgf/cm2"
+ ],
+ "note": "Reference arrangement: refinery fuel-gas/oil steam boiler (assumed type) with deaerator, FD fan and stack; refinery background is context only."
+}

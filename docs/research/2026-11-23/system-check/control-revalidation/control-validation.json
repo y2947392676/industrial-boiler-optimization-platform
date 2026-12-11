@@ -1,0 +1,3314 @@
+{
+  "date": "2026-11-23",
+  "status": "completed",
+  "data_kind": "synthetic_same_process",
+  "engine_version": "observed-sequence-experiment-1.0",
+  "protocol": {
+    "date": "2026-11-23",
+    "status": "frozen_before_validation",
+    "horizon": 60,
+    "strategy": "balanced",
+    "cases": [
+      {
+        "case_id": "steady_nominal",
+        "scenario": "steady",
+        "demand_scale": 1.0,
+        "sensor_profile": "nominal",
+        "seed": 101
+      },
+      {
+        "case_id": "surge_nominal",
+        "scenario": "surge",
+        "demand_scale": 1.0,
+        "sensor_profile": "nominal",
+        "seed": 202
+      },
+      {
+        "case_id": "derating_nominal",
+        "scenario": "derating",
+        "demand_scale": 1.0,
+        "sensor_profile": "nominal",
+        "seed": 303
+      },
+      {
+        "case_id": "surge_overcapacity",
+        "scenario": "surge",
+        "demand_scale": 1.4,
+        "sensor_profile": "nominal",
+        "seed": 404
+      },
+      {
+        "case_id": "surge_degraded",
+        "scenario": "surge",
+        "demand_scale": 1.0,
+        "sensor_profile": "degraded",
+        "seed": 505
+      },
+      {
+        "case_id": "derating_degraded",
+        "scenario": "derating",
+        "demand_scale": 1.0,
+        "sensor_profile": "degraded",
+        "seed": 606
+      }
+    ],
+    "measurement_modes": [
+      "ideal",
+      "estimated"
+    ],
+    "controllers": [
+      "blocked_mpc",
+      "single_mpc",
+      "pi"
+    ],
+    "settings": {
+      "engine_version": "observed-sequence-experiment-1.0",
+      "data_kind": "synthetic_same_process",
+      "predictor": "fixed_nominal_physics",
+      "block_lengths": [
+        2,
+        2,
+        4
+      ],
+      "settings": {
+        "pressure_bounds_bar_abs": [
+          8.5,
+          11.5
+        ],
+        "load_bounds": [
+          0.12,
+          1.0
+        ],
+        "max_load_change_per_step": 0.14,
+        "stale_after_steps": 3,
+        "pressure_slack_weight": 300.0,
+        "terminal_inventory_weight": 5.0,
+        "terminal_inventory_scale_mj": 1000.0,
+        "slsqp_maxiter": 35,
+        "slsqp_ftol": 1e-05,
+        "observer_process_std_normalized": [
+          0.008,
+          0.008,
+          0.008,
+          0.003
+        ],
+        "observer_initial_std_normalized": [
+          0.15,
+          0.15,
+          0.15,
+          0.03
+        ]
+      },
+      "sensor_profiles": {
+        "nominal": {
+          "pressure_std_bar": 0.015,
+          "steam_std_tph": 0.12,
+          "delay_steps": 0,
+          "drop_probability": 0.0,
+          "burst_missing_steps": []
+        },
+        "degraded": {
+          "pressure_std_bar": 0.04,
+          "steam_std_tph": 0.25,
+          "delay_steps": 1,
+          "drop_probability": 0.12,
+          "burst_missing_steps": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        }
+      },
+      "nominal_predictor_parameters": {
+        "boiler_tau_s": [
+          228.0,
+          330.0,
+          258.0
+        ],
+        "tau_load_coefficient": 0.0,
+        "efficiency_multiplier": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "header_effective_volume_m3": 1200.0,
+        "steam_temperature_k": 493.15,
+        "steam_gas_constant_j_kg_k": 461.5,
+        "steam_enthalpy_j_kg": 2900000.0,
+        "feedwater_enthalpy_j_kg": 500000.0,
+        "fuel_lhv_j_kg": 50000000.0,
+        "nominal_pressure_bar_abs": 10.0,
+        "downstream_pressure_bar_abs": 2.0,
+        "relief_pressure_bar_abs": 12.0,
+        "operating_pressure_bar_abs": [
+          8.5,
+          11.5
+        ],
+        "model_pressure_domain_bar_abs": [
+          2.0,
+          14.0
+        ],
+        "step_seconds": 60.0
+      },
+      "pi_gains": {
+        "kp_tph_per_bar": 3.0,
+        "ki_tph_per_bar_min": 0.2,
+        "integral_limit_bar_min": 12.0
+      },
+      "code_sha256": {
+        "advanced_control.py": "25f0d8658bd02f63f8cf5bd10557993a5b00758a75f94873b7afc288ec8cd5d3",
+        "engine.py": "e9cc2a672fb04b904474272963025824c3fab282e55bf40a641ea324161f502e",
+        "plant.py": "ed46e3b7e1716547805adfa9cbb79327f7d4c1d6d40bd33af20da787cd244901"
+      },
+      "limitations": [
+        "Same-family synthetic plant and nominal observer; no independent industrial validation or savings claim.",
+        "Pressure and per-boiler interval steam are measured with stated synthetic noise; boiler stored heat is never passed to estimated control.",
+        "Current demand and current available capacity are assumed observed without noise; future demand/outages are hidden.",
+        "Observer diagonal covariance omits cross-correlations; constraints project negative storage, without a safety guarantee.",
+        "Ideal mode supplies true state as an information-rich comparator, not a mathematically guaranteed performance bound.",
+        "Legacy single-move MPC and PI settings are frozen; sequence MPC additionally changes move penalty and terminal inventory cost. This is not a pure move-blocking ablation or globally tuned comparison.",
+        "Stale measurements hold the previous command and freeze PI integration; solver failure uses economic dispatch. Neither fallback is a protection system.",
+        "Time step and sensor delays are minutes; computational timings are local batch timings, not real-time guarantees."
+      ]
+    },
+    "source_sha256": {
+      "backend/api/advanced_control.py": "25f0d8658bd02f63f8cf5bd10557993a5b00758a75f94873b7afc288ec8cd5d3",
+      "backend/api/engine.py": "e9cc2a672fb04b904474272963025824c3fab282e55bf40a641ea324161f502e",
+      "backend/api/plant.py": "ed46e3b7e1716547805adfa9cbb79327f7d4c1d6d40bd33af20da787cd244901",
+      "backend/api/predictors.py": "2026a4d3112b31261ba9e8b7d1d9831464b6621f7be4b91d32395ab631a5d50a",
+      "backend/api/data.py": "5e82a12b1e606669fd1401b812bebb0ad9b341bfde0aa590136a375db58de2d9",
+      "scripts/research/evaluate_advanced_control.py": "5a0875e3fe108031b09821a1595b4f8950ba8cdce00cb41d5ad33b2761abd4a2",
+      "data/processed/demand_history.json": "6e00e279704fc3d53909c4c2570d1afb72153e968a1b088bc91ec135db0c4d85"
+    },
+    "selection_policy": "All six predeclared cases, both information modes and all three controllers reported; no tuning or winner selection on these outcomes.",
+    "uncertainty": "One fixed seed per scenario, not an independent multi-seed statistical estimate. Ideal mode is an information-rich reference, not a guaranteed optimal bound."
+  },
+  "provenance": {
+    "source_sha256": {
+      "backend/api/advanced_control.py": "25f0d8658bd02f63f8cf5bd10557993a5b00758a75f94873b7afc288ec8cd5d3",
+      "backend/api/engine.py": "e9cc2a672fb04b904474272963025824c3fab282e55bf40a641ea324161f502e",
+      "backend/api/plant.py": "ed46e3b7e1716547805adfa9cbb79327f7d4c1d6d40bd33af20da787cd244901",
+      "backend/api/predictors.py": "2026a4d3112b31261ba9e8b7d1d9831464b6621f7be4b91d32395ab631a5d50a",
+      "backend/api/data.py": "5e82a12b1e606669fd1401b812bebb0ad9b341bfde0aa590136a375db58de2d9",
+      "scripts/research/evaluate_advanced_control.py": "5a0875e3fe108031b09821a1595b4f8950ba8cdce00cb41d5ad33b2761abd4a2",
+      "data/processed/demand_history.json": "6e00e279704fc3d53909c4c2570d1afb72153e968a1b088bc91ec135db0c4d85"
+    },
+    "protocol_sha256": "cd6c671f40e7fd3f40f704d8608a4950fbdd18e6eb3ec8ed1c854ffec1c43b05",
+    "python": "3.13.9",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "source_sha256": {
+    "backend/api/advanced_control.py": "25f0d8658bd02f63f8cf5bd10557993a5b00758a75f94873b7afc288ec8cd5d3",
+    "backend/api/engine.py": "e9cc2a672fb04b904474272963025824c3fab282e55bf40a641ea324161f502e",
+    "backend/api/plant.py": "ed46e3b7e1716547805adfa9cbb79327f7d4c1d6d40bd33af20da787cd244901",
+    "backend/api/predictors.py": "2026a4d3112b31261ba9e8b7d1d9831464b6621f7be4b91d32395ab631a5d50a",
+    "backend/api/data.py": "5e82a12b1e606669fd1401b812bebb0ad9b341bfde0aa590136a375db58de2d9",
+    "scripts/research/evaluate_advanced_control.py": "5a0875e3fe108031b09821a1595b4f8950ba8cdce00cb41d5ad33b2761abd4a2",
+    "data/processed/demand_history.json": "6e00e279704fc3d53909c4c2570d1afb72153e968a1b088bc91ec135db0c4d85"
+  },
+  "rows": [
+    {
+      "case_id": "steady_nominal",
+      "scenario": "steady",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 101,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "blocked_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2191.171512668424,
+        "steam_t": 41.31616430594303,
+        "delivered_t": 41.674350704336725,
+        "demand_t": 43.34797813378528,
+        "unserved_t": 1.6736274294485762,
+        "tracking_mae": 1.6736274294485791,
+        "tracking_rmse": 1.7310086091218182,
+        "production_tracking_mae": 2.031813827842251,
+        "pressure_min": 9.320673452310352,
+        "pressure_max": 9.970985212149666,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": 0.0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.511078491806984e-12,
+        "header_heat_exchange_mj": 81.51918572275783,
+        "mean_efficiency": 0.8994452469509636,
+        "computation_ms": 4006.0052999906475,
+        "action_computation_p95_ms": 74.58095500260242,
+        "action_computation_max_ms": 80.09339999989606,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.389094580652819,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.009546473839164953,
+        "observer_storage_mae_mj": [
+          485.4969671322182,
+          386.4352747587321,
+          299.3051722787339
+        ],
+        "observer_storage_rmse_mj": [
+          489.1577804039577,
+          388.4825401620659,
+          299.8783266615952
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.8563111182551902,
+            0.45440775399898,
+            0.6251421859185926
+          ],
+          "boiler_energy_j": [
+            3658890859.254822,
+            2470158906.7647066,
+            2241772564.4023914
+          ],
+          "header_mass_kg": 4914.482535447405,
+          "pressure_bar_abs": 9.320673452310352
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 21504.34086894215,
+        "stored_energy_change_mj": -1568.8214757322676
+      }
+    },
+    {
+      "case_id": "steady_nominal",
+      "scenario": "steady",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 101,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "single_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2181.84560947563,
+        "steam_t": 41.09591177028601,
+        "delivered_t": 41.50269881661858,
+        "demand_t": 43.34797813378528,
+        "unserved_t": 1.845279317166701,
+        "tracking_mae": 1.8452793171667028,
+        "tracking_rmse": 1.9307764373308896,
+        "production_tracking_mae": 2.252066363499272,
+        "pressure_min": 9.228498789822117,
+        "pressure_max": 9.980244398812543,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.1560117602348326e-12,
+        "header_heat_exchange_mj": 92.58014522134567,
+        "mean_efficiency": 0.8951767486357358,
+        "computation_ms": 388.12160000088625,
+        "action_computation_p95_ms": 11.687979989801534,
+        "action_computation_max_ms": 12.389699986670166,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.4072863569258862,
+        "max_control_step": 0.13509480075498526,
+        "observer_pressure_mae_bar": 0.009542275745373157,
+        "observer_storage_mae_mj": [
+          670.3034108366348,
+          210.6362425903571,
+          405.4528491448022
+        ],
+        "observer_storage_rmse_mj": [
+          677.5413156222893,
+          241.1519617251936,
+          407.5886696123008
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999981,
+            0.12000000000000216,
+            0.8106148572850581
+          ],
+          "boiler_energy_j": [
+            4368876021.674606,
+            685673882.9385743,
+            2953269018.4855256
+          ],
+          "header_mass_kg": 4865.881887508506,
+          "pressure_bar_abs": 9.228498789822117
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 21011.45654209472,
+        "stored_energy_change_mj": -2061.705802579698
+      }
+    },
+    {
+      "case_id": "steady_nominal",
+      "scenario": "steady",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 101,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "pi",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2307.354280742658,
+        "steam_t": 43.352184882914315,
+        "delivered_t": 43.33893552137619,
+        "demand_t": 43.34797813378528,
+        "unserved_t": 0.009042612409090224,
+        "tracking_mae": 0.009042612409092854,
+        "tracking_rmse": 0.012693184993420566,
+        "production_tracking_mae": 0.03335918042382294,
+        "pressure_min": 9.98871722262144,
+        "pressure_max": 10.025128377496058,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 3.1096860766410827e-12,
+        "header_heat_exchange_mj": -3.015405299526829,
+        "mean_efficiency": 0.9022239115005184,
+        "computation_ms": 50.26959998940583,
+        "action_computation_p95_ms": 1.1980199975369026,
+        "action_computation_max_ms": 1.7556000093463808,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.35037240680995996,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.00953257409031775,
+        "observer_storage_mae_mj": [
+          467.22583670491593,
+          473.7474560521982,
+          282.11935306834323
+        ],
+        "observer_storage_rmse_mj": [
+          467.67753100106876,
+          474.13802309314013,
+          282.8538066780295
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.7926607297328323,
+            0.7045468892729296,
+            0.5262035093654374
+          ],
+          "boiler_energy_j": [
+            3370181236.4860215,
+            3736763708.1770625,
+            1917765355.6237788
+          ],
+          "header_mass_kg": 5285.918295379206,
+          "pressure_bar_abs": 10.025128377496058
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23150.857951587037,
+        "stored_energy_change_mj": 77.69560691262086
+      }
+    },
+    {
+      "case_id": "steady_nominal",
+      "scenario": "steady",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 101,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "blocked_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2304.033181951835,
+        "steam_t": 43.30437142811209,
+        "delivered_t": 43.31281413896327,
+        "demand_t": 43.34797813378528,
+        "unserved_t": 0.035163994822001866,
+        "tracking_mae": 0.0351639948220047,
+        "tracking_rmse": 0.040527891816117795,
+        "production_tracking_mae": 0.07304239487657078,
+        "pressure_min": 9.969072766458012,
+        "pressure_max": 9.999491096428232,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": 0.0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.9010698199272157e-12,
+        "header_heat_exchange_mj": 1.9214657981653722,
+        "mean_efficiency": 0.9001004707492922,
+        "computation_ms": 3912.143900000956,
+        "action_computation_p95_ms": 74.51078499943833,
+        "action_computation_max_ms": 81.00780000677332,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.0396529476324923,
+        "max_control_step": 0.03417611716789837,
+        "observer_pressure_mae_bar": 0.00952036044719365,
+        "observer_storage_mae_mj": [
+          533.671930788049,
+          378.09993401858617,
+          324.4979651023789
+        ],
+        "observer_storage_rmse_mj": [
+          536.6908240289404,
+          380.03034635805267,
+          324.88511135494304
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9010732578120447,
+            0.48172131553876973,
+            0.6699479938787377
+          ],
+          "boiler_energy_j": [
+            3815034223.7420197,
+            2540503334.582678,
+            2389032980.797763
+          ],
+          "header_mass_kg": 5264.22622298989,
+          "pressure_bar_abs": 9.98398778501529
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22812.748051591305,
+        "stored_energy_change_mj": -260.41429308311126
+      }
+    },
+    {
+      "case_id": "steady_nominal",
+      "scenario": "steady",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 101,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "single_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2298.25148668275,
+        "steam_t": 43.002970922273455,
+        "delivered_t": 43.06598739924209,
+        "demand_t": 43.34797813378528,
+        "unserved_t": 0.2819907345432044,
+        "tracking_mae": 0.28199073454320617,
+        "tracking_rmse": 0.29066612170227596,
+        "production_tracking_mae": 0.3450072115118316,
+        "pressure_min": 9.877756710128546,
+        "pressure_max": 9.995655452812743,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.615153789520264e-12,
+        "header_heat_exchange_mj": 14.341839647280253,
+        "mean_efficiency": 0.8931462873872122,
+        "computation_ms": 437.6992000034079,
+        "action_computation_p95_ms": 10.944715000368882,
+        "action_computation_max_ms": 16.008999999030493,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.4297836065056577,
+        "max_control_step": 0.1338296425567468,
+        "observer_pressure_mae_bar": 0.009513716206284429,
+        "observer_storage_mae_mj": [
+          684.7508965465961,
+          206.29366185169954,
+          491.07494932339466
+        ],
+        "observer_storage_rmse_mj": [
+          689.24948413768,
+          237.07333024909076,
+          494.8949851715743
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999983,
+            0.12000000000000162,
+            0.9199485961957101
+          ],
+          "boiler_energy_j": [
+            4368879196.253217,
+            685567565.5529834,
+            3352652986.797616
+          ],
+          "header_mass_kg": 5209.652456872456,
+          "pressure_bar_abs": 9.880484669605996
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22329.433713181217,
+        "stored_energy_change_mj": -743.7286314931989
+      }
+    },
+    {
+      "case_id": "steady_nominal",
+      "scenario": "steady",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 101,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "pi",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2307.2375556856628,
+        "steam_t": 43.35026036886929,
+        "delivered_t": 43.33986902991155,
+        "demand_t": 43.34797813378528,
+        "unserved_t": 0.00810910387375236,
+        "tracking_mae": 0.008109103873755075,
+        "tracking_rmse": 0.012039975125450757,
+        "production_tracking_mae": 0.03311409778152192,
+        "pressure_min": 9.988643569914856,
+        "pressure_max": 10.019707929870343,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.4405308067798614e-12,
+        "header_heat_exchange_mj": -2.364951584441112,
+        "mean_efficiency": 0.9022229213327505,
+        "computation_ms": 65.32810001226608,
+        "action_computation_p95_ms": 1.4841949916444714,
+        "action_computation_max_ms": 1.7534999933559448,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.41922285282922456,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.009534147820668467,
+        "observer_storage_mae_mj": [
+          467.12167913489714,
+          473.6457585458362,
+          282.20636256447057
+        ],
+        "observer_storage_rmse_mj": [
+          467.5738479352036,
+          474.0366804958948,
+          282.9372972954576
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.7931594464315309,
+            0.705405488129479,
+            0.5264671458817244
+          ],
+          "boiler_energy_j": [
+            3370716221.190539,
+            3737261628.087809,
+            1915971049.0253391
+          ],
+          "header_mass_kg": 5283.060272798844,
+          "pressure_bar_abs": 10.019707929870343
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23142.458737835896,
+        "stored_energy_change_mj": 69.2963931614795
+      }
+    },
+    {
+      "case_id": "surge_nominal",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 202,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "blocked_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2426.0162606185304,
+        "steam_t": 45.66114124417481,
+        "delivered_t": 46.00310451517267,
+        "demand_t": 48.14797813378528,
+        "unserved_t": 2.144873618612617,
+        "tracking_mae": 2.1448736186126185,
+        "tracking_rmse": 2.5247854495300937,
+        "production_tracking_mae": 3.084398213442559,
+        "pressure_min": 8.535788344838176,
+        "pressure_max": 9.970985212149666,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": 0.0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 6.821210263296962e-13,
+        "energy_balance_max_abs_mj": 2.071261405944824e-12,
+        "header_heat_exchange_mj": 77.82698484323215,
+        "mean_efficiency": 0.8996787960505686,
+        "computation_ms": 3932.097899989458,
+        "action_computation_p95_ms": 83.18692501052281,
+        "action_computation_max_ms": 133.07520000671502,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 4.958187143683101,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.011014061930572498,
+        "observer_storage_mae_mj": [
+          512.3696653325122,
+          478.0680018351681,
+          348.4499286596139
+        ],
+        "observer_storage_rmse_mj": [
+          522.5406066867149,
+          481.3481898709045,
+          355.5244156544998
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.806881982424447,
+            0.6026897315692246,
+            0.5129002861689799
+          ],
+          "boiler_energy_j": [
+            3327971503.420146,
+            3361710782.5005994,
+            1869482542.3544173
+          ],
+          "header_mass_kg": 4930.705662843218,
+          "pressure_bar_abs": 9.351441792973066
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 21736.03823536373,
+        "stored_energy_change_mj": -1337.1241093106873
+      }
+    },
+    {
+      "case_id": "surge_nominal",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 202,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "single_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2408.5191689620287,
+        "steam_t": 45.35223323215143,
+        "delivered_t": 45.71795384233611,
+        "demand_t": 48.14797813378528,
+        "unserved_t": 2.4300242914491794,
+        "tracking_mae": 2.4300242914491816,
+        "tracking_rmse": 3.0325083723704562,
+        "production_tracking_mae": 3.4519369582420887,
+        "pressure_min": 8.264749256128434,
+        "pressure_max": 9.980244398812543,
+        "constraint_violations": 6,
+        "pressure_violation_integral_bar_min": 0.9439367781892223,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.503395080566406e-12,
+        "header_heat_exchange_mj": 83.23388737815218,
+        "mean_efficiency": 0.8957282163535345,
+        "computation_ms": 499.1340999986278,
+        "action_computation_p95_ms": 13.291169999865815,
+        "action_computation_max_ms": 13.641300000017509,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 4.429279960889812,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.011347308809095579,
+        "observer_storage_mae_mj": [
+          647.5871261786625,
+          339.1289838636602,
+          443.01641701936285
+        ],
+        "observer_storage_rmse_mj": [
+          655.1856332644275,
+          352.4994997004043,
+          453.0465190504425
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999997,
+            0.12000000000000001,
+            0.7955090499493578
+          ],
+          "boiler_energy_j": [
+            4305883797.920357,
+            899723055.4492567,
+            2804511106.9787784
+          ],
+          "header_mass_kg": 4906.948323656402,
+          "pressure_bar_abs": 9.306384271848733
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 21123.50198633011,
+        "stored_energy_change_mj": -1949.6603583443066
+      }
+    },
+    {
+      "case_id": "surge_nominal",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 202,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "pi",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2531.280469020124,
+        "steam_t": 47.93740464651081,
+        "delivered_t": 47.571119143416844,
+        "demand_t": 48.14797813378528,
+        "unserved_t": 0.5768589903684376,
+        "tracking_mae": 0.5768589903684397,
+        "tracking_rmse": 1.2401851470996617,
+        "production_tracking_mae": 2.6635620157605966,
+        "pressure_min": 9.02747276414099,
+        "pressure_max": 11.917810358789437,
+        "constraint_violations": 9,
+        "pressure_violation_integral_bar_min": 2.73027150029907,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.6822090148925783e-12,
+        "header_heat_exchange_mj": -83.36245063513957,
+        "mean_efficiency": 0.9020590799740777,
+        "computation_ms": 73.01310000184458,
+        "action_computation_p95_ms": 1.3439700080198236,
+        "action_computation_max_ms": 1.5673000016249716,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.7133008150389335,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.011331084645969961,
+        "observer_storage_mae_mj": [
+          560.5201790756578,
+          565.5616610061749,
+          336.8734710267851
+        ],
+        "observer_storage_rmse_mj": [
+          568.5169294793326,
+          573.7372168882722,
+          350.7878318884414
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.8413056306573276,
+            0.7621067995433027,
+            0.12000000000000069
+          ],
+          "boiler_energy_j": [
+            3504730388.100437,
+            3953069074.510757,
+            595182877.6598136
+          ],
+          "header_mass_kg": 5638.954436935044,
+          "pressure_bar_abs": 10.694687088626164
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23122.587756747496,
+        "stored_energy_change_mj": 49.425412073080224
+      }
+    },
+    {
+      "case_id": "surge_nominal",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 202,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "blocked_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2544.0837804525277,
+        "steam_t": 47.731386265490194,
+        "delivered_t": 47.70072141484747,
+        "demand_t": 48.14797813378528,
+        "unserved_t": 0.4472567189378089,
+        "tracking_mae": 0.4472567189378116,
+        "tracking_rmse": 1.0306302020508187,
+        "production_tracking_mae": 1.8574564453153681,
+        "pressure_min": 9.091436134674403,
+        "pressure_max": 10.910486017027957,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": 0.0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.6728957891464235e-12,
+        "header_heat_exchange_mj": -6.978974260092913,
+        "mean_efficiency": 0.8993973396024023,
+        "computation_ms": 3424.0462000016123,
+        "action_computation_p95_ms": 75.52876000045217,
+        "action_computation_max_ms": 78.91640000161715,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 4.5047558363341365,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.011186856427630865,
+        "observer_storage_mae_mj": [
+          550.0821822026604,
+          495.8070376051426,
+          380.2560355583948
+        ],
+        "observer_storage_rmse_mj": [
+          561.6407867469111,
+          502.714058802817,
+          390.5245176414423
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.8359199485605041,
+            0.6209689575992762,
+            0.5665571349866727
+          ],
+          "boiler_energy_j": [
+            3363811242.2390947,
+            3458168058.9000945,
+            2016494930.8257585
+          ],
+          "header_mass_kg": 5303.333784483801,
+          "pressure_bar_abs": 10.058158118834108
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23011.163232707873,
+        "stored_energy_change_mj": -61.99911196654284
+      }
+    },
+    {
+      "case_id": "surge_nominal",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 202,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "single_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2519.9870601457465,
+        "steam_t": 47.28987436648353,
+        "delivered_t": 47.21076960655318,
+        "demand_t": 48.14797813378528,
+        "unserved_t": 0.9372085272321022,
+        "tracking_mae": 0.937208527232104,
+        "tracking_rmse": 1.6509906602700957,
+        "production_tracking_mae": 2.119085704730286,
+        "pressure_min": 8.758136446697211,
+        "pressure_max": 10.89128972368714,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.384185791015625e-12,
+        "header_heat_exchange_mj": -18.003351453978606,
+        "mean_efficiency": 0.8949075873761685,
+        "computation_ms": 500.91479999537114,
+        "action_computation_p95_ms": 13.17371501136222,
+        "action_computation_max_ms": 15.676900002290495,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 4.596006713968069,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.011649057821150095,
+        "observer_storage_mae_mj": [
+          657.8384177827079,
+          366.0092110697254,
+          492.41310370398134
+        ],
+        "observer_storage_rmse_mj": [
+          663.7768170062789,
+          383.152062802154,
+          502.376999957667
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999958,
+            0.1200000000000058,
+            0.8731921153859256
+          ],
+          "boiler_energy_j": [
+            4290029008.9158487,
+            970286521.6929102,
+            2989791347.3660154
+          ],
+          "header_mass_kg": 5351.7736937714235,
+          "pressure_bar_abs": 10.150027928783155
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22552.247238457923,
+        "stored_energy_change_mj": -520.9151062164929
+      }
+    },
+    {
+      "case_id": "surge_nominal",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 202,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "pi",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2531.48359925167,
+        "steam_t": 47.94507181767213,
+        "delivered_t": 47.57212281777454,
+        "demand_t": 48.14797813378528,
+        "unserved_t": 0.5758553160107438,
+        "tracking_mae": 0.575855316010746,
+        "tracking_rmse": 1.2370862051371991,
+        "production_tracking_mae": 2.669286546988139,
+        "pressure_min": 9.029197695831328,
+        "pressure_max": 11.932744806590565,
+        "constraint_violations": 10,
+        "pressure_violation_integral_bar_min": 2.86967762444835,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 3.2186508178710936e-12,
+        "header_heat_exchange_mj": -84.87898737671782,
+        "mean_efficiency": 0.9020533165478789,
+        "computation_ms": 83.15890000085346,
+        "action_computation_p95_ms": 1.618355001119198,
+        "action_computation_max_ms": 3.0229999974835664,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.731875942690375,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.011327462451676299,
+        "observer_storage_mae_mj": [
+          560.5726715898096,
+          565.657139191671,
+          337.081981008655
+        ],
+        "observer_storage_rmse_mj": [
+          568.5927297442037,
+          573.8584762932267,
+          351.0131747095551
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.8407376402030579,
+            0.7614631658605827,
+            0.12
+          ],
+          "boiler_energy_j": [
+            3499862239.0919394,
+            3947689164.693659,
+            595300800.0611928
+          ],
+          "header_mass_kg": 5645.6179337386675,
+          "pressure_bar_abs": 10.707324894805982
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23130.26522431221,
+        "stored_energy_change_mj": 57.1028796377941
+      }
+    },
+    {
+      "case_id": "derating_nominal",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 303,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "blocked_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2262.5649475279297,
+        "steam_t": 42.50748266486461,
+        "delivered_t": 42.88360600790538,
+        "demand_t": 44.69797813378528,
+        "unserved_t": 1.8143721258798933,
+        "tracking_mae": 1.8143721258798948,
+        "tracking_rmse": 1.889586703652824,
+        "production_tracking_mae": 2.1904954689206693,
+        "pressure_min": 9.183843384862396,
+        "pressure_max": 9.970985212149666,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": 0.0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.3525208234786988e-12,
+        "header_heat_exchange_mj": 85.60143208538749,
+        "mean_efficiency": 0.9035268427089173,
+        "computation_ms": 3913.321400003042,
+        "action_computation_p95_ms": 75.53643999126507,
+        "action_computation_max_ms": 81.71270000457298,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.5522917796457114,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.008985076329756285,
+        "observer_storage_mae_mj": [
+          536.7814127771431,
+          446.1401375257513,
+          250.64635318670972
+        ],
+        "observer_storage_rmse_mj": [
+          545.3796685537494,
+          448.54119464113614,
+          254.63885511082154
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9212597532222947,
+            0.7308647018638808,
+            0.7461394211740263
+          ],
+          "boiler_energy_j": [
+            3981795753.9176207,
+            3854656417.833202,
+            1361555322.194605
+          ],
+          "header_mass_kg": 4896.545590800302,
+          "pressure_bar_abs": 9.286654732621772
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22283.59113935169,
+        "stored_energy_change_mj": -789.5712053227253
+      }
+    },
+    {
+      "case_id": "derating_nominal",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 303,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "single_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2257.9029888178684,
+        "steam_t": 42.253725520276,
+        "delivered_t": 42.66652947444124,
+        "demand_t": 44.69797813378528,
+        "unserved_t": 2.0314486593440466,
+        "tracking_mae": 2.0314486593440493,
+        "tracking_rmse": 2.1468922909123953,
+        "production_tracking_mae": 2.444252613509286,
+        "pressure_min": 9.028084541366178,
+        "pressure_max": 9.980244398812543,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 3.471970558166504e-12,
+        "header_heat_exchange_mj": 93.9495256034247,
+        "mean_efficiency": 0.8984565176906877,
+        "computation_ms": 451.1897000047611,
+        "action_computation_p95_ms": 12.603980001586024,
+        "action_computation_max_ms": 13.456399989081547,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.6283332702875963,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.009035769137865479,
+        "observer_storage_mae_mj": [
+          673.4117770923001,
+          317.1012204138281,
+          336.70538808729685
+        ],
+        "observer_storage_rmse_mj": [
+          680.4578696435746,
+          336.8341156777072,
+          340.97971901703085
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999996,
+            0.553970570420452,
+            0.9199606443180174
+          ],
+          "boiler_energy_j": [
+            4368858268.293068,
+            2958787477.0083547,
+            1693253390.070936
+          ],
+          "header_mass_kg": 4859.86497967584,
+          "pressure_bar_abs": 9.217087286638126
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22008.45710203572,
+        "stored_energy_change_mj": -1064.7052426386945
+      }
+    },
+    {
+      "case_id": "derating_nominal",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 303,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "pi",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2387.7034515970436,
+        "steam_t": 44.64637015847847,
+        "delivered_t": 44.546493802229946,
+        "demand_t": 44.69797813378528,
+        "unserved_t": 0.15148433155532812,
+        "tracking_mae": 0.15148433155533023,
+        "tracking_rmse": 0.3024239206578188,
+        "production_tracking_mae": 0.3935882578911247,
+        "pressure_min": 9.72224378407319,
+        "pressure_max": 10.189422771468704,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 6.821210263296962e-13,
+        "energy_balance_max_abs_mj": 2.0861625671386717e-12,
+        "header_heat_exchange_mj": -22.7307325762446,
+        "mean_efficiency": 0.9047695692249008,
+        "computation_ms": 71.81750000745524,
+        "action_computation_p95_ms": 1.5666999999666587,
+        "action_computation_max_ms": 1.8693000019993633,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.9654937089430539,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.00891151280412208,
+        "observer_storage_mae_mj": [
+          532.5354386021213,
+          537.2393840052479,
+          244.39788470023595
+        ],
+        "observer_storage_rmse_mj": [
+          537.4315151862676,
+          541.6297114742252,
+          248.41242819726892
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9109604272678551,
+            0.837916207773843,
+            0.7537765286481212
+          ],
+          "boiler_energy_j": [
+            3952345512.5714736,
+            4524353520.413052,
+            1377508912.48346
+          ],
+          "header_mass_kg": 5372.545290089589,
+          "pressure_bar_abs": 10.189422771468704
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 24211.85855415155,
+        "stored_energy_change_mj": 1138.6962094771334
+      }
+    },
+    {
+      "case_id": "derating_nominal",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 303,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "blocked_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2386.2347098173063,
+        "steam_t": 44.62660407796364,
+        "delivered_t": 44.61879205828736,
+        "demand_t": 44.69797813378528,
+        "unserved_t": 0.07918607549792275,
+        "tracking_mae": 0.07918607549792481,
+        "tracking_rmse": 0.14456174674139424,
+        "production_tracking_mae": 0.20842997538227645,
+        "pressure_min": 9.818096972877099,
+        "pressure_max": 10.014816063315,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": 0.0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 3.0566006898880007e-12,
+        "header_heat_exchange_mj": -1.7779275977999396,
+        "mean_efficiency": 0.9032988943745651,
+        "computation_ms": 4090.754899996682,
+        "action_computation_p95_ms": 82.30455000229995,
+        "action_computation_max_ms": 130.7773000007728,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.3583624609079172,
+        "max_control_step": 0.13999999999999035,
+        "observer_pressure_mae_bar": 0.00893476046558869,
+        "observer_storage_mae_mj": [
+          593.4628198349012,
+          452.4472262097121,
+          273.85210698520916
+        ],
+        "observer_storage_rmse_mj": [
+          601.602248021232,
+          456.7330081681936,
+          277.3772517690919
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9623283047193407,
+            0.7559096058003151,
+            0.779475202511741
+          ],
+          "boiler_energy_j": [
+            4229525630.105639,
+            3998205036.822219,
+            1431064443.0433476
+          ],
+          "header_mass_kg": 5280.480953517359,
+          "pressure_bar_abs": 10.014816063315
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23770.411947573746,
+        "stored_energy_change_mj": 697.2496028993301
+      }
+    },
+    {
+      "case_id": "derating_nominal",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 303,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "single_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2374.8090928099095,
+        "steam_t": 44.216750134370365,
+        "delivered_t": 44.27226190827508,
+        "demand_t": 44.69797813378528,
+        "unserved_t": 0.42571622551020816,
+        "tracking_mae": 0.4257162255102102,
+        "tracking_rmse": 0.49915919270118525,
+        "production_tracking_mae": 0.4812279994149205,
+        "pressure_min": 9.62823907471437,
+        "pressure_max": 9.995481114169994,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.330169081687927e-12,
+        "header_heat_exchange_mj": 12.633853845460814,
+        "mean_efficiency": 0.8980449177337358,
+        "computation_ms": 525.0484999996843,
+        "action_computation_p95_ms": 14.698229996429289,
+        "action_computation_max_ms": 16.1072999908356,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.698362547477847,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.008861605743339792,
+        "observer_storage_mae_mj": [
+          688.1008612086191,
+          334.8689058525103,
+          386.1067494449359
+        ],
+        "observer_storage_rmse_mj": [
+          692.4421185286116,
+          358.2982269393638,
+          394.40361670238974
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999993,
+            0.6239219080824632,
+            0.9643040394802085
+          ],
+          "boiler_energy_j": [
+            4368879224.586292,
+            3351988343.5070553,
+            1794545436.8739998
+          ],
+          "header_mass_kg": 5217.157159936369,
+          "pressure_bar_abs": 9.894717884621162
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23457.802622628282,
+        "stored_energy_change_mj": 384.64027795386573
+      }
+    },
+    {
+      "case_id": "derating_nominal",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 303,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "pi",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2387.7695135676154,
+        "steam_t": 44.64615892560749,
+        "delivered_t": 44.54420833430924,
+        "demand_t": 44.69797813378528,
+        "unserved_t": 0.15376979947604846,
+        "tracking_mae": 0.15376979947605066,
+        "tracking_rmse": 0.3058608752448941,
+        "production_tracking_mae": 0.4019389394623456,
+        "pressure_min": 9.719604580693243,
+        "pressure_max": 10.193356709054711,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.995133399963379e-12,
+        "header_heat_exchange_mj": -23.202805086565316,
+        "mean_efficiency": 0.9047666593368202,
+        "computation_ms": 82.84930000081658,
+        "action_computation_p95_ms": 1.559464994352311,
+        "action_computation_max_ms": 1.6858000017236918,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.0270667310292252,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.008909003925698251,
+        "observer_storage_mae_mj": [
+          532.5193543651436,
+          537.1827161068292,
+          244.46475980426024
+        ],
+        "observer_storage_rmse_mj": [
+          537.4358049862827,
+          541.595000574151,
+          248.48689548950733
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9110795037102584,
+            0.8380460739511194,
+            0.7539232111440308
+          ],
+          "boiler_energy_j": [
+            3953487709.6378403,
+            4525820558.289607,
+            1378041316.902235
+          ],
+          "header_mass_kg": 5374.619525139329,
+          "pressure_bar_abs": 10.193356709054711
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 24220.54340264717,
+        "stored_energy_change_mj": 1147.3810579727542
+      }
+    },
+    {
+      "case_id": "surge_overcapacity",
+      "scenario": "surge",
+      "demand_scale": 1.4,
+      "sensor_profile": "nominal",
+      "seed": 404,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "blocked_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 3158.3790135736094,
+        "steam_t": 59.37672436145036,
+        "delivered_t": 59.83561186070418,
+        "demand_t": 67.40716938729939,
+        "unserved_t": 7.571557526595218,
+        "tracking_mae": 7.571557526595219,
+        "tracking_rmse": 9.344736738983727,
+        "production_tracking_mae": 8.264690832011087,
+        "pressure_min": 7.180266448295574,
+        "pressure_max": 10.006691668076877,
+        "constraint_violations": 26,
+        "pressure_violation_integral_bar_min": 28.29190399860663,
+        "max_predicted_pressure_slack_bar": 0.9767922818696908,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 24,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 6.821210263296962e-13,
+        "energy_balance_max_abs_mj": 2.575106918811798e-12,
+        "header_heat_exchange_mj": 104.43762087361343,
+        "mean_efficiency": 0.897576811263783,
+        "computation_ms": 2685.4437999863876,
+        "action_computation_p95_ms": 80.0082649991964,
+        "action_computation_max_ms": 85.15359999728389,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.9693171368924896,
+        "max_control_step": 0.13999999999157509,
+        "observer_pressure_mae_bar": 0.010681843068310643,
+        "observer_storage_mae_mj": [
+          665.0180076092762,
+          751.9312463059101,
+          535.976887115753
+        ],
+        "observer_storage_rmse_mj": [
+          667.3065791989011,
+          755.4141981948395,
+          540.0747492831325
+        ],
+        "initial_state": {
+          "loads": [
+            0.9584609520586256,
+            0.9584609520586256,
+            0.9584609520586256
+          ],
+          "boiler_energy_j": [
+            4156398152.16864,
+            5207305639.506736,
+            3542384788.780092
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9659777205193312,
+            0.8900624999723771,
+            0.8461727376611308
+          ],
+          "boiler_energy_j": [
+            4175821223.572186,
+            4836431756.499058,
+            3098017862.591456
+          ],
+          "header_mass_kg": 4813.781434587266,
+          "pressure_bar_abs": 9.12968649271989
+        },
+        "initial_stored_energy_mj": 26996.82848859459,
+        "final_stored_energy_mj": 24974.674623839383,
+        "stored_energy_change_mj": -2022.153864755208
+      }
+    },
+    {
+      "case_id": "surge_overcapacity",
+      "scenario": "surge",
+      "demand_scale": 1.4,
+      "sensor_profile": "nominal",
+      "seed": 404,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "single_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 3158.854288768399,
+        "steam_t": 59.36936767766722,
+        "delivered_t": 59.82050970006446,
+        "demand_t": 67.40716938729939,
+        "unserved_t": 7.586659687234932,
+        "tracking_mae": 7.586659687234934,
+        "tracking_rmse": 9.446102080860154,
+        "production_tracking_mae": 8.169897630260225,
+        "pressure_min": 7.139364649796293,
+        "pressure_max": 10.006691668120771,
+        "constraint_violations": 27,
+        "pressure_violation_integral_bar_min": 29.074765205768422,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 24,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.4046748876571656e-12,
+        "header_heat_exchange_mj": 102.67483767130949,
+        "mean_efficiency": 0.8964596214621697,
+        "computation_ms": 421.0434999986319,
+        "action_computation_p95_ms": 13.327704998664554,
+        "action_computation_max_ms": 16.049099998781458,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.8512852149767358,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.010662425313131996,
+        "observer_storage_mae_mj": [
+          704.3592646887824,
+          667.0234063082188,
+          577.9883626248534
+        ],
+        "observer_storage_rmse_mj": [
+          705.1459835570599,
+          677.6533966569746,
+          579.6615480479278
+        ],
+        "initial_state": {
+          "loads": [
+            0.9584609520586256,
+            0.9584609520586256,
+            0.9584609520586256
+          ],
+          "boiler_energy_j": [
+            4156398152.16864,
+            5207305639.506736,
+            3542384788.780092
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999962,
+            0.7525471635669975,
+            0.9603169783350035
+          ],
+          "boiler_energy_j": [
+            4368881437.169655,
+            4062165231.981424,
+            3552249459.9207797
+          ],
+          "header_mass_kg": 4821.526911443836,
+          "pressure_bar_abs": 9.144376352739087
+        },
+        "initial_stored_energy_mj": 26996.82848859459,
+        "final_stored_energy_mj": 24868.39900993029,
+        "stored_energy_change_mj": -2128.4294786643004
+      }
+    },
+    {
+      "case_id": "surge_overcapacity",
+      "scenario": "surge",
+      "demand_scale": 1.4,
+      "sensor_profile": "nominal",
+      "seed": 404,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "pi",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 3339.0192166597762,
+        "steam_t": 61.98028737726495,
+        "delivered_t": 61.80914872730058,
+        "demand_t": 67.40716938729939,
+        "unserved_t": 5.598020659998817,
+        "tracking_mae": 5.598020659998817,
+        "tracking_rmse": 8.162968141740437,
+        "production_tracking_mae": 6.700350262800499,
+        "pressure_min": 7.268275425334367,
+        "pressure_max": 10.324576892863451,
+        "constraint_violations": 24,
+        "pressure_violation_integral_bar_min": 22.129713676678108,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 24,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.8461217880249025e-12,
+        "header_heat_exchange_mj": -38.94922714361407,
+        "mean_efficiency": 0.8946253909765554,
+        "computation_ms": 55.341800005408004,
+        "action_computation_p95_ms": 1.173214994196314,
+        "action_computation_max_ms": 1.4144000015221536,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.2990409467792904,
+        "max_control_step": 0.09958739028271635,
+        "observer_pressure_mae_bar": 0.010687430779228225,
+        "observer_storage_mae_mj": [
+          714.9980990292602,
+          827.412420031459,
+          589.0411031491963
+        ],
+        "observer_storage_rmse_mj": [
+          715.1515433560418,
+          828.2197250663621,
+          590.8747154551872
+        ],
+        "initial_state": {
+          "loads": [
+            0.9584609520586256,
+            0.9584609520586256,
+            0.9584609520586256
+          ],
+          "boiler_energy_j": [
+            4156398152.16864,
+            5207305639.506736,
+            3542384788.780092
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            1.0,
+            1.0,
+            0.9554430835133293
+          ],
+          "boiler_energy_j": [
+            4368882800.491596,
+            5473217387.809091,
+            3664160258.967657
+          ],
+          "header_mass_kg": 5443.807583805455,
+          "pressure_bar_abs": 10.324576892863451
+        },
+        "initial_stored_energy_mj": 26996.82848859459,
+        "final_stored_energy_mj": 28054.353213160546,
+        "stored_energy_change_mj": 1057.5247245659557
+      }
+    },
+    {
+      "case_id": "surge_overcapacity",
+      "scenario": "surge",
+      "demand_scale": 1.4,
+      "sensor_profile": "nominal",
+      "seed": 404,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "blocked_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 3312.539665476354,
+        "steam_t": 61.754673211613905,
+        "delivered_t": 61.763798014611034,
+        "demand_t": 67.40716938729939,
+        "unserved_t": 5.643371372688348,
+        "tracking_mae": 5.6433713726883505,
+        "tracking_rmse": 8.196751303488679,
+        "production_tracking_mae": 6.545073115489997,
+        "pressure_min": 7.2639294327094515,
+        "pressure_max": 10.000913163989148,
+        "constraint_violations": 24,
+        "pressure_violation_integral_bar_min": 22.344023540801444,
+        "max_predicted_pressure_slack_bar": 1.2509299223130421,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 24,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.298504114151001e-12,
+        "header_heat_exchange_mj": 2.0767022799960775,
+        "mean_efficiency": 0.8951693526118982,
+        "computation_ms": 2212.66459999606,
+        "action_computation_p95_ms": 70.74405001330888,
+        "action_computation_max_ms": 74.82219999656081,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.7077588501418511,
+        "max_control_step": 0.06636281762900786,
+        "observer_pressure_mae_bar": 0.010569403795343288,
+        "observer_storage_mae_mj": [
+          712.8659279564548,
+          799.4150935309223,
+          592.5382838502671
+        ],
+        "observer_storage_rmse_mj": [
+          713.0306169088964,
+          801.1299052617242,
+          593.4655594196201
+        ],
+        "initial_state": {
+          "loads": [
+            0.9584609520586256,
+            0.9584609520586256,
+            0.9584609520586256
+          ],
+          "boiler_energy_j": [
+            4156398152.16864,
+            5207305639.506736,
+            3542384788.780092
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999999,
+            0.9487756275521162,
+            0.9365572094453325
+          ],
+          "boiler_energy_j": [
+            4347015024.3192425,
+            5165554335.072096,
+            3438623608.9711723
+          ],
+          "header_mass_kg": 5263.544130843933,
+          "pressure_bar_abs": 9.982694147666699
+        },
+        "initial_stored_energy_mj": 26996.82848859459,
+        "final_stored_energy_mj": 27017.547650089913,
+        "stored_energy_change_mj": 20.719161495322624
+      }
+    },
+    {
+      "case_id": "surge_overcapacity",
+      "scenario": "surge",
+      "demand_scale": 1.4,
+      "sensor_profile": "nominal",
+      "seed": 404,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "single_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 3297.1757676450925,
+        "steam_t": 61.50161634396889,
+        "delivered_t": 61.554685784847514,
+        "demand_t": 67.40716938729939,
+        "unserved_t": 5.852483602451879,
+        "tracking_mae": 5.852483602451879,
+        "tracking_rmse": 8.33166356136044,
+        "production_tracking_mae": 6.625090511802741,
+        "pressure_min": 7.252851918920308,
+        "pressure_max": 10.002358307996422,
+        "constraint_violations": 24,
+        "pressure_violation_integral_bar_min": 23.15483256056716,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 24,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.864748239517212e-12,
+        "header_heat_exchange_mj": 12.078006386029806,
+        "mean_efficiency": 0.8947347021449,
+        "computation_ms": 316.61789999634493,
+        "action_computation_p95_ms": 10.856534989579812,
+        "action_computation_max_ms": 12.716800003545359,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.7059680813360825,
+        "max_control_step": 0.1371853679937567,
+        "observer_pressure_mae_bar": 0.010616622738972022,
+        "observer_storage_mae_mj": [
+          714.9980989653997,
+          745.3707797264467,
+          623.6124275078747
+        ],
+        "observer_storage_rmse_mj": [
+          715.151543291929,
+          750.7864176612769,
+          623.8148090057699
+        ],
+        "initial_state": {
+          "loads": [
+            0.9584609520586256,
+            0.9584609520586256,
+            0.9584609520586256
+          ],
+          "boiler_energy_j": [
+            4156398152.16864,
+            5207305639.506736,
+            3542384788.780092
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.999999999999987,
+            0.8591486754991616,
+            1.0
+          ],
+          "boiler_energy_j": [
+            4368882800.465951,
+            4709021648.337593,
+            3723477293.6470866
+          ],
+          "header_mass_kg": 5219.599492962449,
+          "pressure_bar_abs": 9.899349946783087
+        },
+        "initial_stored_energy_mj": 26996.82848859459,
+        "final_stored_energy_mj": 26750.298278427766,
+        "stored_energy_change_mj": -246.53021016682396
+      }
+    },
+    {
+      "case_id": "surge_overcapacity",
+      "scenario": "surge",
+      "demand_scale": 1.4,
+      "sensor_profile": "nominal",
+      "seed": 404,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "pi",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 3338.2359012981487,
+        "steam_t": 61.96684213205768,
+        "delivered_t": 61.79605746800701,
+        "demand_t": 67.40716938729939,
+        "unserved_t": 5.6111119192923935,
+        "tracking_mae": 5.611111919292396,
+        "tracking_rmse": 8.172623316948357,
+        "production_tracking_mae": 6.713073993686391,
+        "pressure_min": 7.267835957363207,
+        "pressure_max": 10.323905532840405,
+        "constraint_violations": 24,
+        "pressure_violation_integral_bar_min": 22.189354638508426,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 24,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.7809292078018188e-12,
+        "header_heat_exchange_mj": -38.8686639408486,
+        "mean_efficiency": 0.8946419002071312,
+        "computation_ms": 55.66890000773128,
+        "action_computation_p95_ms": 1.2096300044504458,
+        "action_computation_max_ms": 1.8539000011514872,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.3171689541419197,
+        "max_control_step": 0.09843112451815628,
+        "observer_pressure_mae_bar": 0.010675986334254572,
+        "observer_storage_mae_mj": [
+          714.9980990292602,
+          826.8292089110912,
+          588.6478370036045
+        ],
+        "observer_storage_rmse_mj": [
+          715.1515433560418,
+          827.6618302999726,
+          590.5155063978725
+        ],
+        "initial_state": {
+          "loads": [
+            0.9584609520586256,
+            0.9584609520586256,
+            0.9584609520586256
+          ],
+          "boiler_energy_j": [
+            4156398152.16864,
+            5207305639.506736,
+            3542384788.780092
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            1.0,
+            0.9999999999999999,
+            0.9571482666407647
+          ],
+          "boiler_energy_j": [
+            4368882800.491596,
+            5473209012.443344,
+            3663978288.816794
+          ],
+          "header_mass_kg": 5443.453597891761,
+          "pressure_bar_abs": 10.323905532840405
+        },
+        "initial_stored_energy_mj": 26996.82848859459,
+        "final_stored_energy_mj": 28053.21687169699,
+        "stored_energy_change_mj": 1056.3883831023995
+      }
+    },
+    {
+      "case_id": "surge_degraded",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 505,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "blocked_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2426.0162606185304,
+        "steam_t": 45.66114124417481,
+        "delivered_t": 46.00310451517267,
+        "demand_t": 48.14797813378528,
+        "unserved_t": 2.144873618612617,
+        "tracking_mae": 2.1448736186126185,
+        "tracking_rmse": 2.5247854495300937,
+        "production_tracking_mae": 3.084398213442559,
+        "pressure_min": 8.535788344838176,
+        "pressure_max": 9.970985212149666,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": 0.0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 6.821210263296962e-13,
+        "energy_balance_max_abs_mj": 2.071261405944824e-12,
+        "header_heat_exchange_mj": 77.82698484323215,
+        "mean_efficiency": 0.8996787960505686,
+        "computation_ms": 3949.8991000000387,
+        "action_computation_p95_ms": 79.69710500037763,
+        "action_computation_max_ms": 128.6446000012802,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 4.958187143683101,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.03026051268581993,
+        "observer_storage_mae_mj": [
+          506.12575932350893,
+          476.86173019133395,
+          350.58904480820553
+        ],
+        "observer_storage_rmse_mj": [
+          516.6868541750904,
+          480.12205406427137,
+          356.1330361732236
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.806881982424447,
+            0.6026897315692246,
+            0.5129002861689799
+          ],
+          "boiler_energy_j": [
+            3327971503.420146,
+            3361710782.5005994,
+            1869482542.3544173
+          ],
+          "header_mass_kg": 4930.705662843218,
+          "pressure_bar_abs": 9.351441792973066
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 21736.03823536373,
+        "stored_energy_change_mj": -1337.1241093106873
+      }
+    },
+    {
+      "case_id": "surge_degraded",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 505,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "single_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2408.5191689620287,
+        "steam_t": 45.35223323215143,
+        "delivered_t": 45.71795384233611,
+        "demand_t": 48.14797813378528,
+        "unserved_t": 2.4300242914491794,
+        "tracking_mae": 2.4300242914491816,
+        "tracking_rmse": 3.0325083723704562,
+        "production_tracking_mae": 3.4519369582420887,
+        "pressure_min": 8.264749256128434,
+        "pressure_max": 9.980244398812543,
+        "constraint_violations": 6,
+        "pressure_violation_integral_bar_min": 0.9439367781892223,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.503395080566406e-12,
+        "header_heat_exchange_mj": 83.23388737815218,
+        "mean_efficiency": 0.8957282163535345,
+        "computation_ms": 496.21870000555646,
+        "action_computation_p95_ms": 12.347515004512386,
+        "action_computation_max_ms": 13.727400000789203,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 4.429279960889812,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.0293896822635373,
+        "observer_storage_mae_mj": [
+          637.8081625649215,
+          346.09110564698693,
+          441.40870369181835
+        ],
+        "observer_storage_rmse_mj": [
+          645.1217532976766,
+          357.80690894747823,
+          450.71578722082927
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999997,
+            0.12000000000000001,
+            0.7955090499493578
+          ],
+          "boiler_energy_j": [
+            4305883797.920357,
+            899723055.4492567,
+            2804511106.9787784
+          ],
+          "header_mass_kg": 4906.948323656402,
+          "pressure_bar_abs": 9.306384271848733
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 21123.50198633011,
+        "stored_energy_change_mj": -1949.6603583443066
+      }
+    },
+    {
+      "case_id": "surge_degraded",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 505,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "pi",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2531.280469020124,
+        "steam_t": 47.93740464651081,
+        "delivered_t": 47.571119143416844,
+        "demand_t": 48.14797813378528,
+        "unserved_t": 0.5768589903684376,
+        "tracking_mae": 0.5768589903684397,
+        "tracking_rmse": 1.2401851470996617,
+        "production_tracking_mae": 2.6635620157605966,
+        "pressure_min": 9.02747276414099,
+        "pressure_max": 11.917810358789437,
+        "constraint_violations": 9,
+        "pressure_violation_integral_bar_min": 2.73027150029907,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.6822090148925783e-12,
+        "header_heat_exchange_mj": -83.36245063513957,
+        "mean_efficiency": 0.9020590799740777,
+        "computation_ms": 82.38339998933952,
+        "action_computation_p95_ms": 1.7545600094308609,
+        "action_computation_max_ms": 2.2268000029725954,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.7133008150389335,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.03574381975477448,
+        "observer_storage_mae_mj": [
+          554.897877066798,
+          562.3575597256136,
+          341.43359200242753
+        ],
+        "observer_storage_rmse_mj": [
+          563.763206270164,
+          570.4230960623958,
+          352.6524180975905
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.8413056306573276,
+            0.7621067995433027,
+            0.12000000000000069
+          ],
+          "boiler_energy_j": [
+            3504730388.100437,
+            3953069074.510757,
+            595182877.6598136
+          ],
+          "header_mass_kg": 5638.954436935044,
+          "pressure_bar_abs": 10.694687088626164
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23122.587756747496,
+        "stored_energy_change_mj": 49.425412073080224
+      }
+    },
+    {
+      "case_id": "surge_degraded",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 505,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "blocked_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2532.6452381651156,
+        "steam_t": 47.54343509850228,
+        "delivered_t": 47.50571770947476,
+        "demand_t": 48.14797813378528,
+        "unserved_t": 0.6422604243105078,
+        "tracking_mae": 0.6422604243105094,
+        "tracking_rmse": 1.3842357088649746,
+        "production_tracking_mae": 2.14259273676968,
+        "pressure_min": 8.840378171909727,
+        "pressure_max": 10.95592896161063,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": 0.0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.384185791015625e-12,
+        "header_heat_exchange_mj": -8.58405247909685,
+        "mean_efficiency": 0.8993554836222768,
+        "computation_ms": 3458.413800006383,
+        "action_computation_p95_ms": 80.21653500400134,
+        "action_computation_max_ms": 83.91739999933634,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 4,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 4.4011036217689945,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.034211382416507195,
+        "observer_storage_mae_mj": [
+          543.0240436004482,
+          491.6626129949351,
+          380.320959690899
+        ],
+        "observer_storage_rmse_mj": [
+          555.6117617554065,
+          497.8400611329784,
+          388.71822122770664
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.8282999157718848,
+            0.6395341986599137,
+            0.5609016604980438
+          ],
+          "boiler_energy_j": [
+            3289674635.5459723,
+            3487447026.725944,
+            1988919456.3627825
+          ],
+          "header_mass_kg": 5310.386322868573,
+          "pressure_bar_abs": 10.07153377065914
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22957.577402474464,
+        "stored_energy_change_mj": -115.58494219995191
+      }
+    },
+    {
+      "case_id": "surge_degraded",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 505,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "single_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2508.5032961804372,
+        "steam_t": 47.100022626815324,
+        "delivered_t": 46.997752905378334,
+        "demand_t": 48.14797813378528,
+        "unserved_t": 1.1502252284069505,
+        "tracking_mae": 1.1502252284069523,
+        "tracking_rmse": 1.9931287946008387,
+        "production_tracking_mae": 2.3640525400768797,
+        "pressure_min": 8.563722634653516,
+        "pressure_max": 10.917748122750925,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.4437904357910157e-12,
+        "header_heat_exchange_mj": -23.275435507950498,
+        "mean_efficiency": 0.8949235046276292,
+        "computation_ms": 520.9847999940393,
+        "action_computation_p95_ms": 13.670735008054178,
+        "action_computation_max_ms": 16.350299993064255,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 4,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 4.505196580814338,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.03344033170629516,
+        "observer_storage_mae_mj": [
+          648.8993388186051,
+          367.3845179775789,
+          489.92011062397603
+        ],
+        "observer_storage_rmse_mj": [
+          654.530752854356,
+          382.6914222934498,
+          499.83716512704757
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            1.0,
+            0.12000000000000004,
+            0.8603917224211148
+          ],
+          "boiler_energy_j": [
+            4292729112.0262995,
+            961965501.7871239,
+            2936319536.243158
+          ],
+          "header_mass_kg": 5374.938655278071,
+          "pressure_bar_abs": 10.193961962566254
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22555.060814855035,
+        "stored_energy_change_mj": -518.1015298193815
+      }
+    },
+    {
+      "case_id": "surge_degraded",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 505,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "pi",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2527.7102194672634,
+        "steam_t": 47.877410894321834,
+        "delivered_t": 47.4302095058225,
+        "demand_t": 48.14797813378528,
+        "unserved_t": 0.7177686279627795,
+        "tracking_mae": 0.7177686279627818,
+        "tracking_rmse": 1.501149377951497,
+        "production_tracking_mae": 2.918239637991147,
+        "pressure_min": 8.837787659440991,
+        "pressure_max": 12.0,
+        "constraint_violations": 11,
+        "pressure_violation_integral_bar_min": 3.720051269190492,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 21.10473855420787,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.5331974029541017e-12,
+        "header_heat_exchange_mj": -96.97479328778061,
+        "mean_efficiency": 0.9019427153064371,
+        "computation_ms": 87.84630001173355,
+        "action_computation_p95_ms": 1.6305099932651501,
+        "action_computation_max_ms": 1.8182000058004633,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 4,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.7892321137251623,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.03423102696785572,
+        "observer_storage_mae_mj": [
+          554.2086126666676,
+          563.8938031950206,
+          341.27987260260977
+        ],
+        "observer_storage_rmse_mj": [
+          563.4221910947247,
+          572.5098138731074,
+          352.874605994842
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.8333013106059941,
+            0.7529860686992951,
+            0.12
+          ],
+          "boiler_energy_j": [
+            3484748513.2553926,
+            3935179276.0601015,
+            596671598.6413946
+          ],
+          "header_mass_kg": 5698.765583786195,
+          "pressure_bar_abs": 10.808123277398174
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23246.044787649076,
+        "stored_energy_change_mj": 172.88244297466008
+      }
+    },
+    {
+      "case_id": "derating_degraded",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 606,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "blocked_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2262.5649475279297,
+        "steam_t": 42.50748266486461,
+        "delivered_t": 42.88360600790538,
+        "demand_t": 44.69797813378528,
+        "unserved_t": 1.8143721258798933,
+        "tracking_mae": 1.8143721258798948,
+        "tracking_rmse": 1.889586703652824,
+        "production_tracking_mae": 2.1904954689206693,
+        "pressure_min": 9.183843384862396,
+        "pressure_max": 9.970985212149666,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": 0.0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.3525208234786988e-12,
+        "header_heat_exchange_mj": 85.60143208538749,
+        "mean_efficiency": 0.9035268427089173,
+        "computation_ms": 4227.8462999966,
+        "action_computation_p95_ms": 81.66737999927135,
+        "action_computation_max_ms": 85.70019999751821,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.5522917796457114,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.017455441040841062,
+        "observer_storage_mae_mj": [
+          530.4549426318378,
+          444.08637433571806,
+          257.0188514215748
+        ],
+        "observer_storage_rmse_mj": [
+          539.4013257708723,
+          446.07073341926304,
+          262.5363230706903
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9212597532222947,
+            0.7308647018638808,
+            0.7461394211740263
+          ],
+          "boiler_energy_j": [
+            3981795753.9176207,
+            3854656417.833202,
+            1361555322.194605
+          ],
+          "header_mass_kg": 4896.545590800302,
+          "pressure_bar_abs": 9.286654732621772
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22283.59113935169,
+        "stored_energy_change_mj": -789.5712053227253
+      }
+    },
+    {
+      "case_id": "derating_degraded",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 606,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "single_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2257.9029888178684,
+        "steam_t": 42.253725520276,
+        "delivered_t": 42.66652947444124,
+        "demand_t": 44.69797813378528,
+        "unserved_t": 2.0314486593440466,
+        "tracking_mae": 2.0314486593440493,
+        "tracking_rmse": 2.1468922909123953,
+        "production_tracking_mae": 2.444252613509286,
+        "pressure_min": 9.028084541366178,
+        "pressure_max": 9.980244398812543,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 3.471970558166504e-12,
+        "header_heat_exchange_mj": 93.9495256034247,
+        "mean_efficiency": 0.8984565176906877,
+        "computation_ms": 596.8043000029866,
+        "action_computation_p95_ms": 14.711924999573963,
+        "action_computation_max_ms": 15.984600002411753,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.6283332702875963,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.017214477623410544,
+        "observer_storage_mae_mj": [
+          665.2287982258979,
+          321.4336354336419,
+          340.30118039705644
+        ],
+        "observer_storage_rmse_mj": [
+          673.2929744722138,
+          338.3725678420385,
+          344.4811369515338
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999996,
+            0.553970570420452,
+            0.9199606443180174
+          ],
+          "boiler_energy_j": [
+            4368858268.293068,
+            2958787477.0083547,
+            1693253390.070936
+          ],
+          "header_mass_kg": 4859.86497967584,
+          "pressure_bar_abs": 9.217087286638126
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22008.45710203572,
+        "stored_energy_change_mj": -1064.7052426386945
+      }
+    },
+    {
+      "case_id": "derating_degraded",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 606,
+      "horizon": 60,
+      "measurement_mode": "ideal",
+      "controller": "pi",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2387.7034515970436,
+        "steam_t": 44.64637015847847,
+        "delivered_t": 44.546493802229946,
+        "demand_t": 44.69797813378528,
+        "unserved_t": 0.15148433155532812,
+        "tracking_mae": 0.15148433155533023,
+        "tracking_rmse": 0.3024239206578188,
+        "production_tracking_mae": 0.3935882578911247,
+        "pressure_min": 9.72224378407319,
+        "pressure_max": 10.189422771468704,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 6.821210263296962e-13,
+        "energy_balance_max_abs_mj": 2.0861625671386717e-12,
+        "header_heat_exchange_mj": -22.7307325762446,
+        "mean_efficiency": 0.9047695692249008,
+        "computation_ms": 79.99730001029093,
+        "action_computation_p95_ms": 1.6248150066530798,
+        "action_computation_max_ms": 1.7507000011391938,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.9654937089430539,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.018533615503047537,
+        "observer_storage_mae_mj": [
+          527.735111597976,
+          531.8276987611758,
+          250.71867642579826
+        ],
+        "observer_storage_rmse_mj": [
+          532.7469583657722,
+          536.6485244452382,
+          256.33596863541004
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9109604272678551,
+            0.837916207773843,
+            0.7537765286481212
+          ],
+          "boiler_energy_j": [
+            3952345512.5714736,
+            4524353520.413052,
+            1377508912.48346
+          ],
+          "header_mass_kg": 5372.545290089589,
+          "pressure_bar_abs": 10.189422771468704
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 24211.85855415155,
+        "stored_energy_change_mj": 1138.6962094771334
+      }
+    },
+    {
+      "case_id": "derating_degraded",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 606,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "blocked_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2385.660594116389,
+        "steam_t": 44.622067990586864,
+        "delivered_t": 44.62557077458934,
+        "demand_t": 44.69797813378528,
+        "unserved_t": 0.07240735919593637,
+        "tracking_mae": 0.07240735919593864,
+        "tracking_rmse": 0.14100009510071002,
+        "production_tracking_mae": 0.21084048152863463,
+        "pressure_min": 9.824133366392628,
+        "pressure_max": 10.012408164441867,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": 0.0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.4624168872833253e-12,
+        "header_heat_exchange_mj": 0.7971941450755375,
+        "mean_efficiency": 0.9033019157954029,
+        "computation_ms": 3686.661700005061,
+        "action_computation_p95_ms": 76.54355499180383,
+        "action_computation_max_ms": 80.10999999532942,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 5,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.383054928090493,
+        "max_control_step": 0.13999999999993396,
+        "observer_pressure_mae_bar": 0.01737769873921451,
+        "observer_storage_mae_mj": [
+          588.13217775556,
+          447.8204848283673,
+          280.2279050019271
+        ],
+        "observer_storage_rmse_mj": [
+          596.8259835937961,
+          451.4779331723464,
+          284.89094714572735
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9675526278486597,
+            0.7604988099139564,
+            0.781447499501015
+          ],
+          "boiler_energy_j": [
+            4207280885.462659,
+            4005158452.520245,
+            1431627045.3989534
+          ],
+          "header_mass_kg": 5269.166149838594,
+          "pressure_bar_abs": 9.993356715457704
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23725.445412058853,
+        "stored_energy_change_mj": 652.2830673844364
+      }
+    },
+    {
+      "case_id": "derating_degraded",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 606,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "single_mpc",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2374.642172488814,
+        "steam_t": 44.21906422104788,
+        "delivered_t": 44.28062380674957,
+        "demand_t": 44.69797813378528,
+        "unserved_t": 0.4173543270357334,
+        "tracking_mae": 0.4173543270357358,
+        "tracking_rmse": 0.48638450730696203,
+        "production_tracking_mae": 0.47891391273740413,
+        "pressure_min": 9.639718390638707,
+        "pressure_max": 9.995848198858882,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 3.0547380447387695e-12,
+        "header_heat_exchange_mj": 14.010267621371222,
+        "mean_efficiency": 0.8980229327808796,
+        "computation_ms": 482.75929999363143,
+        "action_computation_p95_ms": 14.635515004192712,
+        "action_computation_max_ms": 15.786999996635132,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 5,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.7145073344394035,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.01719284490774715,
+        "observer_storage_mae_mj": [
+          680.7391349435663,
+          337.06173172016895,
+          390.10023548566
+        ],
+        "observer_storage_rmse_mj": [
+          686.1769163158051,
+          357.394971791022,
+          397.8308720314471
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999991,
+            0.626823475836638,
+            0.9638015158018944
+          ],
+          "boiler_energy_j": [
+            4368879212.551476,
+            3341101954.1472516,
+            1789585116.6617024
+          ],
+          "header_mass_kg": 5211.109348139407,
+          "pressure_bar_abs": 9.883247769821908
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23425.79366058608,
+        "stored_energy_change_mj": 352.6313159116653
+      }
+    },
+    {
+      "case_id": "derating_degraded",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 606,
+      "horizon": 60,
+      "measurement_mode": "estimated",
+      "controller": "pi",
+      "status": "completed",
+      "kpis": {
+        "fuel_kg": 2387.614453376009,
+        "steam_t": 44.644404881847734,
+        "delivered_t": 44.550903318737475,
+        "demand_t": 44.69797813378528,
+        "unserved_t": 0.14707481504780925,
+        "tracking_mae": 0.14707481504781156,
+        "tracking_rmse": 0.3026778913439222,
+        "production_tracking_mae": 0.4132202890142686,
+        "pressure_min": 9.721707993807923,
+        "pressure_max": 10.177332512781426,
+        "constraint_violations": 0,
+        "pressure_violation_integral_bar_min": 0.0,
+        "max_predicted_pressure_slack_bar": null,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.5816261768341066e-12,
+        "header_heat_exchange_mj": -21.27990153377123,
+        "mean_efficiency": 0.9047817478045519,
+        "computation_ms": 79.56500000727829,
+        "action_computation_p95_ms": 1.508324991300469,
+        "action_computation_max_ms": 1.7725000070640817,
+        "solver_fallbacks": 0,
+        "measurement_fallback_steps": 5,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.070319524321779,
+        "max_control_step": 0.14,
+        "observer_pressure_mae_bar": 0.01917491060678005,
+        "observer_storage_mae_mj": [
+          527.4564144280733,
+          531.5268207228725,
+          250.86531295259067
+        ],
+        "observer_storage_rmse_mj": [
+          532.4323766212561,
+          536.3149764454587,
+          256.5500013119347
+        ],
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9116665177953318,
+            0.8386616976187452,
+            0.7546433265585204
+          ],
+          "boiler_energy_j": [
+            3953335430.1659613,
+            4524942700.566389,
+            1377899542.6157608
+          ],
+          "header_mass_kg": 5366.170496951338,
+          "pressure_bar_abs": 10.177332512781426
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 24196.792212973218,
+        "stored_energy_change_mj": 1123.6298682988017
+      }
+    }
+  ],
+  "elapsed_seconds": 50.11454159999266,
+  "completed_runs": 36,
+  "total_runs": 36
+}

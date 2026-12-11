@@ -1,0 +1,31 @@
+{
+  "plan_id": "demo-v1",
+  "seed": 20261019,
+  "description": "Historical replay; three synthetic fault injections for detection evaluation, not real plant faults.",
+  "faults": [
+    {
+      "id": "D1",
+      "type": "noise",
+      "point_key": "steam_flow",
+      "offset": 200,
+      "length": 36,
+      "magnitude_sigma": 4
+    },
+    {
+      "id": "D2",
+      "type": "oscillation",
+      "point_key": "steam_temperature_c",
+      "offset": 380,
+      "length": 36,
+      "magnitude_sigma": 5,
+      "period": 6
+    },
+    {
+      "id": "D3",
+      "type": "dropout",
+      "point_key": "steam_pressure",
+      "offset": 560,
+      "length": 12
+    }
+  ]
+}

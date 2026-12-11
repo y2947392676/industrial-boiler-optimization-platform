@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "source": {
+    "key": "zhejiang_boiler_2025",
+    "name": "浙江化工厂燃煤锅炉公开历史实测",
+    "nature": "public_measured",
+    "origin_url": "https://springernature.figshare.com/articles/dataset/28868849",
+    "license": "CC0-1.0",
+    "description": "作者公开的单台燃煤锅炉历史测量，保留原始缺失；用于开发与历史数据验证，不是目标工厂实时接入。",
+    "metadata": {
+      "paper_url": "https://www.nature.com/articles/s41597-025-05096-4",
+      "doi": "10.6084/m9.figshare.28868849",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Cao, Hu, Jiang, Chen, Zheng and Shang (2025), Figshare 28868849.",
+      "public_historical": true,
+      "target_factory": false,
+      "sampling_interval_s": 5,
+      "sample_count": 86400,
+      "source_variable_count": 30,
+      "selected_point_count": 10,
+      "timezone": null,
+      "time_semantics": "source_local_unknown_timezone",
+      "time_start_raw": "2022-03-27T14:28:54",
+      "time_end_raw": "2022-04-01T14:28:49",
+      "raw_archive": {
+        "path": "data/raw/zhejiang/xinan_uncompleted_data.csv.zip",
+        "url": "https://ndownloader.figshare.com/files/53975393",
+        "bytes": 5516334,
+        "sha256": "1d71829dab7f57b19a7609909a6fee2c5ef4a58863372b609065d99ada398a20",
+        "retrieved_at_utc": "2026-10-01T20:22:15+00:00",
+        "publisher_md5": "98f4ef127b2d2aa181e115deb96a8073"
+      },
+      "reused_existing_archive": true,
+      "publisher_verified_on": "2026-10-09",
+      "publisher_metadata_sha256": "9853087069f4496df7f919e9899bfd36f51858e4591b3aa6d7eba2c7d4234421",
+      "quality_counts": {
+        "good": 863970,
+        "missing": 30
+      },
+      "limitations": [
+        "Public historical measurements, not live target-factory telemetry",
+        "One coal-fired boiler; not the Russian DKVR 3D model or a multi-boiler site",
+        "Timezone unknown: observed_at is NULL; raw_time and sample_index retain source position",
+        "Nine selected units are unknown: no engineering conversion or shared threshold applied",
+        "good denotes present numeric source data, not sensor calibration or safe operating conditions",
+        "No validated fault/maintenance labels or evidence for real-world closed-loop control"
+      ],
+      "field_mapping": {
+        "steam_temperature_c": {
+          "source_tag": "TE_8332A.AV_0#",
+          "unit": "degC"
+        },
+        "steam_pressure": {
+          "source_tag": "PTCA_8324.AV_0#",
+          "unit": "unknown"
+        },
+        "drum_pressure": {
+          "source_tag": "PTCA_8322A.AV_0#",
+          "unit": "unknown"
+        },
+        "steam_flow": {
+          "source_tag": "ZZQBCHLL.AV_0#",
+          "unit": "unknown"
+        },
+        "primary_air_flow": {
+          "source_tag": "FT_8301.AV_0#",
+          "unit": "unknown"
+        },
+        "secondary_air_flow": {
+          "source_tag": "FT_8302.AV_0#",
+          "unit": "unknown"
+        },
+        "oxygen_left": {
+          "source_tag": "AIR_8301A.AV_0#",
+          "unit": "unknown"
+        },
+        "oxygen_right": {
+          "source_tag": "AIR_8301B.AV_0#",
+          "unit": "unknown"
+        },
+        "desuperheater_valve": {
+          "source_tag": "TV_8329ZC.AV_0#",
+          "unit": "unknown"
+        },
+        "desuperheating_water_flow": {
+          "source_tag": "YJJWSLL.AV_0#",
+          "unit": "unknown"
+        }
+      }
+    }
+  },
+  "assets": [
+    {
+      "key": "zhejiang_coal_boiler_01",
+      "name": "浙江公开数据单台燃煤锅炉",
+      "kind": "coal_fired_boiler"
+    }
+  ],
+  "points": [
+    {
+      "key": "steam_temperature_c",
+      "asset_key": "zhejiang_coal_boiler_01",
+      "name": "出口蒸汽温度",
+      "unit": "degC",
+      "description": "原始测点 TE_8332A.AV_0#；单位由论文确认。"
+    },
+    {
+      "key": "steam_pressure",
+      "asset_key": "zhejiang_coal_boiler_01",
+      "name": "出口蒸汽压力",
+      "unit": "unknown",
+      "description": "原始测点 PTCA_8324.AV_0#；单位未确认，保留源数值，不进行换算。"
+    },
+    {
+      "key": "drum_pressure",
+      "asset_key": "zhejiang_coal_boiler_01",
+      "name": "左侧汽包压力",
+      "unit": "unknown",
+      "description": "原始测点 PTCA_8322A.AV_0#；单位未确认，保留源数值，不进行换算。"
+    },
+    {
+      "key": "steam_flow",
+      "asset_key": "zhejiang_coal_boiler_01",
+      "name": "补偿后的主蒸汽流量",
+      "unit": "unknown",
+      "description": "原始测点 ZZQBCHLL.AV_0#；单位未确认，保留源数值，不进行换算。"
+    },
+    {
+      "key": "primary_air_flow",
+      "asset_key": "zhejiang_coal_boiler_01",
+      "name": "一次风机出口流量",
+      "unit": "unknown",
+      "description": "原始测点 FT_8301.AV_0#；单位未确认，保留源数值，不进行换算。"
+    },
+    {
+      "key": "secondary_air_flow",
+      "asset_key": "zhejiang_coal_boiler_01",
+      "name": "二次风机出口流量",
+      "unit": "unknown",
+      "description": "原始测点 FT_8302.AV_0#；单位未确认，保留源数值，不进行换算。"
+    },
+    {
+      "key": "oxygen_left",
+      "asset_key": "zhejiang_coal_boiler_01",
+      "name": "省煤器入口左侧烟气氧量",
+      "unit": "unknown",
+      "description": "原始测点 AIR_8301A.AV_0#；单位未确认，保留源数值，不进行换算。"
+    },
+    {
+      "key": "oxygen_right",
+      "asset_key": "zhejiang_coal_boiler_01",
+      "name": "省煤器入口右侧烟气氧量",
+      "unit": "unknown",
+      "description": "原始测点 AIR_8301B.AV_0#；单位未确认，保留源数值，不进行换算。"
+    },
+    {
+      "key": "desuperheater_valve",
+      "asset_key": "zhejiang_coal_boiler_01",
+      "name": "一级减温器调节阀信号",
+      "unit": "unknown",
+      "description": "原始测点 TV_8329ZC.AV_0#；单位未确认，保留源数值，不进行换算。"
+    },
+    {
+      "key": "desuperheating_water_flow",
+      "asset_key": "zhejiang_coal_boiler_01",
+      "name": "一级减温水流量",
+      "unit": "unknown",
+      "description": "原始测点 YJJWSLL.AV_0#；单位未确认，保留源数值，不进行换算。"
+    }
+  ],
+  "observations": {
+    "path": "observations.csv",
+    "format": "csv",
+    "sha256": "93861aa12bc4f0b204f6254d53af583a362bb68751ca9ead4b16b253afb418b2",
+    "rows": 864000,
+    "sample_index_base": 0
+  },
+  "quality_report": {
+    "path": "quality_report.json",
+    "sha256": "7cae901bfe0a2bc91dec7d0da34c60708d4920c0e0d5b21611653db4987f1a46"
+  }
+}

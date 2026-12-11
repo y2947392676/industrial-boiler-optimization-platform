@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "project": "Industrial Boiler Intelligent Optimization Course Prototype",
+  "prepared_at_utc": "2026-10-01T20:23:04+00:00",
+  "pipeline": "scripts/prepare_public_data.py",
+  "provenance_note": "Public data downloaded under user authorization. Sources are separate physical/simulated systems; they are never merged as one real plant.",
+  "sources": [
+    {
+      "source_id": "zhejiang_boiler_2025",
+      "title": "A long-tailed distribution time-series dataset in boiler equipment",
+      "kind": "real_industrial_measurements",
+      "landing_url": "https://springernature.figshare.com/articles/dataset/28868849",
+      "paper_url": "https://www.nature.com/articles/s41597-025-05096-4",
+      "doi": "10.6084/m9.figshare.28868849",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Cao, Hu, Jiang, Chen, Zheng and Shang (2025), Figshare 28868849.",
+      "files": [
+        {
+          "path": "data/raw/zhejiang/xinan_uncompleted_data.csv.zip",
+          "url": "https://ndownloader.figshare.com/files/53975393",
+          "bytes": 5516334,
+          "sha256": "1d71829dab7f57b19a7609909a6fee2c5ef4a58863372b609065d99ada398a20",
+          "retrieved_at_utc": "2026-10-01T20:22:15+00:00",
+          "publisher_md5": "98f4ef127b2d2aa181e115deb96a8073"
+        },
+        {
+          "path": "data/raw/zhejiang/figshare_metadata.json",
+          "url": "https://api.figshare.com/v2/articles/28868849",
+          "bytes": 6117,
+          "sha256": "9853087069f4496df7f919e9899bfd36f51858e4591b3aa6d7eba2c7d4234421",
+          "retrieved_at_utc": "2026-10-01T20:22:16+00:00",
+          "publisher_md5": null
+        }
+      ]
+    },
+    {
+      "source_id": "daisy_steamgen_98_003",
+      "title": "DaISy 98-003: model of an Abbott Power Plant steam generator",
+      "kind": "simulation_benchmark",
+      "landing_url": "https://homes.esat.kuleuven.be/~smc/daisy/daisydata.html",
+      "license": "No standard license identified; source requests citation",
+      "license_url": "https://homes.esat.kuleuven.be/~smc/daisy/daisydata.html",
+      "attribution": "De Moor B.L.R. (ed.), DaISy, KU Leuven; Process Industry Systems, 98-003; contributed by Jairo Espinosa.",
+      "files": [
+        {
+          "path": "data/raw/steamgen/steamgen.dat.gz",
+          "url": "https://ftp.esat.kuleuven.be/pub/SISTA/data/process_industry/steamgen.dat.gz",
+          "bytes": 830913,
+          "sha256": "02a467c2bc275eab39455a90ff410fabe7d06980e5852e1c6ebb69874272e731",
+          "retrieved_at_utc": "2026-10-01T20:22:19+00:00",
+          "publisher_md5": null
+        },
+        {
+          "path": "data/raw/steamgen/steamgen.txt",
+          "url": "https://ftp.esat.kuleuven.be/pub/SISTA/data/process_industry/steamgen.txt",
+          "bytes": 1723,
+          "sha256": "6ea028953815a0834797430cbfc8c584b489d75703cb82d309fdef6f1f4a29ef",
+          "retrieved_at_utc": "2026-10-01T20:22:20+00:00",
+          "publisher_md5": null
+        }
+      ]
+    },
+    {
+      "source_id": "sustaingym_cogen",
+      "title": "SustainGym CogenEnv operating targets",
+      "kind": "historical_operating_targets",
+      "landing_url": "https://chrisyeh96.github.io/sustaingym/cogenenv.html",
+      "repository_url": "https://github.com/chrisyeh96/sustaingym",
+      "license": "CC-BY-NC-SA-4.0 (Cogen-specific license)",
+      "license_url": "https://github.com/chrisyeh96/sustaingym/blob/main/sustaingym/envs/cogen/LICENSE",
+      "attribution": "Yeh et al. (2023), SustainGym, NeurIPS Datasets and Benchmarks. Cogen model provided by Enexsa with Beyond Limits.",
+      "files": [
+        {
+          "path": "data/raw/cogen/operating_data.xlsx",
+          "url": "https://raw.githubusercontent.com/chrisyeh96/sustaingym/main/sustaingym/data/cogen/ambients_data/operating_data.xlsx",
+          "bytes": 6340290,
+          "sha256": "6d80c1b336a004bf23aa2e53d17446698370aa5e346c4b3d44ca448787dc5be3",
+          "retrieved_at_utc": "2026-10-01T20:22:23+00:00",
+          "publisher_md5": null
+        },
+        {
+          "path": "data/raw/cogen/LICENSE",
+          "url": "https://raw.githubusercontent.com/chrisyeh96/sustaingym/main/sustaingym/envs/cogen/LICENSE",
+          "bytes": 20845,
+          "sha256": "2e7cbd38ef85297db348a333db14de4abaaed83cad5e82dfaf24ac3e75e217e7",
+          "retrieved_at_utc": "2026-10-01T20:22:23+00:00",
+          "publisher_md5": null
+        },
+        {
+          "path": "data/raw/cogen/load_ambients.py.txt",
+          "url": "https://raw.githubusercontent.com/chrisyeh96/sustaingym/main/sustaingym/data/cogen/load_ambients.py",
+          "bytes": 5934,
+          "sha256": "86da3d4b370ee8b142f00133fc1482b61ae50887438d6542ae75772ff703395a",
+          "retrieved_at_utc": "2026-10-01T20:22:24+00:00",
+          "publisher_md5": null
+        }
+      ]
+    }
+  ],
+  "processed_files": [
+    {
+      "path": "data/processed/boiler_history.json",
+      "source_id": "zhejiang_boiler_2025",
+      "bytes": 24101060,
+      "sha256": "4b25c0e3d58b12eb295655466ba3c9386b527c9fbaef4b3890175a29db85cdb5",
+      "row_count": 86400
+    },
+    {
+      "path": "data/processed/steamgen.json",
+      "source_id": "daisy_steamgen_98_003",
+      "bytes": 2444616,
+      "sha256": "3d9422b2994dc059bd43190f77a4a3954d4d5c447b97dfa44771643d58c160fa",
+      "row_count": 9600
+    },
+    {
+      "path": "data/processed/demand_history.json",
+      "source_id": "sustaingym_cogen",
+      "bytes": 1806499,
+      "sha256": "6e00e279704fc3d53909c4c2570d1afb72153e968a1b088bc91ec135db0c4d85",
+      "row_count": 25958
+    }
+  ]
+}

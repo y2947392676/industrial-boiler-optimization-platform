@@ -1,0 +1,42 @@
+.venv/
+frontend/node_modules/
+__pycache__/
+*.pyc
+tmp/
+backend/db.sqlite3
+*.log
+.DS_Store
+.local/
+backups/
+backend/pre-restore/
+
+# 2026-10-24 git 初始化补充（Claude）
+# 测试/验证产生的隔离数据库与运行目录；证据说明和结果 JSON 仍纳入
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+docs/**/run/
+docs/**/jobs/
+# 临时与构建产物（frontend/dist 可随时重新构建）
+.chart-data-*/
+frontend/dist/
+# 编辑器个人设置
+.idea/
+.vscode/
+# 提供方配置一律不进仓库（含测试副本），防止真实密钥误提交
+**/deepseek.json
+# 超过 100 MB 的单文件；原件保留在磁盘，不删除
+docs/research/2026-10-19/replay-demo/evaluation/metrics.json
+sources/*.pptx
+# Archived one-minute summaries of live plant data (archive_observations); plant data never goes into git
+data/archive/
+
+# 2026-11-23（Claude，用户同意）：Dryad 原始压缩包里解压出的大文件（约 96 MB），可从压缩包重新解压，不入库
+data/raw/hydronic_dryad_2024/hhw_system_data.rds
+
+# Downloaded or generated locally from the original DaISy dataset.
+data/raw/steamgen/
+data/processed/steamgen.json
+frontend/*.tsbuildinfo
+.claude/

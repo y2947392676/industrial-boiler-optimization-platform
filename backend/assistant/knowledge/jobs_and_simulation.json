@@ -1,0 +1,68 @@
+{
+  "id": "jobs_and_simulation",
+  "keywords": [
+    "仿真",
+    "优化",
+    "负荷",
+    "计算",
+    "任务",
+    "队列",
+    "simulation",
+    "optimization",
+    "load",
+    "job",
+    "queue",
+    "worker",
+    "моделирован",
+    "оптимизац",
+    "нагруз",
+    "задач",
+    "очеред",
+    "需求预测",
+    "蒸汽需求",
+    "demand forecast",
+    "steam demand",
+    "прогноз потребности"
+  ],
+  "sources": [
+    "backend/jobs/models.py",
+    "backend/assistant/agent/registry.py",
+    "backend/assistant/agent/actions.py",
+    "frontend/src/App.vue",
+    "frontend/src/v2/components/DispatchPanel.vue",
+    "frontend/src/v2/components/DemandForecastPanel.vue",
+    "backend/optimization/demand.py"
+  ],
+  "facts": {
+    "calculation_flow": {
+      "zh": "优化与控制页的负荷分配是多目标优化：用 ε 约束法在燃料和供汽缺口之间给出一组候选，每个候选是三台锅炉的一种分配，可以在曲线或表格里选择查看；查看不需要登录，也不保存。操作员或管理员可以把求解成功的候选带入动态验证，作为 MPC 和 PI 的共同初始负荷，结果保存为实验并记下候选编号。这些都是本地计算与仿真，参数为教学假设，不代表现场设备执行结果。",
+      "en": "Load allocation on Optimization & control is multi-objective: the ε-constraint method gives candidates trading fuel against steam shortfall, each an allocation of the three boilers, chosen on a curve or table. Viewing needs no sign-in and saves nothing. Operators can take an accepted candidate into the dynamic check as the shared initial loads of MPC and PI; the experiment records the candidate. All local simulation on teaching assumptions.",
+      "ru": "Распределение нагрузки многокритериальное: метод ε-ограничений даёт варианты компромисса топлива и дефицита пара для трёх котлов, выбор на кривой или в таблице; просмотр без входа ничего не сохраняет. Оператор может передать вариант в динамическую проверку как общую начальную нагрузку MPC и ПИ. Всё это локальное моделирование на учебных допущениях."
+    },
+    "tri_objective": {
+      "zh": "同一面板下方还有三目标优化：成本（燃料，越少越好）、数量（供汽，越接近需求越好）、质量（快速补汽能力：需求突然上升时三台锅炉两分钟内还能多出多少蒸汽，越大母管压力越稳）。用两参数 ε 约束法求出帕累托方案，画成可旋转的三维图；推荐方案取满足需求时燃料—补汽曲线的拐点。查看不需要登录；操作员或管理员可以把方案带入动态验证。效率曲线、容量和时间常数都是仿真锅炉的教学假设，快速补汽假设三台锅炉能同时满负荷点火，不代表现场结果。",
+      "en": "Below it is a three-objective optimization: cost (fuel, lower), quantity (steam, close to demand) and quality (fast reserve: extra steam within two minutes after a demand jump, for steady pressure). A two-parameter ε-constraint method gives Pareto plans in a rotatable three-dimensional chart; the recommended plan is the knee of the fuel–reserve curve. Viewing needs no sign-in; operators can take a plan into the dynamic check. Curves, capacities and time constants are teaching assumptions.",
+      "ru": "Ниже — оптимизация по трём целям: затраты (топливо), количество (пар, ближе к потребности) и качество (быстрый резерв: прирост пара за две минуты после скачка потребности). Метод ε-ограничений даёт варианты Парето на трёхмерном графике; рекомендуется излом кривой «топливо — резерв». Просмотр без входа; оператор может передать вариант в динамическую проверку. Кривые КПД, мощности и постоянные времени — учебные допущения."
+    },
+    "confirmation": {
+      "zh": "助手提出仿真或优化时先保存待确认提议。用户核对参数并确认后才创建计算任务；拒绝、过期或已处理的提议不能重复创建同一个任务。",
+      "en": "The assistant first saves a pending simulation or optimization proposal. A user reviews parameters and confirms before a calculation job is created. Rejected, expired or processed proposals cannot create duplicate jobs.",
+      "ru": "Помощник сначала сохраняет предложение расчёта со статусом ожидания. Пользователь проверяет параметры и подтверждает создание задачи. Отклонённые, просроченные или обработанные предложения не создают повторную задачу."
+    },
+    "worker": {
+      "zh": "计算任务进入持久队列，由计算 worker 执行，可记录排队、运行、成功、失败、取消、中断或超时。任务排队不代表已运行；网页关闭不自动取消已提交任务。",
+      "en": "Calculation jobs enter a durable queue and run in a calculation worker. States include queued, running, succeeded, failed, cancelled, interrupted and timed out. Queued is not running; closing the page does not automatically cancel submitted jobs.",
+      "ru": "Расчётные задачи попадают в постоянную очередь и выполняются рабочим процессом. Учитываются ожидание, выполнение, успех, ошибка, отмена, прерывание и тайм-аут. Ожидание не означает выполнение; закрытие страницы автоматически не отменяет задачу."
+    },
+    "job_access": {
+      "zh": "助手查询计算任务需要真实任务标识，操作员仅能查询自己的任务，管理员可按权限查询。未知标识不能编造；错误详情与实验结果须从当前获准记录读取。",
+      "en": "Reading a calculation job requires its actual identifier. Operators can read their own jobs and administrators can read within their permissions. Do not invent identifiers; errors and experiment results require current authorized records.",
+      "ru": "Для чтения задачи нужен её реальный идентификатор. Оператор читает свои задачи, администратор — записи в пределах полномочий. Идентификаторы нельзя выдумывать; ошибки и результаты берутся из актуальных разрешённых записей."
+    },
+    "steam_demand_forecast": {
+      "zh": "趋势与预测页的“蒸汽需求预测”视图（原在优化与控制页）按小时预测未来一天：每个步长比较沿用当前值、昨天同时刻、岭回归和小型神经网络，学到的模型只有在验证段和校准段都更好才采用，区间用近期已知误差校准。数据是公开序列，不是目标工厂；两份蒸汽数据上不如沿用当前值，页面会提示。点“用于启停计划”会转到优化与控制页并带入启停计划，按比例换算，只是演示。",
+      "en": "The steam demand forecast (Trends & forecasts, Steam demand view) predicts each hour of the next day. Per horizon it compares keep-current-value, same-hour-yesterday, ridge regression and a small neural network; a learned model is used only if better on validation and calibration, and the interval is calibrated on recent known errors. Public series, not the target plant; on the two steam series it loses to keep-current-value and the page says so. The planner hand-off uses demonstration scaling.",
+      "ru": "Прогноз потребности в паре (страница «Тренды») даёт каждый час следующих суток: на каждом горизонте выбирается лучшее из текущего значения, того же часа вчера, гребневой регрессии и малой нейросети по валидации и калибровке; интервал строится по недавним ошибкам. Ряды открытые, не целевое предприятие; на двух рядах пара прогноз хуже текущего значения, и страница это сообщает."
+    }
+  }
+}

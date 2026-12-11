@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
+const root=path.resolve(__dirname,'..'),ts=Module.createRequire(path.join(root,'frontend/package.json'))('typescript'),file=path.join(root,'frontend/src/navigation.ts'),m=new Module(file,module);
+m._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,file);
+const {parseRoute,routeHash,workspacePages}=m.exports;let checks=0;const check=(name,fn)=>{fn();checks++;console.log('PASS '+name)};
+check('Bare entry waits for actual session before deciding landing page',()=>assert.equal(parseRoute('').kind,'entry'));
+check('Guest workspaces remain directly reachable',()=>{for(const page of workspacePages)assert.deepEqual(parseRoute('#/workspace/'+page),{kind:'workspace',page})});
+check('Every auth mode preserves an enumerated return destination',()=>{for(const mode of ['login','register','setup'])assert.deepEqual(parseRoute('#/'+mode+'?next=experiments'),{kind:'auth',mode,next:'experiments'})});
+check('External URL return is rejected',()=>assert.equal(parseRoute('#/login?next=https%3A%2F%2Fevil.example').next,'overview'));
+check('Scheme-relative and traversal returns are rejected',()=>{for(const next of ['//evil.example','../ops/users','javascript:alert(1)'])assert.equal(parseRoute('#/register?next='+encodeURIComponent(next)).next,'overview')});
+check('Unknown routes do not construct arbitrary application components',()=>assert.equal(parseRoute('#/workspace/admin').kind,'entry'));
+check('Route writing uses a fixed local hash path',()=>assert.equal(routeHash({kind:'auth',mode:'login',next:'control'}),'#/login?next=control'));
+check('Auth links round-trip without losing destination',()=>{const route={kind:'auth',mode:'setup',next:'data'};assert.deepEqual(parseRoute(routeHash(route)),route)});
+console.log(JSON.stringify({suite:'auth-navigation',checks,passed:true}));

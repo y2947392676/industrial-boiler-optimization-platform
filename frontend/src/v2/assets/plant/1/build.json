@@ -1,0 +1,19 @@
+{
+ "layout": "assets/plant/generated/layout-1.json",
+ "layout_sha256": "63ecdf677343464d4b8ef9b6c180f2c15afea449888fa4936dc2eaadb6b6b011",
+ "blender": "5.2.2 LTS",
+ "boilers": 1,
+ "equipment": 12,
+ "pipes": 39,
+ "outputs": {
+  "pipes.json": {
+   "bytes": 6439,
+   "sha256": "2b03b4d1d1cdfd52e025057f2fe8fd6954478192b47760918b3019bdd4733de8"
+  },
+  "plant-scene.glb": {
+   "bytes": 5322724,
+   "sha256": "5ecab63685777e0f3173fbbbce3be3f56475aa97a5dbd440afa53296168c566e"
+  }
+ },
+ "note": "Reference arrangement generated from frontend/src/plant-layout.ts; not a site layout or calibrated model."
+}

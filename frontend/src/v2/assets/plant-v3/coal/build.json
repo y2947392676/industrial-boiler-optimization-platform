@@ -1,0 +1,32 @@
+{
+ "kind": "coal",
+ "blender": "5.2.2 LTS",
+ "pipes": 19,
+ "triangles": 36844,
+ "outputs": {
+  "frontend/src/v2/assets/plant-v3/coal/plant-scene.glb": {
+   "bytes": 1646320,
+   "sha256": "6d8f4f4a2e0602cb951ff3086ed0c0ad84108fdc1c2a6bf12ca39e4e56184f6d"
+  },
+  "frontend/src/v2/assets/plant-v3/coal/pipes.json": {
+   "bytes": 7284,
+   "sha256": "692d3882230c467db26f16fa47145bd86e4653eb9385ea12cab9fdb737d91e29"
+  },
+  "frontend/src/v2/assets/plant-v3/coal/anchors.json": {
+   "bytes": 6187,
+   "sha256": "c5ca4f4999991dbcc3322443dca13cef77b7b7ad412ed885cf2a522602d4ffaf"
+  },
+  "assets/plant/v3/coal/coal.blend": {
+   "bytes": 397853,
+   "sha256": "7b81aa8369b0e993d21f3ac9cdc1d330fc2f60ccc2d6979433a81c166b6523b3"
+  },
+  "assets/plant/v3/coal/textures/ground.png": {
+   "bytes": 1323456,
+   "sha256": "1734d8324ba9a1b58596e8c878f6bd5cffcdd47233c44368d1a0f85b7c14d660"
+  }
+ },
+ "sources": [
+  "zhejiang_boiler_2025 manifest: steam ~535 degC, steam/drum pressure, steam flow ~60, primary/secondary air, O2 left/right, desuperheater"
+ ],
+ "note": "Reference arrangement: 75 t/h-class high-pressure CFB boiler island (assumed from the measured steam conditions); not the plant drawings."
+}

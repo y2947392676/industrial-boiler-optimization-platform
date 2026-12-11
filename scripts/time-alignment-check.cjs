@@ -1,0 +1,17 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');
+const ts=require(path.join(root,'frontend/node_modules/typescript'));
+const source=fs.readFileSync(path.join(root,'frontend/src/time-alignment.ts'),'utf8');
+const context={exports:{}};vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,context);
+const align=context.exports.alignRowsByMinute,normal=x=>JSON.parse(JSON.stringify(x));
+const records=[{minute:0,v:0},{minute:2,v:7},{minute:5,v:11}];
+assert.deepEqual(normal(align([{minute:0},{minute:1},{minute:2},{minute:5}],records)),[records[0],null,records[1],records[2]]);
+assert.deepEqual(normal(align([{minute:2},{minute:0}],records)),[records[1],records[0]]);
+assert.deepEqual(normal(align([{minute:1},{minute:2}],[{minute:1,v:1},{minute:1,v:2},{minute:2,v:3}])),[null,{minute:2,v:3}]);
+assert.deepEqual(normal(align([{minute:0},{minute:0},{minute:2}],records)),[null,null,records[1]]);
+assert.deepEqual(normal(align([null,{}, {minute:'0'}, {minute:NaN}, {minute:Infinity}],records)),[null,null,null,null,null]);
+assert.deepEqual(normal(align([{minute:0}],[null,{minute:'0'},{minute:NaN}])),[null]);
+assert.deepEqual(normal(align([{minute:0}],[])),[null]);
+assert.deepEqual(normal(align([],records)),[]);
+assert.equal(align([{minute:2}],records)[0],records[1]);
+console.log('9 time-alignment checks passed: exact times, gaps, zero, reordering, duplicate identities, invalid records and no mutation.');

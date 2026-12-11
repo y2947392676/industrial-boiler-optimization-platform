@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "source": {
+    "key": "hydronic_dryad_2024_b305",
+    "name": "美国医疗办公楼两台燃气热水锅炉公开历史实测（Dryad 305 号楼）",
+    "nature": "public_measured",
+    "origin_url": "https://datadryad.org/dataset/doi:10.5061/dryad.t4b8gtj8n",
+    "license": "CC0-1.0",
+    "description": "Raftery 等公开的楼宇自控数据中 305 号楼：两台冷凝式燃气热水锅炉的燃烧率与进出水温度，15 分钟一个点，时间为 UTC；用于开发与历史数据验证，不是目标工厂实时接入。",
+    "metadata": {
+      "doi": "10.5061/dryad.t4b8gtj8n",
+      "paper": "Raftery, Singla, Cheng, Paliaga (2024), Energy and Buildings 321, 114543",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Raftery et al., Data from hydronic heating systems in 216 commercial buildings, Dryad, doi:10.5061/dryad.t4b8gtj8n",
+      "public_historical": true,
+      "target_factory": false,
+      "building_tag": 305,
+      "sampling_interval_s": 900,
+      "sample_count": 34548,
+      "timezone": "UTC",
+      "time_semantics": "utc_published",
+      "raw_files": {
+        "ancilliary_data.rds": {
+          "path": "data/raw/hydronic_dryad_2024/ancilliary_data.rds",
+          "sha256": "f5adb64f6a5754965b10a745df89699b76296f72d380ecafcfa5e0303cabcf32"
+        },
+        "metadata.csv": {
+          "path": "data/raw/hydronic_dryad_2024/metadata.csv",
+          "sha256": "95349d6ddbda55566dc04b652be43fa7700743bef7ae9272de2aed0412013e04"
+        },
+        "README.md": {
+          "path": "data/raw/hydronic_dryad_2024/README.md",
+          "sha256": "5feb97cba613f081bc8848ad26f954cdf5a47e14995931c1d272f028dfd3e027"
+        },
+        "vars_available_by_building.csv": {
+          "path": "data/raw/hydronic_dryad_2024/vars_available_by_building.csv",
+          "sha256": "a9514f1ed0cbad27ec905a7cf9a6c750f91de70fbd427b199efa277fd0909a5a"
+        }
+      },
+      "raw_obtained": "Dryad package doi_10_5061_dryad_t4b8gtj8n__v20240727.zip downloaded by the user in a browser; four files extracted unchanged",
+      "quality_counts": {
+        "good": 207084,
+        "missing": 204
+      },
+      "limitations": [
+        "Public historical building-automation data from a US medical office (anonymised), not live target-factory telemetry",
+        "Hot-water condensing gas boilers for space heating, not industrial steam boilers; the 3D DKVR model is a reference arrangement",
+        "Outlet water temperature is shown on the model's steam outlet and inlet water temperature on its feedwater inlet (nearest parts)",
+        "Firing rate is in the source system's original units (0-100, treated as percent of the source scale)",
+        "Only the per-boiler variables of ancilliary_data.rds are used; building flow, load and outdoor temperature are in files not downloaded",
+        "good denotes present numeric source data, not sensor calibration or safe operating conditions",
+        "No fault or maintenance labels"
+      ],
+      "field_mapping": {
+        "b1_firing_rate": {
+          "source_variable": "fire1",
+          "unit": "%"
+        },
+        "b1_outlet_water_temperature_c": {
+          "source_variable": "sup1",
+          "unit": "degC"
+        },
+        "b1_inlet_water_temperature_c": {
+          "source_variable": "ret1",
+          "unit": "degC"
+        },
+        "b2_firing_rate": {
+          "source_variable": "fire2",
+          "unit": "%"
+        },
+        "b2_outlet_water_temperature_c": {
+          "source_variable": "sup2",
+          "unit": "degC"
+        },
+        "b2_inlet_water_temperature_c": {
+          "source_variable": "ret2",
+          "unit": "degC"
+        }
+      },
+      "plant_binding": {
+        "b1_firing_rate": "Burner",
+        "b1_outlet_water_temperature_c": "SteamOutlet",
+        "b1_inlet_water_temperature_c": "FeedwaterInlet",
+        "b2_firing_rate": "Burner",
+        "b2_outlet_water_temperature_c": "SteamOutlet",
+        "b2_inlet_water_temperature_c": "FeedwaterInlet"
+      }
+    }
+  },
+  "assets": [
+    {
+      "key": "b305_boiler_1",
+      "name": "1 号燃气热水锅炉（Raypak）",
+      "kind": "hot_water_boiler"
+    },
+    {
+      "key": "b305_boiler_2",
+      "name": "2 号燃气热水锅炉（Raypak）",
+      "kind": "hot_water_boiler"
+    }
+  ],
+  "points": [
+    {
+      "key": "b1_firing_rate",
+      "asset_key": "b305_boiler_1",
+      "name": "1 号锅炉燃烧率",
+      "unit": "%",
+      "description": "原始变量 fire1（305 号楼）；单位按数据说明，未换算。"
+    },
+    {
+      "key": "b1_outlet_water_temperature_c",
+      "asset_key": "b305_boiler_1",
+      "name": "1 号锅炉出水温度",
+      "unit": "degC",
+      "description": "原始变量 sup1（305 号楼）；单位按数据说明，未换算。"
+    },
+    {
+      "key": "b1_inlet_water_temperature_c",
+      "asset_key": "b305_boiler_1",
+      "name": "1 号锅炉进水温度",
+      "unit": "degC",
+      "description": "原始变量 ret1（305 号楼）；单位按数据说明，未换算。"
+    },
+    {
+      "key": "b2_firing_rate",
+      "asset_key": "b305_boiler_2",
+      "name": "2 号锅炉燃烧率",
+      "unit": "%",
+      "description": "原始变量 fire2（305 号楼）；单位按数据说明，未换算。"
+    },
+    {
+      "key": "b2_outlet_water_temperature_c",
+      "asset_key": "b305_boiler_2",
+      "name": "2 号锅炉出水温度",
+      "unit": "degC",
+      "description": "原始变量 sup2（305 号楼）；单位按数据说明，未换算。"
+    },
+    {
+      "key": "b2_inlet_water_temperature_c",
+      "asset_key": "b305_boiler_2",
+      "name": "2 号锅炉进水温度",
+      "unit": "degC",
+      "description": "原始变量 ret2（305 号楼）；单位按数据说明，未换算。"
+    }
+  ],
+  "observations": {
+    "path": "observations.csv",
+    "format": "csv",
+    "sha256": "3ff263d9ab23f16f5f5e13730fe2eecf54234445bf4a135917004d3ff46ec530",
+    "rows": 207288,
+    "sample_index_base": 0
+  },
+  "quality_report": {
+    "path": "quality_report.json",
+    "sha256": "9b4e2436d179bb3719d1adc613cf9af76f3c09cebb5d1edbc9b09f1bbad898c2"
+  }
+}

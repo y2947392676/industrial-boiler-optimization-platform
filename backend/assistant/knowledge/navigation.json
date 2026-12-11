@@ -1,0 +1,80 @@
+{
+  "id": "navigation",
+  "keywords": [
+    "页面",
+    "入口",
+    "哪里",
+    "找到",
+    "大屏",
+    "导航",
+    "page",
+    "where",
+    "find",
+    "navigation",
+    "screen",
+    "страниц",
+    "где",
+    "найти",
+    "экран",
+    "交接班",
+    "交班",
+    "建议",
+    "采纳",
+    "handover",
+    "shift",
+    "advice",
+    "смен",
+    "рекомендац",
+    "旧版",
+    "新界面",
+    "legacy",
+    "интерфейс"
+  ],
+  "sources": [
+    "frontend/src/v2/router.ts",
+    "frontend/src/navigation.ts",
+    "frontend/src/App.vue",
+    "frontend/src/components/AgentLauncher.vue",
+    "frontend/src/components/EquipmentWarnings.vue",
+    "frontend/src/components/OperatorWorkspace.vue",
+    "frontend/src/components/SettingsWorkspace.vue",
+    "frontend/src/ui-preferences.ts"
+  ],
+  "facts": {
+    "interface_entry": {
+      "zh": "平台默认打开新界面，导航为总览、报警与事件、设备、趋势与预测、优化与控制、记录、方法与证据（逐条回答答辩问题，附公式和数据来源）、知识图谱（从公开锅炉数据学出的测点关系，以及注入故障的仿真测试）和系统，顶栏机器人按钮在页面侧边打开运维助手。旧界面保留在网址 /legacy/，从导航底部的“旧版界面”可到达；首次运行创建管理员、注册查看账户和登录都在顶栏“登录”对话框里；每个登录用户在“系统”页“账户”卡片里修改自己的密码；管理员在同一页管理账户（新增、改角色、启用停用、重设密码）。趋势与预测页可看每个测点的模型对比（神经网络、岭回归、持续值），管理员可为没有模型的测点建立预测任务；锅炉效率计算在设备页。站点信息修改、审计日志、动态仿真播放和预测任务的修改停用暂时只在旧界面。本文其余条目说明的是旧界面。",
+      "en": "The platform opens the new interface: Overview, Alarms & events, Equipment, Trends & forecasts, Optimization, Records, Methods, Knowledge graph, System; the robot opens the assistant. Setup, registration and sign-in use the top-bar Sign in dialog; on the System page users change their password and admins manage accounts and reset passwords. Trends compares point models; admins add forecast tasks there. /legacy/ keeps site editing, audit, playback and task edits. Other entries describe it.",
+      "ru": "По умолчанию открывается новый интерфейс: обзор, тревоги, оборудование, тренды, оптимизация, журнал, методы, граф знаний, система; робот вверху открывает помощника. Первый администратор, регистрация и вход — окно «Войти» вверху; на странице «Система» каждый меняет свой пароль, а администратор управляет записями и сбрасывает пароли. Задачи прогноза создаёт администратор в «Трендах». В /legacy/: площадка, аудит, симуляция. Остальные пункты описывают его."
+    },
+    "assistant_entry": {
+      "zh": "普通页面右下角的“运维助手”机器人可就地聊天；侧栏“运维助手”可进入完整页面。大屏模式已取消，旧大屏链接转到普通事件中心。",
+      "en": "The Operations assistant robot at the bottom right opens a chat on ordinary pages. The sidebar Operations assistant entry opens the full page. Wall-screen mode has been removed; old display links go to the ordinary event center.",
+      "ru": "Кнопка внизу справа открывает чат помощника на странице, пункт меню — полную страницу. Режима большого экрана нет; старые ссылки ведут в центр событий."
+    },
+    "data_forecast_entry": {
+      "zh": "“数据与预测”内有“原始数据”和“预测与预警”页签。原始数据用于来源、数据库和记录；预测与预警用于预测任务、模型与后台服务状态。",
+      "en": "Data & forecasts contains Raw data and Forecasts & alerts tabs. Raw data covers sources, the database and records; Forecasts & alerts covers forecast tasks, models and background service status.",
+      "ru": "Раздел данных и прогнозов: вкладка исходных данных (источники, база, записи) и вкладка прогнозов (задачи, модели, фоновые службы)."
+    },
+    "event_entry": {
+      "zh": "“事件中心”可查看设备预警与预测偏差事件，选择具体事件后查看“异常证据”。复核记录与条件恢复分别保存，人工确认不代表异常已经恢复。",
+      "en": "The event center shows equipment warnings and forecast deviation events. Select a recorded event to inspect its evidence. Review records and condition recovery are separate; acknowledgement does not mean recovery.",
+      "ru": "Центр событий показывает предупреждения и отклонения прогноза; выберите событие, чтобы увидеть доказательства. Проверка и восстановление учитываются отдельно: квитирование не означает восстановления."
+    },
+    "calculation_entry": {
+      "zh": "“调度与控制”包含负荷分配和动态验证；“实验与任务”包含已保存实验和计算任务。全厂总览展示锅炉与管网关系，展示布局不改变仿真计算范围。",
+      "en": "Dispatch & control contains load allocation and dynamic validation. Experiments & tasks contains saved experiments and calculation jobs. The fleet overview shows boilers and pipework; display layout does not change the simulation scope.",
+      "ru": "Распределение и управление: распределение нагрузки и динамическая проверка; эксперименты и задачи: сохранённые результаты и расчёты. Обзор показывает котлы и трубы; схема не меняет область моделирования."
+    },
+    "overview_views": {
+      "zh": "全厂总览默认显示平面工艺图，点击锅炉先看测点详情；全厂和单台锅炉的立体场景保留为辅助查看入口。界面偏好中移除了重复的初始视图选项。聊天窗口保持非模态；键盘焦点进入被遮挡的页面操作时窗口会收起，对话保留。",
+      "en": "The factory overview starts with the flat process diagram. Selecting a boiler opens measurement details first; three-dimensional factory and boiler views remain optional. Settings no longer offers a separate default equipment view. Chat is nonmodal and minimizes when keyboard focus enters covered page controls, preserving the conversation.",
+      "ru": "Обзор открывается с плоской схемы; выбор котла сначала показывает измерения, объёмные виды дополнительны. Настройки вида по умолчанию больше нет. Чат немодальный: сворачивается, если фокус уходит на закрытые им элементы, и сохраняет диалог."
+    },
+    "shift_and_advice": {
+      "zh": "报警页列表下方的交接班摘要按平台记录统计本班新报警、未恢复、未确认、搁置、确认和说明，并生成可复制的草稿，草稿由固定模板填写，不经过模型。优化与控制页的建议与采纳记录保存启停组合建议和操作员的采纳或拒绝；采纳只记录决定，不向任何控制系统发出指令。",
+      "en": "The shift handover summary below the alarm list on the Alarms page counts, from platform records, new, unrecovered, unacknowledged and shelved alarms, acknowledgements and notes for the shift, and builds a copyable draft from a fixed template without a model. The advice log on the Optimization page keeps unit-commitment advice and the operator decision to accept or reject it; accepting only records the decision and sends nothing to any control system.",
+      "ru": "Сводка смены под списком тревог считает по записям платформы новые, невосстановленные, неквитированные и отложенные тревоги, квитирования и комментарии и собирает черновик по шаблону без модели. Журнал рекомендаций на странице оптимизации хранит рекомендации и решение оператора; принятие только фиксирует решение и ничего не передаёт в системы управления."
+    }
+  }
+}

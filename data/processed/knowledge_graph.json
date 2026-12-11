@@ -1,0 +1,1247 @@
+{
+ "version": "kg-2026-11-26.1",
+ "built_at": "2026-11-26T08:35:59+00:00",
+ "dataset": {
+  "source_id": "zhejiang_boiler_2025",
+  "title": "A long-tailed distribution time-series dataset in boiler equipment",
+  "kind": "real_industrial_measurements",
+  "license": "CC0-1.0",
+  "url": "https://springernature.figshare.com/articles/dataset/28868849",
+  "sha256": "4b25c0e3d58b12eb295655466ba3c9386b527c9fbaef4b3890175a29db85cdb5",
+  "samples_30s": 14400,
+  "train_samples": 10080,
+  "test_samples": 4320
+ },
+ "parameters": {
+  "step_s": 30,
+  "horizon_s": 600,
+  "lags_s": [
+   0,
+   90,
+   180,
+   300
+  ],
+  "min_gain": 0.05,
+  "ridge": 1.0,
+  "train_share": 0.7
+ },
+ "parts": [
+  "air",
+  "flue",
+  "drum",
+  "steam",
+  "desuperheater"
+ ],
+ "points": [
+  {
+   "key": "primary_air_flow",
+   "part": "air",
+   "best_candidate": {
+    "source": "primary_air_flow",
+    "target": "steam_flow",
+    "gain_test": 0.0315,
+    "gain_blocks": [
+     0.0248,
+     0.0488,
+     0.0127
+    ]
+   }
+  },
+  {
+   "key": "secondary_air_flow",
+   "part": "air",
+   "best_candidate": {
+    "source": "steam_temperature_c",
+    "target": "secondary_air_flow",
+    "gain_test": 0.2979,
+    "gain_blocks": [
+     0.3295,
+     0.2879,
+     0.2728
+    ]
+   }
+  },
+  {
+   "key": "oxygen_left",
+   "part": "flue",
+   "best_candidate": {
+    "source": "oxygen_right",
+    "target": "oxygen_left",
+    "gain_test": 0.9105,
+    "gain_blocks": [
+     0.8797,
+     0.9471,
+     0.8918
+    ]
+   }
+  },
+  {
+   "key": "oxygen_right",
+   "part": "flue",
+   "best_candidate": {
+    "source": "oxygen_right",
+    "target": "oxygen_left",
+    "gain_test": 0.9105,
+    "gain_blocks": [
+     0.8797,
+     0.9471,
+     0.8918
+    ]
+   }
+  },
+  {
+   "key": "drum_pressure",
+   "part": "drum",
+   "best_candidate": {
+    "source": "steam_pressure",
+    "target": "drum_pressure",
+    "gain_test": 0.97,
+    "gain_blocks": [
+     0.9787,
+     0.9426,
+     0.9772
+    ]
+   }
+  },
+  {
+   "key": "steam_flow",
+   "part": "steam",
+   "best_candidate": {
+    "source": "secondary_air_flow",
+    "target": "steam_flow",
+    "gain_test": 0.1594,
+    "gain_blocks": [
+     0.0931,
+     0.2286,
+     0.1289
+    ]
+   }
+  },
+  {
+   "key": "steam_pressure",
+   "part": "steam",
+   "best_candidate": {
+    "source": "steam_pressure",
+    "target": "drum_pressure",
+    "gain_test": 0.97,
+    "gain_blocks": [
+     0.9787,
+     0.9426,
+     0.9772
+    ]
+   }
+  },
+  {
+   "key": "steam_temperature_c",
+   "part": "steam",
+   "best_candidate": {
+    "source": "steam_temperature_c",
+    "target": "desuperheater_valve",
+    "gain_test": 0.4491,
+    "gain_blocks": [
+     0.251,
+     0.5319,
+     0.4775
+    ]
+   }
+  },
+  {
+   "key": "desuperheater_valve",
+   "part": "desuperheater",
+   "best_candidate": {
+    "source": "desuperheater_valve",
+    "target": "desuperheating_water_flow",
+    "gain_test": 0.9538,
+    "gain_blocks": [
+     0.9324,
+     0.9585,
+     0.9604
+    ]
+   }
+  },
+  {
+   "key": "desuperheating_water_flow",
+   "part": "desuperheater",
+   "best_candidate": {
+    "source": "desuperheater_valve",
+    "target": "desuperheating_water_flow",
+    "gain_test": 0.9538,
+    "gain_blocks": [
+     0.9324,
+     0.9585,
+     0.9604
+    ]
+   }
+  }
+ ],
+ "skeleton": [
+  {
+   "source": "air",
+   "target": "flue",
+   "reason": "combustion air sets the excess O2 in the flue gas"
+  },
+  {
+   "source": "air",
+   "target": "drum",
+   "reason": "firing (air follows fuel) adds heat to the drum"
+  },
+  {
+   "source": "air",
+   "target": "steam",
+   "reason": "firing changes steam generation"
+  },
+  {
+   "source": "drum",
+   "target": "steam",
+   "reason": "drum pressure drives steam to the outlet"
+  },
+  {
+   "source": "steam",
+   "target": "drum",
+   "reason": "steam draw lowers drum pressure"
+  },
+  {
+   "source": "steam",
+   "target": "air",
+   "reason": "combustion control follows steam demand"
+  },
+  {
+   "source": "drum",
+   "target": "air",
+   "reason": "pressure control adjusts firing"
+  },
+  {
+   "source": "flue",
+   "target": "air",
+   "reason": "O2 trim control adjusts air"
+  },
+  {
+   "source": "desuperheater",
+   "target": "steam",
+   "reason": "spray water cools the steam"
+  },
+  {
+   "source": "steam",
+   "target": "desuperheater",
+   "reason": "steam temperature control moves the spray valve"
+  }
+ ],
+ "edges": [
+  {
+   "id": "drum_pressure->secondary_air_flow",
+   "source": "drum_pressure",
+   "target": "secondary_air_flow",
+   "gain_train": 0.1601,
+   "gain_test": 0.1477,
+   "gain_blocks": [
+    0.2081,
+    0.099,
+    0.1459
+   ],
+   "lag_s": 30,
+   "sign": -1,
+   "xcorr": -0.078,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "steam_flow->secondary_air_flow",
+   "source": "steam_flow",
+   "target": "secondary_air_flow",
+   "gain_train": 0.1694,
+   "gain_test": 0.1575,
+   "gain_blocks": [
+    0.109,
+    0.2164,
+    0.128
+   ],
+   "lag_s": 30,
+   "sign": 1,
+   "xcorr": 0.038,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "steam_pressure->secondary_air_flow",
+   "source": "steam_pressure",
+   "target": "secondary_air_flow",
+   "gain_train": 0.1624,
+   "gain_test": 0.1495,
+   "gain_blocks": [
+    0.2161,
+    0.0974,
+    0.145
+   ],
+   "lag_s": 30,
+   "sign": -1,
+   "xcorr": -0.082,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "secondary_air_flow->steam_temperature_c",
+   "source": "secondary_air_flow",
+   "target": "steam_temperature_c",
+   "gain_train": 0.0793,
+   "gain_test": 0.1704,
+   "gain_blocks": [
+    0.1508,
+    0.168,
+    0.1902
+   ],
+   "lag_s": 240,
+   "sign": 1,
+   "xcorr": 0.089,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "oxygen_right->oxygen_left",
+   "source": "oxygen_right",
+   "target": "oxygen_left",
+   "gain_train": 0.925,
+   "gain_test": 0.9105,
+   "gain_blocks": [
+    0.8797,
+    0.9471,
+    0.8918
+   ],
+   "lag_s": 0,
+   "sign": 1,
+   "xcorr": 0.798,
+   "direction_basis": "gain",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "drum_pressure->oxygen_left",
+   "source": "drum_pressure",
+   "target": "oxygen_left",
+   "gain_train": 0.1954,
+   "gain_test": 0.1521,
+   "gain_blocks": [
+    0.1535,
+    0.1179,
+    0.1935
+   ],
+   "lag_s": 150,
+   "sign": 1,
+   "xcorr": 0.211,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": false,
+   "confidence": "low",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "steam_flow->oxygen_left",
+   "source": "steam_flow",
+   "target": "oxygen_left",
+   "gain_train": 0.109,
+   "gain_test": 0.1091,
+   "gain_blocks": [
+    0.0779,
+    0.1287,
+    0.1118
+   ],
+   "lag_s": 0,
+   "sign": -1,
+   "xcorr": -0.095,
+   "direction_basis": "gain",
+   "both_directions": true,
+   "on_skeleton": false,
+   "confidence": "low",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "steam_pressure->oxygen_left",
+   "source": "steam_pressure",
+   "target": "oxygen_left",
+   "gain_train": 0.1819,
+   "gain_test": 0.1328,
+   "gain_blocks": [
+    0.1358,
+    0.0885,
+    0.1854
+   ],
+   "lag_s": 150,
+   "sign": 1,
+   "xcorr": 0.193,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": false,
+   "confidence": "low",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "oxygen_left->steam_temperature_c",
+   "source": "oxygen_left",
+   "target": "steam_temperature_c",
+   "gain_train": 0.0927,
+   "gain_test": 0.0817,
+   "gain_blocks": [
+    0.0537,
+    0.063,
+    0.1285
+   ],
+   "lag_s": 300,
+   "sign": -1,
+   "xcorr": -0.206,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": false,
+   "confidence": "low",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "drum_pressure->oxygen_right",
+   "source": "drum_pressure",
+   "target": "oxygen_right",
+   "gain_train": 0.2061,
+   "gain_test": 0.1764,
+   "gain_blocks": [
+    0.1794,
+    0.1372,
+    0.2235
+   ],
+   "lag_s": 150,
+   "sign": 1,
+   "xcorr": 0.214,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": false,
+   "confidence": "low",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "steam_flow->oxygen_right",
+   "source": "steam_flow",
+   "target": "oxygen_right",
+   "gain_train": 0.1072,
+   "gain_test": 0.1006,
+   "gain_blocks": [
+    0.0755,
+    0.1147,
+    0.1063
+   ],
+   "lag_s": 0,
+   "sign": -1,
+   "xcorr": -0.091,
+   "direction_basis": "gain",
+   "both_directions": true,
+   "on_skeleton": false,
+   "confidence": "low",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "steam_pressure->oxygen_right",
+   "source": "steam_pressure",
+   "target": "oxygen_right",
+   "gain_train": 0.1946,
+   "gain_test": 0.1567,
+   "gain_blocks": [
+    0.158,
+    0.107,
+    0.2188
+   ],
+   "lag_s": 150,
+   "sign": 1,
+   "xcorr": 0.196,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": false,
+   "confidence": "low",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "oxygen_right->steam_temperature_c",
+   "source": "oxygen_right",
+   "target": "steam_temperature_c",
+   "gain_train": 0.0915,
+   "gain_test": 0.094,
+   "gain_blocks": [
+    0.0843,
+    0.0749,
+    0.1252
+   ],
+   "lag_s": 300,
+   "sign": -1,
+   "xcorr": -0.208,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": false,
+   "confidence": "low",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "steam_pressure->drum_pressure",
+   "source": "steam_pressure",
+   "target": "drum_pressure",
+   "gain_train": 0.9804,
+   "gain_test": 0.97,
+   "gain_blocks": [
+    0.9787,
+    0.9426,
+    0.9772
+   ],
+   "lag_s": 0,
+   "sign": 1,
+   "xcorr": 0.916,
+   "direction_basis": "gain",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "drum_pressure->steam_temperature_c",
+   "source": "drum_pressure",
+   "target": "steam_temperature_c",
+   "gain_train": 0.3078,
+   "gain_test": 0.3238,
+   "gain_blocks": [
+    0.3688,
+    0.2952,
+    0.319
+   ],
+   "lag_s": 30,
+   "sign": 1,
+   "xcorr": 0.512,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "desuperheater_valve->drum_pressure",
+   "source": "desuperheater_valve",
+   "target": "drum_pressure",
+   "gain_train": 0.1188,
+   "gain_test": 0.0985,
+   "gain_blocks": [
+    0.0796,
+    0.0356,
+    0.1606
+   ],
+   "lag_s": 30,
+   "sign": 1,
+   "xcorr": 0.118,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": false,
+   "confidence": "low",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "steam_flow->steam_temperature_c",
+   "source": "steam_flow",
+   "target": "steam_temperature_c",
+   "gain_train": 0.0502,
+   "gain_test": 0.071,
+   "gain_blocks": [
+    0.0476,
+    0.0841,
+    0.0754
+   ],
+   "lag_s": 0,
+   "sign": 1,
+   "xcorr": 0.068,
+   "direction_basis": "gain",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "steam_flow->desuperheater_valve",
+   "source": "steam_flow",
+   "target": "desuperheater_valve",
+   "gain_train": 0.0852,
+   "gain_test": 0.0612,
+   "gain_blocks": [
+    0.0606,
+    0.0543,
+    0.0664
+   ],
+   "lag_s": 0,
+   "sign": 1,
+   "xcorr": 0.066,
+   "direction_basis": "gain",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "desuperheating_water_flow->steam_flow",
+   "source": "desuperheating_water_flow",
+   "target": "steam_flow",
+   "gain_train": 0.0687,
+   "gain_test": 0.0502,
+   "gain_blocks": [
+    0.0516,
+    0.0487,
+    0.0509
+   ],
+   "lag_s": 30,
+   "sign": 1,
+   "xcorr": 0.062,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "steam_pressure->steam_temperature_c",
+   "source": "steam_pressure",
+   "target": "steam_temperature_c",
+   "gain_train": 0.2758,
+   "gain_test": 0.2827,
+   "gain_blocks": [
+    0.3262,
+    0.2506,
+    0.2835
+   ],
+   "lag_s": 30,
+   "sign": 1,
+   "xcorr": 0.465,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "desuperheater_valve->steam_pressure",
+   "source": "desuperheater_valve",
+   "target": "steam_pressure",
+   "gain_train": 0.1108,
+   "gain_test": 0.0964,
+   "gain_blocks": [
+    0.0716,
+    0.0269,
+    0.1648
+   ],
+   "lag_s": 30,
+   "sign": 1,
+   "xcorr": 0.111,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "desuperheater_valve->steam_temperature_c",
+   "source": "desuperheater_valve",
+   "target": "steam_temperature_c",
+   "gain_train": 0.2186,
+   "gain_test": 0.2151,
+   "gain_blocks": [
+    0.1544,
+    0.2732,
+    0.1981
+   ],
+   "lag_s": 330,
+   "sign": -1,
+   "xcorr": -0.288,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "desuperheating_water_flow->steam_temperature_c",
+   "source": "desuperheating_water_flow",
+   "target": "steam_temperature_c",
+   "gain_train": 0.1823,
+   "gain_test": 0.1824,
+   "gain_blocks": [
+    0.1393,
+    0.2441,
+    0.1459
+   ],
+   "lag_s": 300,
+   "sign": -1,
+   "xcorr": -0.279,
+   "direction_basis": "lead",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  },
+  {
+   "id": "desuperheater_valve->desuperheating_water_flow",
+   "source": "desuperheater_valve",
+   "target": "desuperheating_water_flow",
+   "gain_train": 0.9218,
+   "gain_test": 0.9538,
+   "gain_blocks": [
+    0.9324,
+    0.9585,
+    0.9604
+   ],
+   "lag_s": 0,
+   "sign": 1,
+   "xcorr": 0.77,
+   "direction_basis": "gain",
+   "both_directions": true,
+   "on_skeleton": true,
+   "confidence": "high",
+   "method": "ridge Granger-style test on 10-min changes, held-out last 30 %"
+  }
+ ],
+ "models": {
+  "primary_air_flow": {
+   "parents": [],
+   "mu": [],
+   "sd": [],
+   "w": [],
+   "b": -6.243697316103382,
+   "res_sd": 827.8987936961593,
+   "change_sd": 827.8987936961593
+  },
+  "secondary_air_flow": {
+   "parents": [
+    "drum_pressure",
+    "steam_flow",
+    "steam_pressure"
+   ],
+   "mu": [
+    -0.00012127236580516852,
+    -0.00010967528164347251,
+    -8.035122597746819e-05,
+    -3.727634194831014e-05,
+    -0.005781974817760098,
+    -0.005008946322067582,
+    -0.004037110669317415,
+    -0.0025400927766732937,
+    -5.864811133200688e-05,
+    -5.434062292909125e-05,
+    -3.4459907223326265e-05,
+    -7.620941020543185e-06
+   ],
+   "sd": [
+    0.1141495681366389,
+    0.1088278772098971,
+    0.10020700578085333,
+    0.08240428772616429,
+    1.468530143878206,
+    1.4087218649645457,
+    1.3280372433642926,
+    1.171973973037629,
+    0.11646281483182619,
+    0.11136708389929732,
+    0.10292188884324069,
+    0.08516360148897252
+   ],
+   "w": [
+    1875.5712486324478,
+    393.1277900391769,
+    740.329829200943,
+    -469.01084658583085,
+    457.0227891683644,
+    -21.912021300476958,
+    68.05872904735314,
+    -259.3437051187231,
+    -345.89166722801883,
+    -1954.3273317025569,
+    -548.7034018785138,
+    -31.967047837513874
+   ],
+   "b": -1.4600889662027792,
+   "res_sd": 1105.2344277295906,
+   "change_sd": 1426.9536633310279
+  },
+  "oxygen_left": {
+   "parents": [
+    "oxygen_right"
+   ],
+   "mu": [
+    0.0005856527501656682,
+    0.0006689860834990113,
+    0.0006544068919814537,
+    0.00047763419483101493
+   ],
+   "sd": [
+    0.4485527567133487,
+    0.437497170674847,
+    0.4144057716092932,
+    0.36367515686787855
+   ],
+   "w": [
+    0.3382960045892707,
+    0.03139284727754094,
+    0.00881058603889308,
+    0.008604940114131569
+   ],
+   "b": 0.0006305500331345252,
+   "res_sd": 0.10811634653864158,
+   "change_sd": 0.39473830646783276
+  },
+  "oxygen_right": {
+   "parents": [],
+   "mu": [],
+   "sd": [],
+   "w": [],
+   "b": 0.000585652750165672,
+   "res_sd": 0.4485527567133503,
+   "change_sd": 0.4485527567133503
+  },
+  "drum_pressure": {
+   "parents": [
+    "steam_pressure"
+   ],
+   "mu": [
+    -5.864811133200688e-05,
+    -5.434062292909125e-05,
+    -3.4459907223326265e-05,
+    -7.620941020543185e-06
+   ],
+   "sd": [
+    0.11646281483182619,
+    0.11136708389929732,
+    0.10292188884324069,
+    0.08516360148897252
+   ],
+   "w": [
+    0.10832218038668881,
+    0.005313443979502987,
+    0.00042771066951944545,
+    -0.0011508030178504491
+   ],
+   "b": -0.00012127236580516852,
+   "res_sd": 0.015992539459556667,
+   "change_sd": 0.11414956813663871
+  },
+  "steam_flow": {
+   "parents": [
+    "desuperheating_water_flow"
+   ],
+   "mu": [
+    -0.0008923127899271079,
+    -0.00073194168323393,
+    -0.0005573227302849566,
+    -0.00038237243207422093
+   ],
+   "sd": [
+    0.2428342663072341,
+    0.23169514497655463,
+    0.21677256237417625,
+    0.18650980380937782
+   ],
+   "w": [
+    0.4916510893388929,
+    -0.03805131555875218,
+    -0.02075390407369032,
+    -0.10445017969165077
+   ],
+   "b": -0.005781974817760101,
+   "res_sd": 1.4172054911709022,
+   "change_sd": 1.4685301438782035
+  },
+  "steam_pressure": {
+   "parents": [
+    "desuperheater_valve"
+   ],
+   "mu": [
+    -0.014324387011265715,
+    -0.011705102717031114,
+    -0.008764579191517555,
+    -0.005826043737574522
+   ],
+   "sd": [
+    3.7656574807227883,
+    3.5774346987492027,
+    3.3265046613449574,
+    2.8268287934349328
+   ],
+   "w": [
+    0.03115258097868708,
+    0.011323512377308909,
+    0.003085606610890626,
+    -0.008612906857799519
+   ],
+   "b": -5.864811133200688e-05,
+   "res_sd": 0.10982249449967209,
+   "change_sd": 0.11646281483182666
+  },
+  "steam_temperature_c": {
+   "parents": [
+    "secondary_air_flow",
+    "drum_pressure",
+    "steam_flow",
+    "steam_pressure",
+    "desuperheater_valve",
+    "desuperheating_water_flow"
+   ],
+   "mu": [
+    -1.4600889662027825,
+    -1.6116911862160412,
+    -1.6489816103379777,
+    -1.2651893638170968,
+    -0.00012127236580516852,
+    -0.00010967528164347251,
+    -8.035122597746819e-05,
+    -3.727634194831014e-05,
+    -0.005781974817760098,
+    -0.005008946322067582,
+    -0.004037110669317415,
+    -0.0025400927766732937,
+    -5.864811133200688e-05,
+    -5.434062292909125e-05,
+    -3.4459907223326265e-05,
+    -7.620941020543185e-06,
+    -0.014324387011265715,
+    -0.011705102717031114,
+    -0.008764579191517555,
+    -0.005826043737574522,
+    -0.0008923127899271079,
+    -0.00073194168323393,
+    -0.0005573227302849566,
+    -0.00038237243207422093
+   ],
+   "sd": [
+    1426.9536633310317,
+    1388.9315947451194,
+    1325.2042999041166,
+    1198.9280283756639,
+    0.1141495681366389,
+    0.1088278772098971,
+    0.10020700578085333,
+    0.08240428772616429,
+    1.468530143878206,
+    1.4087218649645457,
+    1.3280372433642926,
+    1.171973973037629,
+    0.11646281483182619,
+    0.11136708389929732,
+    0.10292188884324069,
+    0.08516360148897252,
+    3.7656574807227883,
+    3.5774346987492027,
+    3.3265046613449574,
+    2.8268287934349328,
+    0.2428342663072341,
+    0.23169514497655463,
+    0.21677256237417625,
+    0.18650980380937782
+   ],
+   "w": [
+    0.2145922510698173,
+    0.05623759429108436,
+    0.012408614990497483,
+    0.0903716071896322,
+    9.544671905565037,
+    7.255883688440222,
+    8.232923899761385,
+    5.9887054851228445,
+    -1.0719929405796707,
+    -1.1573203844103568,
+    -0.9953531808101745,
+    -0.4400784315216217,
+    -7.767140604539299,
+    -7.489871850282175,
+    -7.131002407700058,
+    -6.5657572411198775,
+    1.611699556385524,
+    -0.5271115434548295,
+    -0.27603290507415357,
+    0.12493066842380514,
+    0.2830859301195069,
+    0.6021704939238374,
+    -0.17792194084063487,
+    -1.553192266953315
+   ],
+   "b": -0.00020212060967522211,
+   "res_sd": 2.9822866505350554,
+   "change_sd": 4.351515018428975
+  },
+  "desuperheater_valve": {
+   "parents": [
+    "steam_flow"
+   ],
+   "mu": [
+    -0.005781974817760098,
+    -0.005008946322067582,
+    -0.004037110669317415,
+    -0.0025400927766732937
+   ],
+   "sd": [
+    1.468530143878206,
+    1.4087218649645457,
+    1.3280372433642926,
+    1.171973973037629
+   ],
+   "w": [
+    0.8851376548545057,
+    0.012730030863550857,
+    0.19114725255677786,
+    0.06484561833575515
+   ],
+   "b": -0.014324387011265738,
+   "res_sd": 3.601594731569787,
+   "change_sd": 3.7656574807229233
+  },
+  "desuperheating_water_flow": {
+   "parents": [
+    "desuperheater_valve"
+   ],
+   "mu": [
+    -0.014324387011265715,
+    -0.011705102717031114,
+    -0.008764579191517555,
+    -0.005826043737574522
+   ],
+   "sd": [
+    3.7656574807227883,
+    3.5774346987492027,
+    3.3265046613449574,
+    2.8268287934349328
+   ],
+   "w": [
+    0.20772147685862682,
+    0.023198271004235847,
+    -0.003462462035250274,
+    0.009859009327129275
+   ],
+   "b": -0.0008923127899271034,
+   "res_sd": 0.06791756086516715,
+   "change_sd": 0.24283426630723307
+  }
+ },
+ "detection": {
+  "threshold": 5.406,
+  "target_false_alarm": 0.05,
+  "windows": 200,
+  "block": "training block"
+ },
+ "evaluation": {
+  "seed": 20261126,
+  "block": "held-out last 30 % (never used for learning)",
+  "window_s": 3600,
+  "fault_types": [
+   "noise",
+   "oscillation",
+   "spike_train",
+   "step",
+   "drift",
+   "freeze",
+   "dropout"
+  ],
+  "magnitudes_sigma": {
+   "noise": 4,
+   "oscillation": 5,
+   "spike_train": 8,
+   "step": 6,
+   "drift": 10,
+   "freeze": 0,
+   "dropout": 0
+  },
+  "overall": {
+   "cases": 280,
+   "graph_top1": 0.6214285714285714,
+   "graph_top3": 0.9357142857142857,
+   "baseline_top1": 0.5214285714285715,
+   "baseline_top3": 0.7357142857142858,
+   "graph_part": 0.8214285714285714,
+   "detected": 0.8464285714285714,
+   "median_delay_s": 30.0
+  },
+  "by_type": {
+   "noise": {
+    "cases": 40,
+    "graph_top1": 0.7,
+    "graph_top3": 1.0,
+    "baseline_top1": 0.325,
+    "baseline_top3": 0.55,
+    "graph_part": 0.9,
+    "detected": 0.975,
+    "median_delay_s": 60.0
+   },
+   "oscillation": {
+    "cases": 40,
+    "graph_top1": 0.7,
+    "graph_top3": 1.0,
+    "baseline_top1": 0.1,
+    "baseline_top3": 0.325,
+    "graph_part": 0.9,
+    "detected": 0.975,
+    "median_delay_s": 30.0
+   },
+   "spike_train": {
+    "cases": 40,
+    "graph_top1": 0.65,
+    "graph_top3": 1.0,
+    "baseline_top1": 0.725,
+    "baseline_top3": 0.925,
+    "graph_part": 0.9,
+    "detected": 0.975,
+    "median_delay_s": 600.0
+   },
+   "step": {
+    "cases": 40,
+    "graph_top1": 0.65,
+    "graph_top3": 1.0,
+    "baseline_top1": 0.95,
+    "baseline_top3": 1.0,
+    "graph_part": 0.9,
+    "detected": 0.975,
+    "median_delay_s": 0.0
+   },
+   "drift": {
+    "cases": 40,
+    "graph_top1": 0.55,
+    "graph_top3": 0.975,
+    "baseline_top1": 0.425,
+    "baseline_top3": 0.85,
+    "graph_part": 0.8,
+    "detected": 0.625,
+    "median_delay_s": 420.0
+   },
+   "freeze": {
+    "cases": 40,
+    "graph_top1": 0.1,
+    "graph_top3": 0.575,
+    "baseline_top1": 0.125,
+    "baseline_top3": 0.5,
+    "graph_part": 0.35,
+    "detected": 0.4,
+    "median_delay_s": 750.0
+   },
+   "dropout": {
+    "cases": 40,
+    "graph_top1": 1.0,
+    "graph_top3": 1.0,
+    "baseline_top1": 1.0,
+    "baseline_top3": 1.0,
+    "graph_part": 1.0,
+    "detected": 1.0,
+    "median_delay_s": 0.0
+   }
+  },
+  "by_point": {
+   "primary_air_flow": {
+    "cases": 28,
+    "graph_top1": 0.8214285714285714,
+    "graph_top3": 0.8214285714285714,
+    "baseline_top1": 0.4642857142857143,
+    "baseline_top3": 0.75,
+    "graph_part": 0.8214285714285714,
+    "detected": 0.6785714285714286,
+    "median_delay_s": 390.0
+   },
+   "secondary_air_flow": {
+    "cases": 28,
+    "graph_top1": 0.8928571428571429,
+    "graph_top3": 0.9285714285714286,
+    "baseline_top1": 0.5,
+    "baseline_top3": 0.6785714285714286,
+    "graph_part": 0.8928571428571429,
+    "detected": 0.7142857142857143,
+    "median_delay_s": 30.0
+   },
+   "oxygen_left": {
+    "cases": 28,
+    "graph_top1": 0.8928571428571429,
+    "graph_top3": 1.0,
+    "baseline_top1": 0.39285714285714285,
+    "baseline_top3": 0.5714285714285714,
+    "graph_part": 0.8928571428571429,
+    "detected": 0.9285714285714286,
+    "median_delay_s": 30.0
+   },
+   "oxygen_right": {
+    "cases": 28,
+    "graph_top1": 0.14285714285714285,
+    "graph_top3": 0.9642857142857143,
+    "baseline_top1": 0.5714285714285714,
+    "baseline_top3": 0.8214285714285714,
+    "graph_part": 1.0,
+    "detected": 0.9285714285714286,
+    "median_delay_s": 30.0
+   },
+   "drum_pressure": {
+    "cases": 28,
+    "graph_top1": 0.8214285714285714,
+    "graph_top3": 1.0,
+    "baseline_top1": 0.6071428571428571,
+    "baseline_top3": 0.7142857142857143,
+    "graph_part": 0.8214285714285714,
+    "detected": 0.9642857142857143,
+    "median_delay_s": 30.0
+   },
+   "steam_flow": {
+    "cases": 28,
+    "graph_top1": 0.6071428571428571,
+    "graph_top3": 0.8928571428571429,
+    "baseline_top1": 0.4642857142857143,
+    "baseline_top3": 0.6785714285714286,
+    "graph_part": 0.8928571428571429,
+    "detected": 0.7142857142857143,
+    "median_delay_s": 165.0
+   },
+   "steam_pressure": {
+    "cases": 28,
+    "graph_top1": 0.14285714285714285,
+    "graph_top3": 0.9642857142857143,
+    "baseline_top1": 0.5714285714285714,
+    "baseline_top3": 0.7142857142857143,
+    "graph_part": 0.17857142857142858,
+    "detected": 0.9642857142857143,
+    "median_delay_s": 30.0
+   },
+   "steam_temperature_c": {
+    "cases": 28,
+    "graph_top1": 0.8571428571428571,
+    "graph_top3": 0.9285714285714286,
+    "baseline_top1": 0.4642857142857143,
+    "baseline_top3": 0.7142857142857143,
+    "graph_part": 0.8928571428571429,
+    "detected": 0.7142857142857143,
+    "median_delay_s": 30.0
+   },
+   "desuperheater_valve": {
+    "cases": 28,
+    "graph_top1": 0.14285714285714285,
+    "graph_top3": 0.9642857142857143,
+    "baseline_top1": 0.6071428571428571,
+    "baseline_top3": 0.8214285714285714,
+    "graph_part": 0.9285714285714286,
+    "detected": 0.9285714285714286,
+    "median_delay_s": 30.0
+   },
+   "desuperheating_water_flow": {
+    "cases": 28,
+    "graph_top1": 0.8928571428571429,
+    "graph_top3": 0.8928571428571429,
+    "baseline_top1": 0.5714285714285714,
+    "baseline_top3": 0.8928571428571429,
+    "graph_part": 0.8928571428571429,
+    "detected": 0.9285714285714286,
+    "median_delay_s": 120.0
+   }
+  },
+  "normal_windows": 100,
+  "false_alarm_windows": 6,
+  "false_alarm_rate": 0.06,
+  "note": "Synthetic sensor faults of replay/faults.py on real held-out data; not plant fault evidence."
+ }
+}

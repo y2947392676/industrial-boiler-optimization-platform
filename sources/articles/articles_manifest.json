@@ -1,0 +1,93 @@
+{
+  "created_on": "2026-12-03",
+  "created_by": "Claude",
+  "purpose": "课程报告参考文献（Articles）。用户 2026-12-03 要求需要参考文献且要有一个主要参考文献，并要求下载可下载的文献。",
+  "not_downloaded": [
+    {
+      "citation": "Saloux, E., Runge, J., & Zhang, K. (2023). Operation optimization of multi-boiler district heating systems using artificial intelligence-based model predictive control: Field demonstrations. Energy, 285, 129524. DOI 10.1016/j.energy.2023.129524",
+      "reason": "Elsevier 付费（Crossref 无 CC 许可）。多锅炉 + 机器学习负荷预测 + 数据驱动效率曲线 + MPC，两处加拿大现场减排 1.3% 与 2.8%；可作多锅炉方向的辅助文献。"
+    },
+    {
+      "citation": "Zhou, H., Cen, K., & Mao, J. (2001). Combining neural network and genetic algorithms to optimize low NOx pulverized coal combustion. Fuel, 2163-2169.",
+      "reason": "Elsevier 付费，未下载；卷号未核对。"
+    },
+    {
+      "citation": "Zhou, H., Cen, K., & Fan, J. (2004). Modeling and optimization of the NOx emission characteristics of a tangentially fired boiler with artificial neural networks. Energy, 29(1), 167-183.",
+      "reason": "Elsevier 付费，未下载。"
+    },
+    {
+      "citation": "Rawlings, J.B., Mayne, D.Q., & Diehl, M. Model Predictive Control: Theory, Computation, and Design.",
+      "reason": "教材；作者网站 https://sites.engineering.ucsb.edu/~jbraw/mpc/ 提供，未下载整本。"
+    }
+  ],
+  "items": [
+    {
+      "file": "sources/articles/Somvarsky_Havlena_2002_Economic_Load_Allocation_IFAC.pdf",
+      "role": "supporting",
+      "citation": "Somvársky, J., & Havlena, V. (2002). Economic Load Allocation. Proceedings of the 15th IFAC World Congress, Barcelona, Spain.",
+      "doi": null,
+      "download_url": "https://skoge.folk.ntnu.no/prost/proceedings/ifac2002/data/content/02413/2413.pdf",
+      "downloaded_on": "2026-12-03",
+      "bytes": 165435,
+      "sha256": "0dd45f07f532ad872b9ff453dd1b836a6b8cea87e885f27ddc0ae399dabba4b3",
+      "header_check": "%PDF-",
+      "title_verified_from_pdf_text": true,
+      "use_in_project": "经典文献（2002）：多锅炉母管 + 预测式主压力控制 + 效率曲线经济分配。2026-12-03 用户认为太老，改为辅助文献。",
+      "license_note": "IFAC 版权；本地副本仅供课程学习与引用，不再分发。"
+    },
+    {
+      "file": "sources/articles/Er_2023_Load_Optimisation_Multiple_Boiler_System_CET.pdf",
+      "role": "supporting",
+      "citation": "Er, H.A., Wan Alwi, S.R., & Manan, Z.A. (2023). Load Optimisation of Multiple Boiler System (MBS) via P-graph. Chemical Engineering Transactions, 103, 175-180.",
+      "doi": "10.3303/CET23103030",
+      "download_url": "https://www.cetjournal.it/cet/23/103/030.pdf",
+      "downloaded_on": "2026-12-03",
+      "bytes": 1380992,
+      "sha256": "5868f04e553268e6cae20faec0db62986b65441573aa84c2120a8d5a47d39f62",
+      "header_check": "%PDF-",
+      "title_verified_from_pdf_text": true,
+      "use_in_project": "多锅炉负荷分配，考虑部分负荷效率与管网约束；集中式与分散式分别省燃料 2.48% 与 2.37%（作者案例）。",
+      "license_note": "期刊开放获取；以 PDF 内声明为准。"
+    },
+    {
+      "file": "sources/articles/Hu_2025_Boiler_Long_Tailed_Dataset_SciData.pdf",
+      "role": "supporting",
+      "citation": "Hu, W., Jiang, A., Chen, K., Zheng, J., Shang, W., & Cao, Z. (2025). A long-tailed distribution time-series dataset in boiler equipment. Scientific Data.",
+      "doi": "10.1038/s41597-025-05096-4",
+      "download_url": "https://www.nature.com/articles/s41597-025-05096-4.pdf",
+      "downloaded_on": "2026-12-03",
+      "bytes": 1846973,
+      "sha256": "17633137813000da8f5997020f0fe026c633c1824a8652f71b9999c9da4facb1",
+      "header_check": "%PDF-",
+      "title_verified_from_pdf_text": true,
+      "use_in_project": "平台所用浙江燃煤锅炉公开数据集的原始论文（public_data_manifest.json 中 zhejiang_boiler_2025）。",
+      "license_note": "Scientific Data 开放获取；以 PDF 内许可声明为准。"
+    },
+    {
+      "file": "sources/articles/Ding_Shi_2019_RealTime_Boiler_Control_ML_arXiv.pdf",
+      "role": "supporting",
+      "citation": "Ding, Y., & Shi, Y. (2019). Real-Time Boiler Control Optimization with Machine Learning. arXiv:1903.04958.",
+      "doi": null,
+      "download_url": "https://arxiv.org/pdf/1903.04958",
+      "downloaded_on": "2026-12-03",
+      "bytes": 278152,
+      "sha256": "7ade7ecbe665d80986e8dc62107f3a553fb5ccb85d7972d4f7d83a4df4291d20",
+      "header_check": "%PDF-",
+      "title_verified_from_pdf_text": true,
+      "use_in_project": "预测模型 + 优化模型 + 误差补偿的实时锅炉优化框架，使用工业伙伴的真实锅炉数据。",
+      "license_note": "arXiv 预印本；未经同行评审。"
+    }
+  ],
+  "main_reference": {
+    "citation": "Chaveliparambil Jayan, Y., Malykhina, G., & Arseniev, D. (2026). A Data-Driven Framework for Dynamic Modeling and Predictive Control of Industrial Steam Boilers Using Neural Networks and LSTM Forecasting. Applied Sciences, 16(18), 9304.",
+    "doi": "10.3390/app16189304",
+    "url": "https://www.mdpi.com/2076-3417/16/18/9304",
+    "published": "2026-09-19",
+    "license": "CC BY 4.0（Crossref 元数据）",
+    "affiliation": "Peter the Great St. Petersburg Polytechnic University",
+    "use_in_project": "ANN 建模锅炉非线性 + LSTM 预测蒸汽需求 + MPC + 多准则（效率、产汽量）帕累托优化，与平台 ANN 预测、需求预测、简化 MPC、多目标优化一一对应。区别：论文为单台锅炉，平台做多锅炉负荷分配与启停。",
+    "verified_from": "Crossref 元数据与摘要（2026-12-03）；正文未读",
+    "pdf_status": "未下载：MDPI 网站拒绝自动访问（403）。需用户在自己浏览器下载后放入本目录，命名 Chaveliparambil_Jayan_2026_DataDriven_Steam_Boiler_ANN_LSTM_MPC_AppliedSciences.pdf，再补 SHA256。"
+  },
+  "updated_on": "2026-12-03"
+}

@@ -1,0 +1,33 @@
+.scene-switch{display:flex;align-items:center;gap:2px;padding:2px;border:1px solid #314354;border-radius:5px;white-space:nowrap}
+.scene-switch button{font-size:10px;padding:4px 8px;color:#94a6b7;border:0;background:transparent;border-radius:3px;cursor:pointer}
+.scene-switch button.selected{background:#284b56;color:#77e8d4}
+.plant-panel>.panel-head>div{align-items:center}
+.plant-state{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;min-height:25px;padding:4px 14px;color:#92a8b8;font-size:10px;background:#111f2b;border-bottom:1px solid #253642}
+.plant-state b{font-weight:500;color:#b9dace}.plant-state.warning{background:#302820;color:#e1b378}.plant-state.warning b{color:#f0c795}
+.state-events{margin-left:auto;text-align:right;font-size:9px}.pending-settings{font-size:10px;color:#e8b67a}
+.plant-panel>.boiler-scene-3d.boiler-scene-3d{flex:1;min-height:0;height:auto;border-radius:0}
+.engine-caption{display:block;font-size:9px;color:#8399aa;margin-top:2px}
+.control-grid>.panel:first-child{overflow:auto}
+.control-grid .result-table th,.control-grid .result-table td{padding-top:5px;padding-bottom:5px}
+.control-grid .panel-description{margin:5px 15px;font-size:10px}
+.settings-panel{display:flex!important;flex-direction:column;gap:6px!important;overflow:auto}
+.settings-panel>.panel-head{flex-shrink:0;margin-bottom:0}.settings-panel>label{font-size:11px;flex-shrink:0}
+.settings-panel>input{flex-shrink:0;margin:0}.settings-panel>.segmented{flex-shrink:0;min-height:28px}
+.settings-panel>.primary-button,.settings-panel>.quiet-button{min-height:28px;flex-shrink:0}
+.predictor-field{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-shrink:0}
+.predictor-field label{font-size:11px;color:#9aacba}.predictor-field select{min-width:0;max-width:65%;padding:4px 8px;border-radius:4px;border:1px solid #354957;background:#142532;color:#c8dce8;font:inherit;font-size:11px}
+.initial-plan-tag{color:#c0a36e;font-size:9px}.initial-plan-tag button{color:inherit;border:0;background:none;cursor:pointer;font-size:15px}
+.plan-validation{margin-top:15px;border-top:1px solid #2a3945;padding-top:12px}.plan-validation p{font-size:10px;line-height:1.55;color:#8fa4b5;margin:8px 0 0}
+.record-engine{display:block;color:#768d9e;font-size:9px;margin-top:3px}
+.evidence-modal{width:min(960px,94vw);max-height:90dvh;overflow:auto;background:#111f2c;border:1px solid #3b5161;border-radius:12px;padding:20px}.evidence-modal>.panel-head{margin-bottom:18px;padding:0}.evidence-link{font:inherit;color:#a6cecf;background:none;border:0;cursor:pointer;padding:0}
+.page-control .workspace-control{grid-template-rows:38px 82px minmax(150px,1fr) minmax(295px,1fr)}
+.page-overview .workspace-overview{display:flex;flex-direction:column;min-height:0}
+.page-overview .workspace-overview>.operator-workspace{flex:1;min-height:0}
+.intro-actions{display:flex;align-items:center;gap:8px}.intro-actions>.quiet-button{white-space:nowrap}
+.engineering-modal{width:min(1020px,calc(100vw - 50px));max-width:calc(100vw - 50px);min-width:0}.engineering-loading,.engineering-error{padding:15px;color:#a4bbcb;font-size:12px}.engineering-error pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px}
+.controller-modal{width:min(580px,calc(100vw - 50px));max-width:calc(100vw - 50px);min-width:0;max-height:90dvh;overflow:auto}.controller-modal>label{display:block;color:#a5bbc8;font-size:12px;margin:15px 0 7px}.controller-modal>select{display:block;width:100%;background:#0d1d29;color:#d0e3ef;border:1px solid #37505e;border-radius:6px;padding:10px 12px;font:inherit;font-size:13px}.controller-modal>p{font-size:12px;line-height:1.7}.controller-modal .controller-settings-hint{color:#dfbd8a}.controller-modal select:focus-visible{outline:2px solid #6bcebf;outline-offset:2px}.predictor-field select:disabled{opacity:.65}
+.observer-summary{border:1px solid #2e4655;border-radius:7px;background:#0c1d2866;padding:13px 15px;margin:15px 0}.observer-summary h3{color:#b8d3df;font-size:12px;font-weight:500;margin:0 0 12px}.observer-summary dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}.observer-summary dt{color:#809dab;font-size:10px}.observer-summary dd{color:#d2e5ed;font-size:13px;margin:5px 0 0;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.page-intro{height:auto;min-height:50px;gap:10px;flex-wrap:wrap}.intro-actions{gap:5px;flex-wrap:wrap}.intro-actions>.quiet-button{font-size:10px;padding:6px}.engineering-modal{padding:16px}.observer-summary dl{grid-template-columns:1fr}}
+@media(min-width:1800px){.page-control .workspace-control{grid-template-rows:42px 96px minmax(190px,1fr) minmax(325px,.9fr)}.control-grid .result-table th,.control-grid .result-table td{padding-top:7px;padding-bottom:7px}}
+@media(max-width:1020px){.page-control .workspace-control{display:flex}.settings-panel{min-height:310px}.plant-panel>.panel-head>div{gap:8px}.plant-state{min-height:30px}.control-grid>.panel:first-child{overflow:visible}}
+@media(max-width:760px){.plant-panel{height:425px}.plant-panel>.panel-head{height:auto;min-height:45px;flex-wrap:wrap}.plant-panel>.boiler-scene-3d{min-height:265px}.plant-state{font-size:9px}.state-events{margin-left:0;text-align:left}.scene-switch button{padding:4px 6px}.pending-settings{display:none}.control-grid .result-table td{font-size:11px}.plan-validation .primary-button{white-space:normal}}

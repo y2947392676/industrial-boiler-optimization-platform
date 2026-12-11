@@ -1,0 +1,2304 @@
+{
+  "status": "validated_synthetic_benchmark",
+  "engine_version": "conservative-teaching-2.0",
+  "data_kind": "synthetic_same_process",
+  "generated_at_utc": "2026-10-03T19:08:01.741197+00:00",
+  "selected_for_control": "linear",
+  "selection_rule": "Among candidates passing the predeclared numeric validation gate, choose lowest 8-step validation normalized RMSE across production/63, absolute pressure/10 and delivered steam/63. Held-out test is not used for selection.",
+  "eligibility": {
+    "physics": {
+      "passed": true,
+      "rule": "No invalid rollout states; guard fraction <=1%; fallback fraction <=10% on validation. This is a numeric gate, not a real-plant safety guarantee."
+    },
+    "linear": {
+      "passed": true,
+      "rule": "No invalid rollout states; guard fraction <=1%; fallback fraction <=10% on validation. This is a numeric gate, not a real-plant safety guarantee."
+    },
+    "ann": {
+      "passed": true,
+      "rule": "No invalid rollout states; guard fraction <=1%; fallback fraction <=10% on validation. This is a numeric gate, not a real-plant safety guarantee."
+    }
+  },
+  "validation": {
+    "physics": {
+      "one_step": {
+        "supply_mae_tph": 5.7259405958504885,
+        "pressure_mae_bar": 0.12662110825186715,
+        "delivered_mae_tph": 0.0,
+        "normalized_rmse": 0.07460784243017012,
+        "samples": 960,
+        "fallback_steps": 0,
+        "guard_steps": 0,
+        "invalid_steps": 0,
+        "horizon_steps": 1,
+        "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+      },
+      "rollout_8": {
+        "supply_mae_tph": 2.9989949518606434,
+        "pressure_mae_bar": 0.2626947051719796,
+        "delivered_mae_tph": 0.6580612578493092,
+        "normalized_rmse": 0.05119169852602799,
+        "samples": 960,
+        "fallback_steps": 0,
+        "guard_steps": 0,
+        "invalid_steps": 0,
+        "horizon_steps": 8,
+        "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+      }
+    },
+    "linear": {
+      "one_step": {
+        "supply_mae_tph": 2.9555561465232976,
+        "pressure_mae_bar": 0.0707656369705711,
+        "delivered_mae_tph": 0.0,
+        "normalized_rmse": 0.03012517743472173,
+        "samples": 960,
+        "fallback_steps": 0,
+        "guard_steps": 0,
+        "invalid_steps": 0,
+        "horizon_steps": 1,
+        "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+      },
+      "rollout_8": {
+        "supply_mae_tph": 1.9183506114668885,
+        "pressure_mae_bar": 0.18294500160387825,
+        "delivered_mae_tph": 0.4450439070706899,
+        "normalized_rmse": 0.02585406781487427,
+        "samples": 960,
+        "fallback_steps": 0,
+        "guard_steps": 0,
+        "invalid_steps": 0,
+        "horizon_steps": 8,
+        "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+      }
+    },
+    "ann": {
+      "one_step": {
+        "supply_mae_tph": 3.1030202386260815,
+        "pressure_mae_bar": 0.07517757863777132,
+        "delivered_mae_tph": 0.0,
+        "normalized_rmse": 0.03304180329231116,
+        "samples": 960,
+        "fallback_steps": 0,
+        "guard_steps": 0,
+        "invalid_steps": 0,
+        "horizon_steps": 1,
+        "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+      },
+      "rollout_8": {
+        "supply_mae_tph": 1.9883813638296164,
+        "pressure_mae_bar": 0.19080246687501984,
+        "delivered_mae_tph": 0.45723423031704347,
+        "normalized_rmse": 0.02872997974332636,
+        "samples": 960,
+        "fallback_steps": 0,
+        "guard_steps": 0,
+        "invalid_steps": 0,
+        "horizon_steps": 8,
+        "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+      }
+    }
+  },
+  "test": {
+    "physics": {
+      "one_step": {
+        "supply_mae_tph": 7.591373842764754,
+        "pressure_mae_bar": 0.15571073891577322,
+        "delivered_mae_tph": 0.0,
+        "normalized_rmse": 0.09026932558747233,
+        "samples": 960,
+        "fallback_steps": 0,
+        "guard_steps": 0,
+        "invalid_steps": 0,
+        "horizon_steps": 1,
+        "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+      },
+      "rollout_8": {
+        "supply_mae_tph": 3.724691392107694,
+        "pressure_mae_bar": 0.30345578034742376,
+        "delivered_mae_tph": 0.7931328722118952,
+        "normalized_rmse": 0.060315703406966424,
+        "samples": 960,
+        "fallback_steps": 0,
+        "guard_steps": 0,
+        "invalid_steps": 0,
+        "horizon_steps": 8,
+        "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+      }
+    },
+    "linear": {
+      "one_step": {
+        "supply_mae_tph": 3.8923000058463773,
+        "pressure_mae_bar": 0.08714753004255939,
+        "delivered_mae_tph": 0.0,
+        "normalized_rmse": 0.03892698408042335,
+        "samples": 960,
+        "fallback_steps": 0,
+        "guard_steps": 0,
+        "invalid_steps": 0,
+        "horizon_steps": 1,
+        "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+      },
+      "rollout_8": {
+        "supply_mae_tph": 2.560228446638132,
+        "pressure_mae_bar": 0.2219750186511457,
+        "delivered_mae_tph": 0.5960706502575707,
+        "normalized_rmse": 0.03292596353284535,
+        "samples": 960,
+        "fallback_steps": 0,
+        "guard_steps": 0,
+        "invalid_steps": 0,
+        "horizon_steps": 8,
+        "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+      }
+    },
+    "ann": {
+      "one_step": {
+        "supply_mae_tph": 4.35920633421718,
+        "pressure_mae_bar": 0.10059899336351456,
+        "delivered_mae_tph": 0.0,
+        "normalized_rmse": 0.04459835846955033,
+        "samples": 960,
+        "fallback_steps": 0,
+        "guard_steps": 0,
+        "invalid_steps": 0,
+        "horizon_steps": 1,
+        "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+      },
+      "rollout_8": {
+        "supply_mae_tph": 2.641256337931127,
+        "pressure_mae_bar": 0.24486957582972785,
+        "delivered_mae_tph": 0.6439467606991952,
+        "normalized_rmse": 0.03671378847014979,
+        "samples": 960,
+        "fallback_steps": 0,
+        "guard_steps": 0,
+        "invalid_steps": 0,
+        "horizon_steps": 8,
+        "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+      }
+    }
+  },
+  "models": [
+    {
+      "id": "physics",
+      "label": "Nominal conservative predictor",
+      "eligible": true,
+      "validation": {
+        "one_step": {
+          "supply_mae_tph": 5.7259405958504885,
+          "pressure_mae_bar": 0.12662110825186715,
+          "delivered_mae_tph": 0.0,
+          "normalized_rmse": 0.07460784243017012,
+          "samples": 960,
+          "fallback_steps": 0,
+          "guard_steps": 0,
+          "invalid_steps": 0,
+          "horizon_steps": 1,
+          "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+        },
+        "rollout_8": {
+          "supply_mae_tph": 2.9989949518606434,
+          "pressure_mae_bar": 0.2626947051719796,
+          "delivered_mae_tph": 0.6580612578493092,
+          "normalized_rmse": 0.05119169852602799,
+          "samples": 960,
+          "fallback_steps": 0,
+          "guard_steps": 0,
+          "invalid_steps": 0,
+          "horizon_steps": 8,
+          "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+        }
+      },
+      "test": {
+        "one_step": {
+          "supply_mae_tph": 7.591373842764754,
+          "pressure_mae_bar": 0.15571073891577322,
+          "delivered_mae_tph": 0.0,
+          "normalized_rmse": 0.09026932558747233,
+          "samples": 960,
+          "fallback_steps": 0,
+          "guard_steps": 0,
+          "invalid_steps": 0,
+          "horizon_steps": 1,
+          "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+        },
+        "rollout_8": {
+          "supply_mae_tph": 3.724691392107694,
+          "pressure_mae_bar": 0.30345578034742376,
+          "delivered_mae_tph": 0.7931328722118952,
+          "normalized_rmse": 0.060315703406966424,
+          "samples": 960,
+          "fallback_steps": 0,
+          "guard_steps": 0,
+          "invalid_steps": 0,
+          "horizon_steps": 8,
+          "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+        }
+      }
+    },
+    {
+      "id": "linear",
+      "label": "Ridge energy residual",
+      "eligible": true,
+      "validation": {
+        "one_step": {
+          "supply_mae_tph": 2.9555561465232976,
+          "pressure_mae_bar": 0.0707656369705711,
+          "delivered_mae_tph": 0.0,
+          "normalized_rmse": 0.03012517743472173,
+          "samples": 960,
+          "fallback_steps": 0,
+          "guard_steps": 0,
+          "invalid_steps": 0,
+          "horizon_steps": 1,
+          "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+        },
+        "rollout_8": {
+          "supply_mae_tph": 1.9183506114668885,
+          "pressure_mae_bar": 0.18294500160387825,
+          "delivered_mae_tph": 0.4450439070706899,
+          "normalized_rmse": 0.02585406781487427,
+          "samples": 960,
+          "fallback_steps": 0,
+          "guard_steps": 0,
+          "invalid_steps": 0,
+          "horizon_steps": 8,
+          "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+        }
+      },
+      "test": {
+        "one_step": {
+          "supply_mae_tph": 3.8923000058463773,
+          "pressure_mae_bar": 0.08714753004255939,
+          "delivered_mae_tph": 0.0,
+          "normalized_rmse": 0.03892698408042335,
+          "samples": 960,
+          "fallback_steps": 0,
+          "guard_steps": 0,
+          "invalid_steps": 0,
+          "horizon_steps": 1,
+          "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+        },
+        "rollout_8": {
+          "supply_mae_tph": 2.560228446638132,
+          "pressure_mae_bar": 0.2219750186511457,
+          "delivered_mae_tph": 0.5960706502575707,
+          "normalized_rmse": 0.03292596353284535,
+          "samples": 960,
+          "fallback_steps": 0,
+          "guard_steps": 0,
+          "invalid_steps": 0,
+          "horizon_steps": 8,
+          "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+        }
+      }
+    },
+    {
+      "id": "ann",
+      "label": "MLP (24, 12) energy residual",
+      "eligible": true,
+      "validation": {
+        "one_step": {
+          "supply_mae_tph": 3.1030202386260815,
+          "pressure_mae_bar": 0.07517757863777132,
+          "delivered_mae_tph": 0.0,
+          "normalized_rmse": 0.03304180329231116,
+          "samples": 960,
+          "fallback_steps": 0,
+          "guard_steps": 0,
+          "invalid_steps": 0,
+          "horizon_steps": 1,
+          "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+        },
+        "rollout_8": {
+          "supply_mae_tph": 1.9883813638296164,
+          "pressure_mae_bar": 0.19080246687501984,
+          "delivered_mae_tph": 0.45723423031704347,
+          "normalized_rmse": 0.02872997974332636,
+          "samples": 960,
+          "fallback_steps": 0,
+          "guard_steps": 0,
+          "invalid_steps": 0,
+          "horizon_steps": 8,
+          "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+        }
+      },
+      "test": {
+        "one_step": {
+          "supply_mae_tph": 4.35920633421718,
+          "pressure_mae_bar": 0.10059899336351456,
+          "delivered_mae_tph": 0.0,
+          "normalized_rmse": 0.04459835846955033,
+          "samples": 960,
+          "fallback_steps": 0,
+          "guard_steps": 0,
+          "invalid_steps": 0,
+          "horizon_steps": 1,
+          "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+        },
+        "rollout_8": {
+          "supply_mae_tph": 2.641256337931127,
+          "pressure_mae_bar": 0.24486957582972785,
+          "delivered_mae_tph": 0.6439467606991952,
+          "normalized_rmse": 0.03671378847014979,
+          "samples": 960,
+          "fallback_steps": 0,
+          "guard_steps": 0,
+          "invalid_steps": 0,
+          "horizon_steps": 8,
+          "semantics": "All steps in disjoint free-running windows; future recorded actions/disturbances supplied for identification evaluation only."
+        }
+      }
+    }
+  ],
+  "training": {
+    "sklearn_version": "1.9.1",
+    "random_seed": 73,
+    "scalers_fit_on": "training trajectories only",
+    "train_samples": 2560,
+    "selected_ridge_alpha": 0.01,
+    "ridge_validation_candidates": [
+      {
+        "alpha": 0.01,
+        "energy_residual_mae": 0.01081076314018432
+      },
+      {
+        "alpha": 0.1,
+        "energy_residual_mae": 0.01081135502424824
+      },
+      {
+        "alpha": 1.0,
+        "energy_residual_mae": 0.010817275780371755
+      },
+      {
+        "alpha": 10.0,
+        "energy_residual_mae": 0.010875951622612741
+      },
+      {
+        "alpha": 100.0,
+        "energy_residual_mae": 0.011410496805498598
+      }
+    ],
+    "ann_iterations": 400,
+    "warnings": [
+      "Stochastic Optimizer: Maximum iterations (400) reached and the optimization hasn't converged yet."
+    ],
+    "split": {
+      "train": {
+        "episodes": 32,
+        "steps_per_episode": 80,
+        "seeds": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011,
+          1012,
+          1013,
+          1014,
+          1015,
+          1016,
+          1017,
+          1018,
+          1019,
+          1020,
+          1021,
+          1022,
+          1023,
+          1024,
+          1025,
+          1026,
+          1027,
+          1028,
+          1029,
+          1030,
+          1031
+        ],
+        "tau_multipliers": [
+          0.9,
+          1.0,
+          1.1
+        ]
+      },
+      "validation": {
+        "episodes": 12,
+        "steps_per_episode": 80,
+        "seeds": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011
+        ],
+        "tau_multipliers": [
+          0.85,
+          1.15
+        ]
+      },
+      "test": {
+        "episodes": 12,
+        "steps_per_episode": 80,
+        "seeds": [
+          3000,
+          3001,
+          3002,
+          3003,
+          3004,
+          3005,
+          3006,
+          3007,
+          3008,
+          3009,
+          3010,
+          3011
+        ],
+        "tau_multipliers": [
+          0.8,
+          1.2
+        ]
+      }
+    },
+    "held_out_conditions": "Validation/test time-constant multipliers absent from training; test also changes load-dependence coefficient 0.28->0.36. Efficiency changes .98/1.01 outside training's 1.00.",
+    "future_features": "Candidate actions are known inputs; no future state or measured output is provided to the predictor.",
+    "duration_s_before_control_suite": 3.228552500004298
+  },
+  "provenance": {
+    "dataset": "data\\models\\teaching_trajectories_v2.npz",
+    "dataset_sha256": "90aeaf9ba6c470b8e82cff4c37e1e7cc0ecf51c5ca4fc134e2dd72bf7e991b65",
+    "artifact_sha256": "261a60c5690650a0d6d1c2196f6458e5b853883b47d9a71f2c3b0794c46d7667",
+    "code_sha256": {
+      "scripts/train_control_models.py": "0fa4f292309cb9c5b12b1aeabb802e7cd267fd28b83ce7a6f1173f34e2d7521d",
+      "backend/api/plant.py": "ed46e3b7e1716547805adfa9cbb79327f7d4c1d6d40bd33af20da787cd244901",
+      "backend/api/predictors.py": "6669f5fe80086f5cf900e964b6023d0597307ce0e5052fbb339ae70e896b7858",
+      "backend/api/engine.py": "72c7f1a42199c0e2a66646b950427f1f5b982698a2952c93289bdf1fd16457ad"
+    }
+  },
+  "limitations": [
+    "Synthetic three-boiler teaching process; no calibrated plant parameters or industrial savings evidence.",
+    "Each boiler stores useful heat; a perfect inner feedwater loop replaces generated steam mass. Drum level and two-phase dynamics are not represented.",
+    "Header uses a constant 493.15 K superheated-steam ideal-gas approximation. Pressure is absolute bar.",
+    "Header effective volume is an assumed compliance/storage parameter, not a geometry dimension or measured pipe volume.",
+    "Heat exchange required to maintain the isothermal header is explicitly included in the energy balance.",
+    "Delivery decreases with header/downstream pressure difference and is limited by removable steam inventory; unmet demand is never deleted.",
+    "An ideal relief outlet removes and records surplus mass above the assumed relief pressure; it does not represent certified equipment protection.",
+    "Boiler response parameters, enthalpies, efficiencies, heat losses, downstream pressure and valve relation are teaching assumptions.",
+    "Prediction/control models share a synthetic process family; parameter holdouts test only this family, not real-world transfer.",
+    "No sensor noise, observer, communication delay, actuator failures, emissions model, or physical equipment has been validated.",
+    "The controller observes all assumed state variables; real state estimation remains future work.",
+    "Offline rollout uses recorded future actions/disturbances to evaluate identification; online MPC never reads future scenario demand.",
+    "One-step delivery error may be zero because the valve uses currently observed pressure; production/next-pressure and free-running delivery errors are the informative prediction checks.",
+    "Predictor eligibility is an offline numeric gate, not closed-loop safety certification; pressure violations and fallback counts are reported separately.",
+    "Fuel differences are not savings claims: read them with delivery, unserved demand and final stored energy."
+  ],
+  "control_benchmarks": [
+    {
+      "configuration": {
+        "scenario": "steady",
+        "strategy": "balanced",
+        "demand_scale": 1.0,
+        "seed": 42,
+        "horizon": 120,
+        "predictor": "physics",
+        "selected_loads": null,
+        "selection_context": null
+      },
+      "actual_predictor": {
+        "requested": "physics",
+        "actual": "physics",
+        "fallback": false,
+        "fallback_reason": null,
+        "artifact_sha256": null,
+        "report_sha256": "7d2f186373a787cd397af68c866b96b8cdb6c246a9a7e20dc79380ec9ebd76fc",
+        "data_kind": "synthetic_same_process",
+        "ann_in_control": false,
+        "runtime_fallback_steps": 0,
+        "runtime_guard_steps": 0
+      },
+      "mpc": {
+        "fuel_kg": 4385.514632587944,
+        "steam_t": 82.2241291720465,
+        "delivered_t": 82.62830218914387,
+        "demand_t": 86.6103713307063,
+        "unserved_t": 3.982069141562459,
+        "tracking_mae": 1.9910345707812316,
+        "tracking_rmse": 2.036408666323299,
+        "production_tracking_mae": 2.1931210793298948,
+        "pressure_min": 9.224997912380193,
+        "pressure_max": 9.980244398812543,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.905726432800293e-12,
+        "header_heat_exchange_mj": 91.9852216405847,
+        "mean_efficiency": 0.8950867833063315,
+        "computation_ms": 690.1235999976052,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.508989648968203,
+        "max_control_step": 0.13509480075498526,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999993,
+            0.12000000000000005,
+            0.7881821723074873
+          ],
+          "boiler_energy_j": [
+            4368883199.986502,
+            684987266.5957922,
+            2859881816.2793865
+          ],
+          "header_mass_kg": 4868.495916743746,
+          "pressure_bar_abs": 9.23345648632846
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 20924.375663059127,
+        "stored_energy_change_mj": -2148.786681615289
+      },
+      "pi": {
+        "fuel_kg": 4604.799452941008,
+        "steam_t": 86.59191219082167,
+        "delivered_t": 86.58900333860153,
+        "demand_t": 86.6103713307063,
+        "unserved_t": 0.02136799210475499,
+        "tracking_mae": 0.010683996052380114,
+        "tracking_rmse": 0.0187490845920745,
+        "production_tracking_mae": 0.06659839110432006,
+        "pressure_min": 9.980511126860867,
+        "pressure_max": 10.055765093810066,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.998858690261841e-12,
+        "header_heat_exchange_mj": -0.6620219679959211,
+        "mean_efficiency": 0.9021817031751819,
+        "computation_ms": 76.28660000045784,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.4468402876816753,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.7932243513099521,
+            0.7050954309817149,
+            0.48909044851523364
+          ],
+          "boiler_energy_j": [
+            3368760243.7855663,
+            3733064866.7033324,
+            1778483184.5744338
+          ],
+          "header_mass_kg": 5275.577786061221,
+          "pressure_bar_abs": 10.005516849733299
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22978.821852672874,
+        "stored_energy_change_mj": -94.34049200154186
+      },
+      "comparison": {
+        "fuel_saving_pct": 4.762092738110679,
+        "tracking_improvement_pct": -18535.673029265872,
+        "steam_difference_t": -4.367783018775171,
+        "delivered_difference_t": -3.9607011494576625,
+        "not_real_plant_savings": true
+      }
+    },
+    {
+      "configuration": {
+        "scenario": "steady",
+        "strategy": "balanced",
+        "demand_scale": 1.0,
+        "seed": 42,
+        "horizon": 120,
+        "predictor": "linear",
+        "selected_loads": null,
+        "selection_context": null
+      },
+      "actual_predictor": {
+        "requested": "linear",
+        "actual": "linear",
+        "fallback": false,
+        "fallback_reason": null,
+        "artifact_sha256": "261a60c5690650a0d6d1c2196f6458e5b853883b47d9a71f2c3b0794c46d7667",
+        "report_sha256": "7d2f186373a787cd397af68c866b96b8cdb6c246a9a7e20dc79380ec9ebd76fc",
+        "data_kind": "synthetic_same_process",
+        "ann_in_control": false,
+        "runtime_fallback_steps": 0,
+        "runtime_guard_steps": 0
+      },
+      "mpc": {
+        "fuel_kg": 4601.589139793147,
+        "steam_t": 85.90348105546033,
+        "delivered_t": 85.97523388242149,
+        "demand_t": 86.6103713307063,
+        "unserved_t": 0.6351374482848523,
+        "tracking_mae": 0.3175687241424285,
+        "tracking_rmse": 0.3262289622519582,
+        "production_tracking_mae": 0.3534451376229812,
+        "pressure_min": 9.85976204718005,
+        "pressure_max": 9.998582836660285,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 3.077089786529541e-12,
+        "header_heat_exchange_mj": 16.330134403223877,
+        "mean_efficiency": 0.8930907061568892,
+        "computation_ms": 1756.9827000115765,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "linear",
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.4485636321896895,
+        "max_control_step": 0.09883274068779702,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999954,
+            0.12000000000000181,
+            0.8839972676789111
+          ],
+          "boiler_energy_j": [
+            4368883199.992443,
+            684987286.8919837,
+            3239886288.4476805
+          ],
+          "header_mass_kg": 5200.91610687997,
+          "pressure_bar_abs": 9.863915546639802
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22192.743619687244,
+        "stored_energy_change_mj": -880.418724987172
+      },
+      "pi": {
+        "fuel_kg": 4604.799452941008,
+        "steam_t": 86.59191219082167,
+        "delivered_t": 86.58900333860153,
+        "demand_t": 86.6103713307063,
+        "unserved_t": 0.02136799210475499,
+        "tracking_mae": 0.010683996052380114,
+        "tracking_rmse": 0.0187490845920745,
+        "production_tracking_mae": 0.06659839110432006,
+        "pressure_min": 9.980511126860867,
+        "pressure_max": 10.055765093810066,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.998858690261841e-12,
+        "header_heat_exchange_mj": -0.6620219679959211,
+        "mean_efficiency": 0.9021817031751819,
+        "computation_ms": 85.21329998620786,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.4468402876816753,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.7932243513099521,
+            0.7050954309817149,
+            0.48909044851523364
+          ],
+          "boiler_energy_j": [
+            3368760243.7855663,
+            3733064866.7033324,
+            1778483184.5744338
+          ],
+          "header_mass_kg": 5275.577786061221,
+          "pressure_bar_abs": 10.005516849733299
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22978.821852672874,
+        "stored_energy_change_mj": -94.34049200154186
+      },
+      "comparison": {
+        "fuel_saving_pct": 0.06971667671238357,
+        "tracking_improvement_pct": -2872.3777749962996,
+        "steam_difference_t": -0.6884311353613413,
+        "delivered_difference_t": -0.6137694561800373,
+        "not_real_plant_savings": true
+      }
+    },
+    {
+      "configuration": {
+        "scenario": "steady",
+        "strategy": "balanced",
+        "demand_scale": 1.0,
+        "seed": 42,
+        "horizon": 120,
+        "predictor": "ann",
+        "selected_loads": null,
+        "selection_context": null
+      },
+      "actual_predictor": {
+        "requested": "ann",
+        "actual": "ann",
+        "fallback": false,
+        "fallback_reason": null,
+        "artifact_sha256": "261a60c5690650a0d6d1c2196f6458e5b853883b47d9a71f2c3b0794c46d7667",
+        "report_sha256": "7d2f186373a787cd397af68c866b96b8cdb6c246a9a7e20dc79380ec9ebd76fc",
+        "data_kind": "synthetic_same_process",
+        "ann_in_control": true,
+        "runtime_fallback_steps": 0,
+        "runtime_guard_steps": 0
+      },
+      "mpc": {
+        "fuel_kg": 4611.796875737424,
+        "steam_t": 86.62788625646759,
+        "delivered_t": 86.61037133070629,
+        "demand_t": 86.6103713307063,
+        "unserved_t": 0.0,
+        "tracking_mae": 2.842170943040401e-15,
+        "tracking_rmse": 4.586533637279209e-15,
+        "production_tracking_mae": 0.04116870747166465,
+        "pressure_min": 10.000316488782525,
+        "pressure_max": 10.079737610897975,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.664513885974884e-12,
+        "header_heat_exchange_mj": -3.986199622484799,
+        "mean_efficiency": 0.9011899657796221,
+        "computation_ms": 2512.2612999984995,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "ann",
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.31833437925092145,
+        "max_control_step": 0.03571131027468366,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.7011157447794389,
+            0.6564011888537788,
+            0.6770189532431751
+          ],
+          "boiler_energy_j": [
+            2965464736.2387753,
+            3477974476.5957184,
+            2437559537.5440025
+          ],
+          "header_mass_kg": 5290.183859602381,
+          "pressure_bar_abs": 10.033218330187372
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23018.545743602914,
+        "stored_energy_change_mj": -54.61660107150237
+      },
+      "pi": {
+        "fuel_kg": 4604.799452941008,
+        "steam_t": 86.59191219082167,
+        "delivered_t": 86.58900333860153,
+        "demand_t": 86.6103713307063,
+        "unserved_t": 0.02136799210475499,
+        "tracking_mae": 0.010683996052380114,
+        "tracking_rmse": 0.0187490845920745,
+        "production_tracking_mae": 0.06659839110432006,
+        "pressure_min": 9.980511126860867,
+        "pressure_max": 10.055765093810066,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.998858690261841e-12,
+        "header_heat_exchange_mj": -0.6620219679959211,
+        "mean_efficiency": 0.9021817031751819,
+        "computation_ms": 120.8420000039041,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.4468402876816753,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.7932243513099521,
+            0.7050954309817149,
+            0.48909044851523364
+          ],
+          "boiler_energy_j": [
+            3368760243.7855663,
+            3733064866.7033324,
+            1778483184.5744338
+          ],
+          "header_mass_kg": 5275.577786061221,
+          "pressure_bar_abs": 10.005516849733299
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22978.821852672874,
+        "stored_energy_change_mj": -94.34049200154186
+      },
+      "comparison": {
+        "fuel_saving_pct": -0.15195933868403788,
+        "tracking_improvement_pct": 99.9999999999734,
+        "steam_difference_t": 0.03597406564591665,
+        "delivered_difference_t": 0.02136799210475715,
+        "not_real_plant_savings": true
+      }
+    },
+    {
+      "configuration": {
+        "scenario": "surge",
+        "strategy": "balanced",
+        "demand_scale": 1.0,
+        "seed": 42,
+        "horizon": 120,
+        "predictor": "physics",
+        "selected_loads": null,
+        "selection_context": null
+      },
+      "actual_predictor": {
+        "requested": "physics",
+        "actual": "physics",
+        "fallback": false,
+        "fallback_reason": null,
+        "artifact_sha256": null,
+        "report_sha256": "7d2f186373a787cd397af68c866b96b8cdb6c246a9a7e20dc79380ec9ebd76fc",
+        "data_kind": "synthetic_same_process",
+        "ann_in_control": false,
+        "runtime_fallback_steps": 0,
+        "runtime_guard_steps": 0
+      },
+      "mpc": {
+        "fuel_kg": 4848.11617701746,
+        "steam_t": 90.92958144409377,
+        "delivered_t": 91.33300207458316,
+        "demand_t": 96.2103713307063,
+        "unserved_t": 4.877369256123114,
+        "tracking_mae": 2.438684628061559,
+        "tracking_rmse": 2.787266997233074,
+        "production_tracking_mae": 2.9644773436466227,
+        "pressure_min": 8.233115839225407,
+        "pressure_max": 9.980244398812543,
+        "constraint_violations": 7,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.905726432800293e-12,
+        "header_heat_exchange_mj": 91.81398693178022,
+        "mean_efficiency": 0.8958030846367848,
+        "computation_ms": 1055.1844000001438,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 4.5299490615105515,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999992,
+            0.12000000000000005,
+            0.7873603972859742
+          ],
+          "boiler_energy_j": [
+            4367651481.465271,
+            700427965.2907385,
+            2848643067.5168495
+          ],
+          "header_mass_kg": 4869.24830335167,
+          "pressure_bar_abs": 9.234883442235166
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 20929.35658092448,
+        "stored_energy_change_mj": -2143.805763749937
+      },
+      "pi": {
+        "fuel_kg": 5063.285134737564,
+        "steam_t": 95.14290007171839,
+        "delivered_t": 95.3518030687512,
+        "demand_t": 96.2103713307063,
+        "unserved_t": 0.8585682619551088,
+        "tracking_mae": 0.42928413097755697,
+        "tracking_rmse": 0.972793134556792,
+        "production_tracking_mae": 1.656144627286576,
+        "pressure_min": 9.019594637646806,
+        "pressure_max": 11.155812766647623,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.7120113372802735e-12,
+        "header_heat_exchange_mj": 47.543966743374014,
+        "mean_efficiency": 0.9025018408246098,
+        "computation_ms": 159.9444999883417,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.9171666807152485,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.938394816545828,
+            0.8668811605180988,
+            0.12
+          ],
+          "boiler_energy_j": [
+            4021620265.7482657,
+            4568544080.280121,
+            470238494.2506258
+          ],
+          "header_mass_kg": 5063.765936808276,
+          "pressure_bar_abs": 9.603800277138552
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22592.868023766387,
+        "stored_energy_change_mj": -480.2943209080295
+      },
+      "comparison": {
+        "fuel_saving_pct": 4.249591954517795,
+        "tracking_improvement_pct": -468.0817090788417,
+        "steam_difference_t": -4.213318627624616,
+        "delivered_difference_t": -4.018800994168032,
+        "not_real_plant_savings": true
+      }
+    },
+    {
+      "configuration": {
+        "scenario": "surge",
+        "strategy": "balanced",
+        "demand_scale": 1.0,
+        "seed": 42,
+        "horizon": 120,
+        "predictor": "linear",
+        "selected_loads": null,
+        "selection_context": null
+      },
+      "actual_predictor": {
+        "requested": "linear",
+        "actual": "linear",
+        "fallback": false,
+        "fallback_reason": null,
+        "artifact_sha256": "261a60c5690650a0d6d1c2196f6458e5b853883b47d9a71f2c3b0794c46d7667",
+        "report_sha256": "7d2f186373a787cd397af68c866b96b8cdb6c246a9a7e20dc79380ec9ebd76fc",
+        "data_kind": "synthetic_same_process",
+        "ann_in_control": false,
+        "runtime_fallback_steps": 0,
+        "runtime_guard_steps": 0
+      },
+      "mpc": {
+        "fuel_kg": 5078.882008519683,
+        "steam_t": 95.09918833489245,
+        "delivered_t": 95.17214183531023,
+        "demand_t": 96.2103713307063,
+        "unserved_t": 1.0382294953960662,
+        "tracking_mae": 0.5191147476980355,
+        "tracking_rmse": 1.2035412702014576,
+        "production_tracking_mae": 1.45188610257012,
+        "pressure_min": 8.707201010908145,
+        "pressure_max": 11.161714637397964,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 3.1886156648397447e-12,
+        "header_heat_exchange_mj": 16.603394144369457,
+        "mean_efficiency": 0.8957748029212819,
+        "computation_ms": 2796.9275999930687,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "linear",
+        "artifact_load_fallback": false,
+        "control_total_variation": 5.051436393543765,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            1.0,
+            0.12,
+            0.8832143238778954
+          ],
+          "boiler_energy_j": [
+            4367978571.723772,
+            708075516.7764019,
+            3226249434.61938
+          ],
+          "header_mass_kg": 5199.715433423297,
+          "pressure_bar_abs": 9.861638382130256
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22198.081674191486,
+        "stored_energy_change_mj": -875.0806704829301
+      },
+      "pi": {
+        "fuel_kg": 5063.285134737564,
+        "steam_t": 95.14290007171839,
+        "delivered_t": 95.3518030687512,
+        "demand_t": 96.2103713307063,
+        "unserved_t": 0.8585682619551088,
+        "tracking_mae": 0.42928413097755697,
+        "tracking_rmse": 0.972793134556792,
+        "production_tracking_mae": 1.656144627286576,
+        "pressure_min": 9.019594637646806,
+        "pressure_max": 11.155812766647623,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.7120113372802735e-12,
+        "header_heat_exchange_mj": 47.543966743374014,
+        "mean_efficiency": 0.9025018408246098,
+        "computation_ms": 131.04279999970458,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.9171666807152485,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.938394816545828,
+            0.8668811605180988,
+            0.12
+          ],
+          "boiler_energy_j": [
+            4021620265.7482657,
+            4568544080.280121,
+            470238494.2506258
+          ],
+          "header_mass_kg": 5063.765936808276,
+          "pressure_bar_abs": 9.603800277138552
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22592.868023766387,
+        "stored_energy_change_mj": -480.2943209080295
+      },
+      "comparison": {
+        "fuel_saving_pct": -0.3080386224965759,
+        "tracking_improvement_pct": -20.925678411619387,
+        "steam_difference_t": -0.04371173682594076,
+        "delivered_difference_t": -0.1796612334409673,
+        "not_real_plant_savings": true
+      }
+    },
+    {
+      "configuration": {
+        "scenario": "surge",
+        "strategy": "balanced",
+        "demand_scale": 1.0,
+        "seed": 42,
+        "horizon": 120,
+        "predictor": "ann",
+        "selected_loads": null,
+        "selection_context": null
+      },
+      "actual_predictor": {
+        "requested": "ann",
+        "actual": "ann",
+        "fallback": false,
+        "fallback_reason": null,
+        "artifact_sha256": "261a60c5690650a0d6d1c2196f6458e5b853883b47d9a71f2c3b0794c46d7667",
+        "report_sha256": "7d2f186373a787cd397af68c866b96b8cdb6c246a9a7e20dc79380ec9ebd76fc",
+        "data_kind": "synthetic_same_process",
+        "ann_in_control": true,
+        "runtime_fallback_steps": 0,
+        "runtime_guard_steps": 0
+      },
+      "mpc": {
+        "fuel_kg": 5084.728400420246,
+        "steam_t": 95.34048868445707,
+        "delivered_t": 95.56057783092068,
+        "demand_t": 96.2103713307063,
+        "unserved_t": 0.64979349978562,
+        "tracking_mae": 0.3248967498928126,
+        "tracking_rmse": 0.7456978171040064,
+        "production_tracking_mae": 1.2704856624622314,
+        "pressure_min": 9.175691743838362,
+        "pressure_max": 11.164955239353084,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 3.4570693969726563e-12,
+        "header_heat_exchange_mj": 50.089808229989735,
+        "mean_efficiency": 0.896795129948594,
+        "computation_ms": 2724.611999990884,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "ann",
+        "artifact_load_fallback": false,
+        "control_total_variation": 4.044711400333006,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.8999289196335033,
+            0.12,
+            0.9736797049651613
+          ],
+          "boiler_energy_j": [
+            3852698309.44969,
+            705720968.7865527,
+            3615668514.1970863
+          ],
+          "header_mass_kg": 5052.579787377474,
+          "pressure_bar_abs": 9.582584931416752
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 21676.65898405799,
+        "stored_energy_change_mj": -1396.5033606164252
+      },
+      "pi": {
+        "fuel_kg": 5063.285134737564,
+        "steam_t": 95.14290007171839,
+        "delivered_t": 95.3518030687512,
+        "demand_t": 96.2103713307063,
+        "unserved_t": 0.8585682619551088,
+        "tracking_mae": 0.42928413097755697,
+        "tracking_rmse": 0.972793134556792,
+        "production_tracking_mae": 1.656144627286576,
+        "pressure_min": 9.019594637646806,
+        "pressure_max": 11.155812766647623,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.7120113372802735e-12,
+        "header_heat_exchange_mj": 47.543966743374014,
+        "mean_efficiency": 0.9025018408246098,
+        "computation_ms": 122.93279998993967,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.9171666807152485,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.938394816545828,
+            0.8668811605180988,
+            0.12
+          ],
+          "boiler_energy_j": [
+            4021620265.7482657,
+            4568544080.280121,
+            470238494.2506258
+          ],
+          "header_mass_kg": 5063.765936808276,
+          "pressure_bar_abs": 9.603800277138552
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 22592.868023766387,
+        "stored_energy_change_mj": -480.2943209080295
+      },
+      "comparison": {
+        "fuel_saving_pct": -0.42350499946304243,
+        "tracking_improvement_pct": 24.316617725196497,
+        "steam_difference_t": 0.19758861273868433,
+        "delivered_difference_t": 0.2087747621694831,
+        "not_real_plant_savings": true
+      }
+    },
+    {
+      "configuration": {
+        "scenario": "derating",
+        "strategy": "balanced",
+        "demand_scale": 1.0,
+        "seed": 42,
+        "horizon": 120,
+        "predictor": "physics",
+        "selected_loads": null,
+        "selection_context": null
+      },
+      "actual_predictor": {
+        "requested": "physics",
+        "actual": "physics",
+        "fallback": false,
+        "fallback_reason": null,
+        "artifact_sha256": null,
+        "report_sha256": "7d2f186373a787cd397af68c866b96b8cdb6c246a9a7e20dc79380ec9ebd76fc",
+        "data_kind": "synthetic_same_process",
+        "ann_in_control": false,
+        "runtime_fallback_steps": 0,
+        "runtime_guard_steps": 0
+      },
+      "mpc": {
+        "fuel_kg": 4520.879431904982,
+        "steam_t": 84.64383483950641,
+        "delivered_t": 85.05594455662491,
+        "demand_t": 89.3103713307063,
+        "unserved_t": 4.254426774081391,
+        "tracking_mae": 2.1272133870406966,
+        "tracking_rmse": 2.1845710379812373,
+        "production_tracking_mae": 2.333268245599938,
+        "pressure_min": 9.056928425703067,
+        "pressure_max": 9.980244398812543,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 3.0677765607833863e-12,
+        "header_heat_exchange_mj": 93.79152507910597,
+        "mean_efficiency": 0.8982704707396195,
+        "computation_ms": 748.4908000042196,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.808021081027354,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999992,
+            0.5352108115795814,
+            0.9185378303932897
+          ],
+          "boiler_energy_j": [
+            4368883120.771137,
+            2851582257.831224,
+            1688149027.074229
+          ],
+          "header_mass_kg": 4860.559216722595,
+          "pressure_bar_abs": 9.218403957674116
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 21898.02765925122,
+        "stored_energy_change_mj": -1175.134685423196
+      },
+      "pi": {
+        "fuel_kg": 4741.638141062587,
+        "steam_t": 89.16875703333262,
+        "delivered_t": 89.1715979866374,
+        "demand_t": 89.3103713307063,
+        "unserved_t": 0.1387733440688876,
+        "tracking_mae": 0.06938667203444654,
+        "tracking_rmse": 0.19063481563786755,
+        "production_tracking_mae": 0.25175070738980515,
+        "pressure_min": 9.748190020235842,
+        "pressure_max": 10.205965906132437,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 3.1366944313049315e-12,
+        "header_heat_exchange_mj": 0.64656894042102,
+        "mean_efficiency": 0.905035372644257,
+        "computation_ms": 106.54939999221824,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.044066309019051,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.8969781545209669,
+            0.823107032434492,
+            0.736276691840299
+          ],
+          "boiler_energy_j": [
+            3846037407.030163,
+            4385170869.077196,
+            1324421349.3378458
+          ],
+          "header_mass_kg": 5269.82798053629,
+          "pressure_bar_abs": 9.994611925496491
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23638.777337940865,
+        "stored_energy_change_mj": 565.6149932664484
+      },
+      "comparison": {
+        "fuel_saving_pct": 4.655747709759517,
+        "tracking_improvement_pct": -2965.7377341640713,
+        "steam_difference_t": -4.524922193826214,
+        "delivered_difference_t": -4.115653430012486,
+        "not_real_plant_savings": true
+      }
+    },
+    {
+      "configuration": {
+        "scenario": "derating",
+        "strategy": "balanced",
+        "demand_scale": 1.0,
+        "seed": 42,
+        "horizon": 120,
+        "predictor": "linear",
+        "selected_loads": null,
+        "selection_context": null
+      },
+      "actual_predictor": {
+        "requested": "linear",
+        "actual": "linear",
+        "fallback": false,
+        "fallback_reason": null,
+        "artifact_sha256": "261a60c5690650a0d6d1c2196f6458e5b853883b47d9a71f2c3b0794c46d7667",
+        "report_sha256": "7d2f186373a787cd397af68c866b96b8cdb6c246a9a7e20dc79380ec9ebd76fc",
+        "data_kind": "synthetic_same_process",
+        "ann_in_control": false,
+        "runtime_fallback_steps": 0,
+        "runtime_guard_steps": 0
+      },
+      "mpc": {
+        "fuel_kg": 4744.662663661346,
+        "steam_t": 88.53241802102649,
+        "delivered_t": 88.58653689357966,
+        "demand_t": 89.3103713307063,
+        "unserved_t": 0.7238344371266167,
+        "tracking_mae": 0.36191721856331077,
+        "tracking_rmse": 0.4080308396082162,
+        "production_tracking_mae": 0.39791183763876053,
+        "pressure_min": 9.654101396738225,
+        "pressure_max": 9.998582836660285,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 3.3229589462280273e-12,
+        "header_heat_exchange_mj": 12.316845202813909,
+        "mean_efficiency": 0.8972741390270148,
+        "computation_ms": 1927.670400007628,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "linear",
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.7251327646457,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            1.0,
+            0.5950635293097635,
+            0.9999999999999998
+          ],
+          "boiler_energy_j": [
+            4368882790.855848,
+            3163403070.2119303,
+            1861742451.3075974
+          ],
+          "header_mass_kg": 5218.550061287905,
+          "pressure_bar_abs": 9.897359623309885
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23340.140335313114,
+        "stored_energy_change_mj": 266.9779906386975
+      },
+      "pi": {
+        "fuel_kg": 4741.638141062587,
+        "steam_t": 89.16875703333262,
+        "delivered_t": 89.1715979866374,
+        "demand_t": 89.3103713307063,
+        "unserved_t": 0.1387733440688876,
+        "tracking_mae": 0.06938667203444654,
+        "tracking_rmse": 0.19063481563786755,
+        "production_tracking_mae": 0.25175070738980515,
+        "pressure_min": 9.748190020235842,
+        "pressure_max": 10.205965906132437,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 3.1366944313049315e-12,
+        "header_heat_exchange_mj": 0.64656894042102,
+        "mean_efficiency": 0.905035372644257,
+        "computation_ms": 103.77039999002591,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.044066309019051,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.8969781545209669,
+            0.823107032434492,
+            0.736276691840299
+          ],
+          "boiler_energy_j": [
+            3846037407.030163,
+            4385170869.077196,
+            1324421349.3378458
+          ],
+          "header_mass_kg": 5269.82798053629,
+          "pressure_bar_abs": 9.994611925496491
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23638.777337940865,
+        "stored_energy_change_mj": 565.6149932664484
+      },
+      "comparison": {
+        "fuel_saving_pct": -0.06378644908742181,
+        "tracking_improvement_pct": -421.594721222023,
+        "steam_difference_t": -0.6363390123061379,
+        "delivered_difference_t": -0.5850610930577318,
+        "not_real_plant_savings": true
+      }
+    },
+    {
+      "configuration": {
+        "scenario": "derating",
+        "strategy": "balanced",
+        "demand_scale": 1.0,
+        "seed": 42,
+        "horizon": 120,
+        "predictor": "ann",
+        "selected_loads": null,
+        "selection_context": null
+      },
+      "actual_predictor": {
+        "requested": "ann",
+        "actual": "ann",
+        "fallback": false,
+        "fallback_reason": null,
+        "artifact_sha256": "261a60c5690650a0d6d1c2196f6458e5b853883b47d9a71f2c3b0794c46d7667",
+        "report_sha256": "7d2f186373a787cd397af68c866b96b8cdb6c246a9a7e20dc79380ec9ebd76fc",
+        "data_kind": "synthetic_same_process",
+        "ann_in_control": true,
+        "runtime_fallback_steps": 0,
+        "runtime_guard_steps": 0
+      },
+      "mpc": {
+        "fuel_kg": 4732.045002278129,
+        "steam_t": 88.82738163304299,
+        "delivered_t": 88.8969220932454,
+        "demand_t": 89.3103713307063,
+        "unserved_t": 0.41344923746090756,
+        "tracking_mae": 0.20672461873045608,
+        "tracking_rmse": 0.29740350199749266,
+        "production_tracking_mae": 0.28186835092562623,
+        "pressure_min": 9.747301616602618,
+        "pressure_max": 10.076256931855369,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 2.900604158639908e-12,
+        "header_heat_exchange_mj": 15.826624673374138,
+        "mean_efficiency": 0.9036004407591804,
+        "computation_ms": 2688.0840999947395,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "ann",
+        "artifact_load_fallback": false,
+        "control_total_variation": 2.0739700572340833,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999999,
+            0.8149811419088644,
+            0.47794509308689026
+          ],
+          "boiler_energy_j": [
+            4368879020.457698,
+            4360095052.144147,
+            866293509.5882359
+          ],
+          "header_mass_kg": 5203.1284736386915,
+          "pressure_bar_abs": 9.868111461055214
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23500.166780415657,
+        "stored_energy_change_mj": 427.00443574124074
+      },
+      "pi": {
+        "fuel_kg": 4741.638141062587,
+        "steam_t": 89.16875703333262,
+        "delivered_t": 89.1715979866374,
+        "demand_t": 89.3103713307063,
+        "unserved_t": 0.1387733440688876,
+        "tracking_mae": 0.06938667203444654,
+        "tracking_rmse": 0.19063481563786755,
+        "production_tracking_mae": 0.25175070738980515,
+        "pressure_min": 9.748190020235842,
+        "pressure_max": 10.205965906132437,
+        "constraint_violations": 0,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 0,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 7.958078640513122e-13,
+        "energy_balance_max_abs_mj": 3.1366944313049315e-12,
+        "header_heat_exchange_mj": 0.64656894042102,
+        "mean_efficiency": 0.905035372644257,
+        "computation_ms": 102.83249999338295,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.044066309019051,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.6846149657561612,
+            0.6846149657561612,
+            0.6846149657561612
+          ],
+          "boiler_energy_j": [
+            2892783803.8979163,
+            3624197890.678924,
+            2465440741.9584517
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.8969781545209669,
+            0.823107032434492,
+            0.736276691840299
+          ],
+          "boiler_energy_j": [
+            3846037407.030163,
+            4385170869.077196,
+            1324421349.3378458
+          ],
+          "header_mass_kg": 5269.82798053629,
+          "pressure_bar_abs": 9.994611925496491
+        },
+        "initial_stored_energy_mj": 23073.162344674416,
+        "final_stored_energy_mj": 23638.777337940865,
+        "stored_energy_change_mj": 565.6149932664484
+      },
+      "comparison": {
+        "fuel_saving_pct": 0.2023169735661967,
+        "tracking_improvement_pct": -197.93130679019893,
+        "steam_difference_t": -0.3413754002896354,
+        "delivered_difference_t": -0.2746758933920006,
+        "not_real_plant_savings": true
+      }
+    },
+    {
+      "configuration": {
+        "scenario": "surge",
+        "strategy": "balanced",
+        "demand_scale": 1.4,
+        "seed": 42,
+        "horizon": 120,
+        "predictor": "physics",
+        "selected_loads": null,
+        "selection_context": null
+      },
+      "actual_predictor": {
+        "requested": "physics",
+        "actual": "physics",
+        "fallback": false,
+        "fallback_reason": null,
+        "artifact_sha256": null,
+        "report_sha256": "7d2f186373a787cd397af68c866b96b8cdb6c246a9a7e20dc79380ec9ebd76fc",
+        "data_kind": "synthetic_same_process",
+        "ann_in_control": false,
+        "runtime_fallback_steps": 0,
+        "runtime_guard_steps": 0
+      },
+      "mpc": {
+        "fuel_kg": 6338.226076821784,
+        "steam_t": 118.77450811929637,
+        "delivered_t": 119.22418350000909,
+        "demand_t": 134.6945198629888,
+        "unserved_t": 15.470336362979697,
+        "tracking_mae": 7.735168181489849,
+        "tracking_rmse": 9.567395906794465,
+        "production_tracking_mae": 8.028802713952802,
+        "pressure_min": 7.105113833408023,
+        "pressure_max": 10.006691668120771,
+        "constraint_violations": 51,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 48,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 3.2484531402587893e-12,
+        "header_heat_exchange_mj": 102.34104656030223,
+        "mean_efficiency": 0.8961668794472376,
+        "computation_ms": 626.8276000046171,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "physics",
+        "artifact_load_fallback": false,
+        "control_total_variation": 1.9166007509716914,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.9584609520586256,
+            0.9584609520586256,
+            0.9584609520586256
+          ],
+          "boiler_energy_j": [
+            4156398152.16864,
+            5207305639.506736,
+            3542384788.780092
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999966,
+            0.7356811598335429,
+            0.954831261427806
+          ],
+          "boiler_energy_j": [
+            4368875515.464452,
+            3909605910.3921986,
+            3531460145.1270576
+          ],
+          "header_mass_kg": 4822.993553128336,
+          "pressure_bar_abs": 9.147157945330814
+        },
+        "initial_stored_energy_mj": 26996.82848859459,
+        "final_stored_energy_mj": 24698.963921616185,
+        "stored_energy_change_mj": -2297.8645669784055
+      },
+      "pi": {
+        "fuel_kg": 6612.472246699007,
+        "steam_t": 123.54944238449629,
+        "delivered_t": 123.21717019372387,
+        "demand_t": 134.6945198629888,
+        "unserved_t": 11.477349669264928,
+        "tracking_mae": 5.738674834632468,
+        "tracking_rmse": 8.73752545078208,
+        "production_tracking_mae": 6.468603220484209,
+        "pressure_min": 7.265574101099006,
+        "pressure_max": 10.816527817181317,
+        "constraint_violations": 48,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 48,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.8014183044433592e-12,
+        "header_heat_exchange_mj": -75.62140425085092,
+        "mean_efficiency": 0.8953708138023801,
+        "computation_ms": 78.89150000119116,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.5259700595275086,
+        "max_control_step": 0.0952772417441673,
+        "initial_state": {
+          "loads": [
+            0.9584609520586256,
+            0.9584609520586256,
+            0.9584609520586256
+          ],
+          "boiler_energy_j": [
+            4156398152.16864,
+            5207305639.506736,
+            3542384788.780092
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9816876051516975,
+            0.9114952798634094,
+            0.8353310857500119
+          ],
+          "boiler_energy_j": [
+            4300342574.502086,
+            5011691977.558033,
+            3086181822.991155
+          ],
+          "header_mass_kg": 5604.941124613493,
+          "pressure_bar_abs": 10.630178368757093
+        },
+        "initial_stored_energy_mj": 26996.82848859459,
+        "final_stored_energy_mj": 27376.92423217955,
+        "stored_energy_change_mj": 380.09574358495956
+      },
+      "comparison": {
+        "fuel_saving_pct": 4.14740749973096,
+        "tracking_improvement_pct": -34.79014588540015,
+        "steam_difference_t": -4.774934265199917,
+        "delivered_difference_t": -3.9929866937147835,
+        "not_real_plant_savings": true
+      }
+    },
+    {
+      "configuration": {
+        "scenario": "surge",
+        "strategy": "balanced",
+        "demand_scale": 1.4,
+        "seed": 42,
+        "horizon": 120,
+        "predictor": "linear",
+        "selected_loads": null,
+        "selection_context": null
+      },
+      "actual_predictor": {
+        "requested": "linear",
+        "actual": "linear",
+        "fallback": false,
+        "fallback_reason": null,
+        "artifact_sha256": "261a60c5690650a0d6d1c2196f6458e5b853883b47d9a71f2c3b0794c46d7667",
+        "report_sha256": "7d2f186373a787cd397af68c866b96b8cdb6c246a9a7e20dc79380ec9ebd76fc",
+        "data_kind": "synthetic_same_process",
+        "ann_in_control": false,
+        "runtime_fallback_steps": 0,
+        "runtime_guard_steps": 0
+      },
+      "mpc": {
+        "fuel_kg": 6620.459157298874,
+        "steam_t": 123.52111960733912,
+        "delivered_t": 123.3619559708933,
+        "demand_t": 134.6945198629888,
+        "unserved_t": 11.33256389209551,
+        "tracking_mae": 5.666281946047756,
+        "tracking_rmse": 8.682501631564998,
+        "production_tracking_mae": 6.376910505026804,
+        "pressure_min": 7.265209438032342,
+        "pressure_max": 10.313209072312981,
+        "constraint_violations": 47,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 48,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 3.241933882236481e-12,
+        "header_heat_exchange_mj": -36.223849085067926,
+        "mean_efficiency": 0.8949561975074469,
+        "computation_ms": 1363.6177000007592,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "linear",
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.5026730691431258,
+        "max_control_step": 0.08218073292144468,
+        "initial_state": {
+          "loads": [
+            0.9584609520586256,
+            0.9584609520586256,
+            0.9584609520586256
+          ],
+          "boiler_energy_j": [
+            4156398152.16864,
+            5207305639.506736,
+            3542384788.780092
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.999999999999993,
+            0.8864158593985639,
+            0.9591137853312084
+          ],
+          "boiler_energy_j": [
+            4368883199.999214,
+            4778797387.3546095,
+            3547149484.5198326
+          ],
+          "header_mass_kg": 5431.832570286899,
+          "pressure_bar_abs": 10.301865409042234
+        },
+        "initial_stored_energy_mj": 26996.82848859459,
+        "final_stored_energy_mj": 27210.920676620597,
+        "stored_energy_change_mj": 214.09218802600662
+      },
+      "pi": {
+        "fuel_kg": 6612.472246699007,
+        "steam_t": 123.54944238449629,
+        "delivered_t": 123.21717019372387,
+        "demand_t": 134.6945198629888,
+        "unserved_t": 11.477349669264928,
+        "tracking_mae": 5.738674834632468,
+        "tracking_rmse": 8.73752545078208,
+        "production_tracking_mae": 6.468603220484209,
+        "pressure_min": 7.265574101099006,
+        "pressure_max": 10.816527817181317,
+        "constraint_violations": 48,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 48,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.8014183044433592e-12,
+        "header_heat_exchange_mj": -75.62140425085092,
+        "mean_efficiency": 0.8953708138023801,
+        "computation_ms": 88.70389999356121,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.5259700595275086,
+        "max_control_step": 0.0952772417441673,
+        "initial_state": {
+          "loads": [
+            0.9584609520586256,
+            0.9584609520586256,
+            0.9584609520586256
+          ],
+          "boiler_energy_j": [
+            4156398152.16864,
+            5207305639.506736,
+            3542384788.780092
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9816876051516975,
+            0.9114952798634094,
+            0.8353310857500119
+          ],
+          "boiler_energy_j": [
+            4300342574.502086,
+            5011691977.558033,
+            3086181822.991155
+          ],
+          "header_mass_kg": 5604.941124613493,
+          "pressure_bar_abs": 10.630178368757093
+        },
+        "initial_stored_energy_mj": 26996.82848859459,
+        "final_stored_energy_mj": 27376.92423217955,
+        "stored_energy_change_mj": 380.09574358495956
+      },
+      "comparison": {
+        "fuel_saving_pct": -0.12078554437569,
+        "tracking_improvement_pct": 1.2614913838265518,
+        "steam_difference_t": -0.028322777157171686,
+        "delivered_difference_t": 0.14478577716943164,
+        "not_real_plant_savings": true
+      }
+    },
+    {
+      "configuration": {
+        "scenario": "surge",
+        "strategy": "balanced",
+        "demand_scale": 1.4,
+        "seed": 42,
+        "horizon": 120,
+        "predictor": "ann",
+        "selected_loads": null,
+        "selection_context": null
+      },
+      "actual_predictor": {
+        "requested": "ann",
+        "actual": "ann",
+        "fallback": false,
+        "fallback_reason": null,
+        "artifact_sha256": "261a60c5690650a0d6d1c2196f6458e5b853883b47d9a71f2c3b0794c46d7667",
+        "report_sha256": "7d2f186373a787cd397af68c866b96b8cdb6c246a9a7e20dc79380ec9ebd76fc",
+        "data_kind": "synthetic_same_process",
+        "ann_in_control": true,
+        "runtime_fallback_steps": 0,
+        "runtime_guard_steps": 0
+      },
+      "mpc": {
+        "fuel_kg": 6520.74004390242,
+        "steam_t": 121.75620598946415,
+        "delivered_t": 121.82492578534787,
+        "demand_t": 134.6945198629888,
+        "unserved_t": 12.869594077640905,
+        "tracking_mae": 6.434797038820454,
+        "tracking_rmse": 9.181928184334849,
+        "production_tracking_mae": 6.52194811511596,
+        "pressure_min": 7.15428043226657,
+        "pressure_max": 10.001427717254252,
+        "constraint_violations": 49,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 48,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.86102294921875e-12,
+        "header_heat_exchange_mj": 15.639850727442152,
+        "mean_efficiency": 0.895214797520087,
+        "computation_ms": 1561.6704000130994,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": "ann",
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.9166988835323348,
+        "max_control_step": 0.14,
+        "initial_state": {
+          "loads": [
+            0.9584609520586256,
+            0.9584609520586256,
+            0.9584609520586256
+          ],
+          "boiler_energy_j": [
+            4156398152.16864,
+            5207305639.506736,
+            3542384788.780092
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9999999999999849,
+            0.8330385702898011,
+            0.9999999999999799
+          ],
+          "boiler_energy_j": [
+            4368883199.986729,
+            4464881750.597965,
+            3723479999.963967
+          ],
+          "header_mass_kg": 5203.94913795733,
+          "pressure_bar_abs": 9.869667910604647
+        },
+        "initial_stored_energy_mj": 26996.82848859459,
+        "final_stored_energy_mj": 26464.33730135236,
+        "stored_energy_change_mj": -532.4911872422308
+      },
+      "pi": {
+        "fuel_kg": 6612.472246699007,
+        "steam_t": 123.54944238449629,
+        "delivered_t": 123.21717019372387,
+        "demand_t": 134.6945198629888,
+        "unserved_t": 11.477349669264928,
+        "tracking_mae": 5.738674834632468,
+        "tracking_rmse": 8.73752545078208,
+        "production_tracking_mae": 6.468603220484209,
+        "pressure_min": 7.265574101099006,
+        "pressure_max": 10.816527817181317,
+        "constraint_violations": 48,
+        "model_invalid_steps": 0,
+        "capacity_shortfall_steps": 48,
+        "vented_kg": 0.0,
+        "mass_balance_max_abs_kg": 9.094947017729282e-13,
+        "energy_balance_max_abs_mj": 2.8014183044433592e-12,
+        "header_heat_exchange_mj": -75.62140425085092,
+        "mean_efficiency": 0.8953708138023801,
+        "computation_ms": 77.78979999420699,
+        "solver_fallbacks": 0,
+        "predictor_fallback_steps": 0,
+        "predictor_guard_steps": 0,
+        "actual_predictor": null,
+        "artifact_load_fallback": false,
+        "control_total_variation": 0.5259700595275086,
+        "max_control_step": 0.0952772417441673,
+        "initial_state": {
+          "loads": [
+            0.9584609520586256,
+            0.9584609520586256,
+            0.9584609520586256
+          ],
+          "boiler_energy_j": [
+            4156398152.16864,
+            5207305639.506736,
+            3542384788.780092
+          ],
+          "header_mass_kg": 5272.668933841077,
+          "pressure_bar_abs": 10.0
+        },
+        "final_state": {
+          "loads": [
+            0.9816876051516975,
+            0.9114952798634094,
+            0.8353310857500119
+          ],
+          "boiler_energy_j": [
+            4300342574.502086,
+            5011691977.558033,
+            3086181822.991155
+          ],
+          "header_mass_kg": 5604.941124613493,
+          "pressure_bar_abs": 10.630178368757093
+        },
+        "initial_stored_energy_mj": 26996.82848859459,
+        "final_stored_energy_mj": 27376.92423217955,
+        "stored_energy_change_mj": 380.09574358495956
+      },
+      "comparison": {
+        "fuel_saving_pct": 1.387260307101934,
+        "tracking_improvement_pct": -12.130365010175193,
+        "steam_difference_t": -1.7932363950321388,
+        "delivered_difference_t": -1.3922444083760013,
+        "not_real_plant_savings": true
+      }
+    }
+  ],
+  "control_suite": {
+    "expected": 12,
+    "completed": 12,
+    "status": "complete"
+  },
+  "duration_s": 24.991568900004495
+}

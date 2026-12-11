@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "source": {
+    "key": "tupras_boiler_2013",
+    "name": "TUPRAS 炼厂蒸汽锅炉公开历史实测",
+    "nature": "public_measured",
+    "origin_url": "https://www.openml.org/search?type=data&id=41170",
+    "license": "CC0-1.0",
+    "description": "OpenML 41170：土耳其石油炼化公司 TUPRAS 一台锅炉一个月的分钟级给水与出口蒸汽测量；用于开发与历史数据验证，不是目标工厂实时接入。",
+    "metadata": {
+      "openml_id": 41170,
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "TUPRAS, Turkish Petroleum Refineries Inc.; OpenML dataset 41170 (TUPRASBoilerData).",
+      "public_historical": true,
+      "target_factory": false,
+      "sampling_interval_s": 60,
+      "sample_count": 44643,
+      "source_variable_count": 6,
+      "selected_point_count": 6,
+      "timezone": null,
+      "time_semantics": "source_local_unknown_timezone",
+      "time_start_raw": "2013-01-08T18:58:00",
+      "time_end_raw": "2013-02-08T19:00:00",
+      "raw_archive": {
+        "path": "data/raw/tupras_openml_41170/TUPRASBoilerData.arff",
+        "url": "https://openml.org/data/v1/download/19335704/TUPRASBoilerData.arff",
+        "bytes": 4840897,
+        "sha256": "76b91a1ca72045178c8e3619dd68b4296708d205dec773776e451b56792ca835",
+        "publisher_md5": "45d12399e9c40b7d7e61514c3b1fdb5b",
+        "retrieved_at_utc": "2026-10-25T16:13:55+00:00"
+      },
+      "publisher_metadata_sha256": "c340b901999557cefde133362b5f62ab699d0dddb04d3db8e4b3f979fa395be0",
+      "quality_counts": {
+        "good": 267858,
+        "missing": 0
+      },
+      "limitations": [
+        "Public historical measurements, not live target-factory telemetry",
+        "One refinery steam boiler (TUPRAS); boiler type, capacity and site details are not published",
+        "Timezone unknown: observed_at is NULL; raw_time and sample_index retain source position",
+        "Source timestamps are day/month/year; the archive is sorted by time on export",
+        "Pressure in kg/cm2 as published; gauge or absolute not stated, no conversion applied",
+        "good denotes present numeric source data, not sensor calibration or safe operating conditions",
+        "No fault or maintenance labels"
+      ],
+      "field_mapping": {
+        "feedwater_flow": {
+          "source_tag": "wf.rate.ton.h.",
+          "unit": "t/h"
+        },
+        "feedwater_temperature_c": {
+          "source_tag": "wtempreture..C.",
+          "unit": "degC"
+        },
+        "feedwater_pressure": {
+          "source_tag": "wpressure.kg.cm2.",
+          "unit": "kgf/cm2"
+        },
+        "steam_flow": {
+          "source_tag": "sf.rate.ton.h.",
+          "unit": "t/h"
+        },
+        "steam_temperature_c": {
+          "source_tag": "stempreture..C.",
+          "unit": "degC"
+        },
+        "steam_pressure": {
+          "source_tag": "spressure.kg.cm2.",
+          "unit": "kgf/cm2"
+        }
+      },
+      "plant_binding": {
+        "feedwater_flow": "FeedwaterInlet",
+        "feedwater_temperature_c": "FeedwaterInlet",
+        "feedwater_pressure": "FeedwaterInlet",
+        "steam_flow": "SteamOutlet",
+        "steam_temperature_c": "SteamOutlet",
+        "steam_pressure": "SteamOutlet"
+      }
+    }
+  },
+  "assets": [
+    {
+      "key": "tupras_boiler_01",
+      "name": "TUPRAS 公开数据锅炉",
+      "kind": "steam_boiler"
+    }
+  ],
+  "points": [
+    {
+      "key": "feedwater_flow",
+      "asset_key": "tupras_boiler_01",
+      "name": "给水流量",
+      "unit": "t/h",
+      "description": "原始字段 wf.rate.ton.h.；单位按发布者字段名（t/h），未换算。"
+    },
+    {
+      "key": "feedwater_temperature_c",
+      "asset_key": "tupras_boiler_01",
+      "name": "给水温度",
+      "unit": "degC",
+      "description": "原始字段 wtempreture..C.；单位按发布者字段名（degC），未换算。"
+    },
+    {
+      "key": "feedwater_pressure",
+      "asset_key": "tupras_boiler_01",
+      "name": "给水压力",
+      "unit": "kgf/cm2",
+      "description": "原始字段 wpressure.kg.cm2.；单位按发布者字段名（kgf/cm2），未换算。"
+    },
+    {
+      "key": "steam_flow",
+      "asset_key": "tupras_boiler_01",
+      "name": "出口蒸汽流量",
+      "unit": "t/h",
+      "description": "原始字段 sf.rate.ton.h.；单位按发布者字段名（t/h），未换算。"
+    },
+    {
+      "key": "steam_temperature_c",
+      "asset_key": "tupras_boiler_01",
+      "name": "出口蒸汽温度",
+      "unit": "degC",
+      "description": "原始字段 stempreture..C.；单位按发布者字段名（degC），未换算。"
+    },
+    {
+      "key": "steam_pressure",
+      "asset_key": "tupras_boiler_01",
+      "name": "出口蒸汽压力",
+      "unit": "kgf/cm2",
+      "description": "原始字段 spressure.kg.cm2.；单位按发布者字段名（kgf/cm2），未换算。"
+    }
+  ],
+  "observations": {
+    "path": "observations.csv",
+    "format": "csv",
+    "sha256": "7e8915a0f1c8631b7f126249c3ced7a4f7fd23f6cba0a37d484cd015af6d272e",
+    "rows": 267858,
+    "sample_index_base": 0
+  },
+  "quality_report": {
+    "path": "quality_report.json",
+    "sha256": "309e5784e5b180adcc93ca3825e573d027c7beea95af738ebd43281dce56e3f0"
+  }
+}

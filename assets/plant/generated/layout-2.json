@@ -1,0 +1,3867 @@
+{
+ "source": "frontend/src/plant-layout.ts buildPlantLayout",
+ "count": 2,
+ "units": "metres",
+ "up": "+Y (three.js)",
+ "boilers": [
+  {
+   "id": "boiler-0",
+   "kind": "boiler",
+   "index": 0,
+   "slotIndex": 0,
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotationY": 0,
+   "ports": {
+    "gas": {
+     "position": [
+      -4.42,
+      0.67,
+      2.12
+     ],
+     "system": "gas"
+    },
+    "water": {
+     "position": [
+      -2.08,
+      0.9,
+      2.1
+     ],
+     "system": "water"
+    },
+    "steam": {
+     "position": [
+      -0.9,
+      6.8,
+      0
+     ],
+     "system": "steam"
+    },
+    "flue": {
+     "position": [
+      4.15,
+      5.22,
+      -0.7
+     ],
+     "system": "flue"
+    },
+    "air": {
+     "position": [
+      -3.8,
+      0.3,
+      -1.1
+     ],
+     "system": "air"
+    },
+    "bottomBlowdown": {
+     "position": [
+      2.6,
+      0.7,
+      2.12
+     ],
+     "system": "blowdown"
+    },
+    "continuousBlowdown": {
+     "position": [
+      2.6,
+      5.58,
+      -0.7
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "boiler-1",
+   "kind": "boiler",
+   "index": 1,
+   "slotIndex": 1,
+   "position": [
+    0,
+    0,
+    9.5
+   ],
+   "rotationY": 0,
+   "ports": {
+    "gas": {
+     "position": [
+      -4.42,
+      0.67,
+      11.620000000000001
+     ],
+     "system": "gas"
+    },
+    "water": {
+     "position": [
+      -2.08,
+      0.9,
+      11.6
+     ],
+     "system": "water"
+    },
+    "steam": {
+     "position": [
+      -0.9,
+      6.8,
+      9.5
+     ],
+     "system": "steam"
+    },
+    "flue": {
+     "position": [
+      4.15,
+      5.22,
+      8.8
+     ],
+     "system": "flue"
+    },
+    "air": {
+     "position": [
+      -3.8,
+      0.3,
+      8.4
+     ],
+     "system": "air"
+    },
+    "bottomBlowdown": {
+     "position": [
+      2.6,
+      0.7,
+      11.620000000000001
+     ],
+     "system": "blowdown"
+    },
+    "continuousBlowdown": {
+     "position": [
+      2.6,
+      5.58,
+      8.8
+     ],
+     "system": "blowdown"
+    }
+   }
+  }
+ ],
+ "equipment": [
+  {
+   "id": "gas-station",
+   "kind": "equipment",
+   "assetGroup": "GasStation",
+   "system": "gas",
+   "position": [
+    -17,
+    0,
+    -6.5
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -19.4,
+      0.85,
+      -6.5
+     ],
+     "system": "gas"
+    },
+    "out": {
+     "position": [
+      -14.6,
+      0.85,
+      -6.5
+     ],
+     "system": "gas"
+    }
+   }
+  },
+  {
+   "id": "water-treatment",
+   "kind": "equipment",
+   "assetGroup": "WaterTreatment",
+   "system": "water",
+   "position": [
+    -23,
+    0,
+    3
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -24.4,
+      0.9,
+      3
+     ],
+     "system": "water"
+    },
+    "out": {
+     "position": [
+      -21.6,
+      0.9,
+      3
+     ],
+     "system": "water"
+    }
+   }
+  },
+  {
+   "id": "deaerator",
+   "kind": "equipment",
+   "assetGroup": "Deaerator",
+   "system": "water",
+   "position": [
+    -15.5,
+    0,
+    11
+   ],
+   "rotationY": 0,
+   "ports": {
+    "waterIn": {
+     "position": [
+      -14.6,
+      6.3,
+      11
+     ],
+     "system": "water"
+    },
+    "condensateIn": {
+     "position": [
+      -13.6,
+      6.3,
+      11
+     ],
+     "system": "condensate"
+    },
+    "steamIn": {
+     "position": [
+      -16.3,
+      3.7,
+      10.1
+     ],
+     "system": "steam"
+    },
+    "out": {
+     "position": [
+      -14.5,
+      2.9,
+      11.3
+     ],
+     "system": "water"
+    },
+    "vent": {
+     "position": [
+      -14.1,
+      7.7,
+      11
+     ],
+     "system": "steam"
+    }
+   }
+  },
+  {
+   "id": "feedwater-pumps",
+   "kind": "equipment",
+   "assetGroup": "FeedwaterPumps",
+   "system": "water",
+   "position": [
+    -10.5,
+    0,
+    6
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -12.2,
+      0.6,
+      6
+     ],
+     "system": "water"
+    },
+    "out": {
+     "position": [
+      -8.8,
+      0.6,
+      6
+     ],
+     "system": "water"
+    }
+   }
+  },
+  {
+   "id": "condensate-receiver",
+   "kind": "equipment",
+   "assetGroup": "CondensateReceiver",
+   "system": "condensate",
+   "position": [
+    -23,
+    0,
+    18
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -24.4,
+      1.9,
+      18
+     ],
+     "system": "condensate"
+    },
+    "out": {
+     "position": [
+      -19.6,
+      0.5,
+      18
+     ],
+     "system": "condensate"
+    }
+   }
+  },
+  {
+   "id": "process-consumer",
+   "kind": "equipment",
+   "assetGroup": "ProcessConsumer",
+   "system": "steam",
+   "position": [
+    -13,
+    0,
+    26
+   ],
+   "rotationY": 0,
+   "ports": {
+    "steamIn": {
+     "position": [
+      -14.8,
+      2.6,
+      26
+     ],
+     "system": "steam"
+    },
+    "condensateOut": {
+     "position": [
+      -14.8,
+      0.7,
+      27
+     ],
+     "system": "condensate"
+    }
+   }
+  },
+  {
+   "id": "blowdown-flash",
+   "kind": "equipment",
+   "assetGroup": "BlowdownFlash",
+   "system": "blowdown",
+   "position": [
+    -23,
+    0,
+    29
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -23.85,
+      1.5,
+      29
+     ],
+     "system": "blowdown"
+    },
+    "out": {
+     "position": [
+      -23,
+      0.3,
+      29.8
+     ],
+     "system": "blowdown"
+    },
+    "vent": {
+     "position": [
+      -23,
+      3.5,
+      29
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "blowdown-cooler",
+   "kind": "equipment",
+   "assetGroup": "BlowdownCooler",
+   "system": "blowdown",
+   "position": [
+    -17.5,
+    0,
+    32
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -18.9,
+      1.4,
+      32
+     ],
+     "system": "blowdown"
+    },
+    "cold": {
+     "position": [
+      -17.5,
+      1.8,
+      31.3
+     ],
+     "system": "water"
+    },
+    "out": {
+     "position": [
+      -16.1,
+      0.4,
+      32
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "chimney",
+   "kind": "equipment",
+   "assetGroup": "Chimney",
+   "system": "flue",
+   "position": [
+    -11.5,
+    0,
+    -12
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -10.7,
+      1.2,
+      -12
+     ],
+     "system": "flue"
+    },
+    "out": {
+     "position": [
+      -11.5,
+      15,
+      -12
+     ],
+     "system": "flue"
+    }
+   }
+  },
+  {
+   "id": "economizer-0",
+   "kind": "equipment",
+   "assetGroup": "Economizer",
+   "system": "flue",
+   "position": [
+    6.4,
+    0,
+    -0.7
+   ],
+   "rotationY": 0,
+   "ports": {
+    "flueIn": {
+     "position": [
+      5.550000000000001,
+      4,
+      -0.7
+     ],
+     "system": "flue"
+    },
+    "flueOut": {
+     "position": [
+      7.25,
+      1,
+      -0.7
+     ],
+     "system": "flue"
+    },
+    "waterIn": {
+     "position": [
+      6.4,
+      0.55,
+      -1.65
+     ],
+     "system": "water"
+    },
+    "waterOut": {
+     "position": [
+      6.4,
+      4.4,
+      -1.65
+     ],
+     "system": "water"
+    }
+   },
+   "boilerIndex": 0,
+   "slotIndex": 0
+  },
+  {
+   "id": "forced-fan-0",
+   "kind": "equipment",
+   "assetGroup": "ForcedFan",
+   "system": "air",
+   "position": [
+    -6.6,
+    0,
+    -1.1
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -6.6,
+      0.9,
+      -1.8
+     ],
+     "system": "air"
+    },
+    "out": {
+     "position": [
+      -5.949999999999999,
+      0.5,
+      -1.1
+     ],
+     "system": "air"
+    }
+   },
+   "boilerIndex": 0,
+   "slotIndex": 0
+  },
+  {
+   "id": "induced-fan-0",
+   "kind": "equipment",
+   "assetGroup": "InducedFan",
+   "system": "flue",
+   "position": [
+    8.4,
+    0,
+    -0.7
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      7.75,
+      1,
+      -0.7
+     ],
+     "system": "flue"
+    },
+    "out": {
+     "position": [
+      9.05,
+      0.8,
+      -0.7
+     ],
+     "system": "flue"
+    }
+   },
+   "boilerIndex": 0,
+   "slotIndex": 0
+  },
+  {
+   "id": "economizer-1",
+   "kind": "equipment",
+   "assetGroup": "Economizer",
+   "system": "flue",
+   "position": [
+    6.4,
+    0,
+    8.8
+   ],
+   "rotationY": 0,
+   "ports": {
+    "flueIn": {
+     "position": [
+      5.550000000000001,
+      4,
+      8.8
+     ],
+     "system": "flue"
+    },
+    "flueOut": {
+     "position": [
+      7.25,
+      1,
+      8.8
+     ],
+     "system": "flue"
+    },
+    "waterIn": {
+     "position": [
+      6.4,
+      0.55,
+      7.8500000000000005
+     ],
+     "system": "water"
+    },
+    "waterOut": {
+     "position": [
+      6.4,
+      4.4,
+      7.8500000000000005
+     ],
+     "system": "water"
+    }
+   },
+   "boilerIndex": 1,
+   "slotIndex": 1
+  },
+  {
+   "id": "forced-fan-1",
+   "kind": "equipment",
+   "assetGroup": "ForcedFan",
+   "system": "air",
+   "position": [
+    -6.6,
+    0,
+    8.4
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -6.6,
+      0.9,
+      7.7
+     ],
+     "system": "air"
+    },
+    "out": {
+     "position": [
+      -5.949999999999999,
+      0.5,
+      8.4
+     ],
+     "system": "air"
+    }
+   },
+   "boilerIndex": 1,
+   "slotIndex": 1
+  },
+  {
+   "id": "induced-fan-1",
+   "kind": "equipment",
+   "assetGroup": "InducedFan",
+   "system": "flue",
+   "position": [
+    8.4,
+    0,
+    8.8
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      7.75,
+      1,
+      8.8
+     ],
+     "system": "flue"
+    },
+    "out": {
+     "position": [
+      9.05,
+      0.8,
+      8.8
+     ],
+     "system": "flue"
+    }
+   },
+   "boilerIndex": 1,
+   "slotIndex": 1
+  }
+ ],
+ "nodes": [
+  {
+   "id": "gas-station",
+   "kind": "equipment",
+   "assetGroup": "GasStation",
+   "system": "gas",
+   "position": [
+    -17,
+    0,
+    -6.5
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -19.4,
+      0.85,
+      -6.5
+     ],
+     "system": "gas"
+    },
+    "out": {
+     "position": [
+      -14.6,
+      0.85,
+      -6.5
+     ],
+     "system": "gas"
+    }
+   }
+  },
+  {
+   "id": "water-treatment",
+   "kind": "equipment",
+   "assetGroup": "WaterTreatment",
+   "system": "water",
+   "position": [
+    -23,
+    0,
+    3
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -24.4,
+      0.9,
+      3
+     ],
+     "system": "water"
+    },
+    "out": {
+     "position": [
+      -21.6,
+      0.9,
+      3
+     ],
+     "system": "water"
+    }
+   }
+  },
+  {
+   "id": "deaerator",
+   "kind": "equipment",
+   "assetGroup": "Deaerator",
+   "system": "water",
+   "position": [
+    -15.5,
+    0,
+    11
+   ],
+   "rotationY": 0,
+   "ports": {
+    "waterIn": {
+     "position": [
+      -14.6,
+      6.3,
+      11
+     ],
+     "system": "water"
+    },
+    "condensateIn": {
+     "position": [
+      -13.6,
+      6.3,
+      11
+     ],
+     "system": "condensate"
+    },
+    "steamIn": {
+     "position": [
+      -16.3,
+      3.7,
+      10.1
+     ],
+     "system": "steam"
+    },
+    "out": {
+     "position": [
+      -14.5,
+      2.9,
+      11.3
+     ],
+     "system": "water"
+    },
+    "vent": {
+     "position": [
+      -14.1,
+      7.7,
+      11
+     ],
+     "system": "steam"
+    }
+   }
+  },
+  {
+   "id": "feedwater-pumps",
+   "kind": "equipment",
+   "assetGroup": "FeedwaterPumps",
+   "system": "water",
+   "position": [
+    -10.5,
+    0,
+    6
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -12.2,
+      0.6,
+      6
+     ],
+     "system": "water"
+    },
+    "out": {
+     "position": [
+      -8.8,
+      0.6,
+      6
+     ],
+     "system": "water"
+    }
+   }
+  },
+  {
+   "id": "condensate-receiver",
+   "kind": "equipment",
+   "assetGroup": "CondensateReceiver",
+   "system": "condensate",
+   "position": [
+    -23,
+    0,
+    18
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -24.4,
+      1.9,
+      18
+     ],
+     "system": "condensate"
+    },
+    "out": {
+     "position": [
+      -19.6,
+      0.5,
+      18
+     ],
+     "system": "condensate"
+    }
+   }
+  },
+  {
+   "id": "process-consumer",
+   "kind": "equipment",
+   "assetGroup": "ProcessConsumer",
+   "system": "steam",
+   "position": [
+    -13,
+    0,
+    26
+   ],
+   "rotationY": 0,
+   "ports": {
+    "steamIn": {
+     "position": [
+      -14.8,
+      2.6,
+      26
+     ],
+     "system": "steam"
+    },
+    "condensateOut": {
+     "position": [
+      -14.8,
+      0.7,
+      27
+     ],
+     "system": "condensate"
+    }
+   }
+  },
+  {
+   "id": "blowdown-flash",
+   "kind": "equipment",
+   "assetGroup": "BlowdownFlash",
+   "system": "blowdown",
+   "position": [
+    -23,
+    0,
+    29
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -23.85,
+      1.5,
+      29
+     ],
+     "system": "blowdown"
+    },
+    "out": {
+     "position": [
+      -23,
+      0.3,
+      29.8
+     ],
+     "system": "blowdown"
+    },
+    "vent": {
+     "position": [
+      -23,
+      3.5,
+      29
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "blowdown-cooler",
+   "kind": "equipment",
+   "assetGroup": "BlowdownCooler",
+   "system": "blowdown",
+   "position": [
+    -17.5,
+    0,
+    32
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -18.9,
+      1.4,
+      32
+     ],
+     "system": "blowdown"
+    },
+    "cold": {
+     "position": [
+      -17.5,
+      1.8,
+      31.3
+     ],
+     "system": "water"
+    },
+    "out": {
+     "position": [
+      -16.1,
+      0.4,
+      32
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "chimney",
+   "kind": "equipment",
+   "assetGroup": "Chimney",
+   "system": "flue",
+   "position": [
+    -11.5,
+    0,
+    -12
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -10.7,
+      1.2,
+      -12
+     ],
+     "system": "flue"
+    },
+    "out": {
+     "position": [
+      -11.5,
+      15,
+      -12
+     ],
+     "system": "flue"
+    }
+   }
+  },
+  {
+   "id": "boiler-0",
+   "kind": "boiler",
+   "index": 0,
+   "slotIndex": 0,
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotationY": 0,
+   "ports": {
+    "gas": {
+     "position": [
+      -4.42,
+      0.67,
+      2.12
+     ],
+     "system": "gas"
+    },
+    "water": {
+     "position": [
+      -2.08,
+      0.9,
+      2.1
+     ],
+     "system": "water"
+    },
+    "steam": {
+     "position": [
+      -0.9,
+      6.8,
+      0
+     ],
+     "system": "steam"
+    },
+    "flue": {
+     "position": [
+      4.15,
+      5.22,
+      -0.7
+     ],
+     "system": "flue"
+    },
+    "air": {
+     "position": [
+      -3.8,
+      0.3,
+      -1.1
+     ],
+     "system": "air"
+    },
+    "bottomBlowdown": {
+     "position": [
+      2.6,
+      0.7,
+      2.12
+     ],
+     "system": "blowdown"
+    },
+    "continuousBlowdown": {
+     "position": [
+      2.6,
+      5.58,
+      -0.7
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "economizer-0",
+   "kind": "equipment",
+   "assetGroup": "Economizer",
+   "system": "flue",
+   "position": [
+    6.4,
+    0,
+    -0.7
+   ],
+   "rotationY": 0,
+   "ports": {
+    "flueIn": {
+     "position": [
+      5.550000000000001,
+      4,
+      -0.7
+     ],
+     "system": "flue"
+    },
+    "flueOut": {
+     "position": [
+      7.25,
+      1,
+      -0.7
+     ],
+     "system": "flue"
+    },
+    "waterIn": {
+     "position": [
+      6.4,
+      0.55,
+      -1.65
+     ],
+     "system": "water"
+    },
+    "waterOut": {
+     "position": [
+      6.4,
+      4.4,
+      -1.65
+     ],
+     "system": "water"
+    }
+   },
+   "boilerIndex": 0,
+   "slotIndex": 0
+  },
+  {
+   "id": "forced-fan-0",
+   "kind": "equipment",
+   "assetGroup": "ForcedFan",
+   "system": "air",
+   "position": [
+    -6.6,
+    0,
+    -1.1
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -6.6,
+      0.9,
+      -1.8
+     ],
+     "system": "air"
+    },
+    "out": {
+     "position": [
+      -5.949999999999999,
+      0.5,
+      -1.1
+     ],
+     "system": "air"
+    }
+   },
+   "boilerIndex": 0,
+   "slotIndex": 0
+  },
+  {
+   "id": "induced-fan-0",
+   "kind": "equipment",
+   "assetGroup": "InducedFan",
+   "system": "flue",
+   "position": [
+    8.4,
+    0,
+    -0.7
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      7.75,
+      1,
+      -0.7
+     ],
+     "system": "flue"
+    },
+    "out": {
+     "position": [
+      9.05,
+      0.8,
+      -0.7
+     ],
+     "system": "flue"
+    }
+   },
+   "boilerIndex": 0,
+   "slotIndex": 0
+  },
+  {
+   "id": "boiler-1",
+   "kind": "boiler",
+   "index": 1,
+   "slotIndex": 1,
+   "position": [
+    0,
+    0,
+    9.5
+   ],
+   "rotationY": 0,
+   "ports": {
+    "gas": {
+     "position": [
+      -4.42,
+      0.67,
+      11.620000000000001
+     ],
+     "system": "gas"
+    },
+    "water": {
+     "position": [
+      -2.08,
+      0.9,
+      11.6
+     ],
+     "system": "water"
+    },
+    "steam": {
+     "position": [
+      -0.9,
+      6.8,
+      9.5
+     ],
+     "system": "steam"
+    },
+    "flue": {
+     "position": [
+      4.15,
+      5.22,
+      8.8
+     ],
+     "system": "flue"
+    },
+    "air": {
+     "position": [
+      -3.8,
+      0.3,
+      8.4
+     ],
+     "system": "air"
+    },
+    "bottomBlowdown": {
+     "position": [
+      2.6,
+      0.7,
+      11.620000000000001
+     ],
+     "system": "blowdown"
+    },
+    "continuousBlowdown": {
+     "position": [
+      2.6,
+      5.58,
+      8.8
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "economizer-1",
+   "kind": "equipment",
+   "assetGroup": "Economizer",
+   "system": "flue",
+   "position": [
+    6.4,
+    0,
+    8.8
+   ],
+   "rotationY": 0,
+   "ports": {
+    "flueIn": {
+     "position": [
+      5.550000000000001,
+      4,
+      8.8
+     ],
+     "system": "flue"
+    },
+    "flueOut": {
+     "position": [
+      7.25,
+      1,
+      8.8
+     ],
+     "system": "flue"
+    },
+    "waterIn": {
+     "position": [
+      6.4,
+      0.55,
+      7.8500000000000005
+     ],
+     "system": "water"
+    },
+    "waterOut": {
+     "position": [
+      6.4,
+      4.4,
+      7.8500000000000005
+     ],
+     "system": "water"
+    }
+   },
+   "boilerIndex": 1,
+   "slotIndex": 1
+  },
+  {
+   "id": "forced-fan-1",
+   "kind": "equipment",
+   "assetGroup": "ForcedFan",
+   "system": "air",
+   "position": [
+    -6.6,
+    0,
+    8.4
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      -6.6,
+      0.9,
+      7.7
+     ],
+     "system": "air"
+    },
+    "out": {
+     "position": [
+      -5.949999999999999,
+      0.5,
+      8.4
+     ],
+     "system": "air"
+    }
+   },
+   "boilerIndex": 1,
+   "slotIndex": 1
+  },
+  {
+   "id": "induced-fan-1",
+   "kind": "equipment",
+   "assetGroup": "InducedFan",
+   "system": "flue",
+   "position": [
+    8.4,
+    0,
+    8.8
+   ],
+   "rotationY": 0,
+   "ports": {
+    "in": {
+     "position": [
+      7.75,
+      1,
+      8.8
+     ],
+     "system": "flue"
+    },
+    "out": {
+     "position": [
+      9.05,
+      0.8,
+      8.8
+     ],
+     "system": "flue"
+    }
+   },
+   "boilerIndex": 1,
+   "slotIndex": 1
+  },
+  {
+   "id": "gas-row-0-head",
+   "kind": "junction",
+   "system": "gas",
+   "position": [
+    -8,
+    0.85,
+    -4.5
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -8,
+      0.85,
+      -4.5
+     ],
+     "system": "gas"
+    }
+   }
+  },
+  {
+   "id": "gas-branch-0",
+   "kind": "junction",
+   "system": "gas",
+   "position": [
+    -8,
+    0.85,
+    2.12
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -8,
+      0.85,
+      2.12
+     ],
+     "system": "gas"
+    }
+   }
+  },
+  {
+   "id": "gas-branch-1",
+   "kind": "junction",
+   "system": "gas",
+   "position": [
+    -8,
+    0.85,
+    11.620000000000001
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -8,
+      0.85,
+      11.620000000000001
+     ],
+     "system": "gas"
+    }
+   }
+  },
+  {
+   "id": "water-row-0-head",
+   "kind": "junction",
+   "system": "water",
+   "position": [
+    -7.1,
+    2.15,
+    -5.1
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -7.1,
+      2.15,
+      -5.1
+     ],
+     "system": "water"
+    }
+   }
+  },
+  {
+   "id": "water-branch-0",
+   "kind": "junction",
+   "system": "water",
+   "position": [
+    -7.1,
+    2.15,
+    3.35
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -7.1,
+      2.15,
+      3.35
+     ],
+     "system": "water"
+    }
+   }
+  },
+  {
+   "id": "water-branch-1",
+   "kind": "junction",
+   "system": "water",
+   "position": [
+    -7.1,
+    2.15,
+    12.85
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -7.1,
+      2.15,
+      12.85
+     ],
+     "system": "water"
+    }
+   }
+  },
+  {
+   "id": "steam-row-0-head",
+   "kind": "junction",
+   "system": "steam",
+   "position": [
+    -1.5,
+    8.2,
+    -6
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -1.5,
+      8.2,
+      -6
+     ],
+     "system": "steam"
+    }
+   }
+  },
+  {
+   "id": "steam-branch-0",
+   "kind": "junction",
+   "system": "steam",
+   "position": [
+    -1.5,
+    8.2,
+    0
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -1.5,
+      8.2,
+      0
+     ],
+     "system": "steam"
+    }
+   }
+  },
+  {
+   "id": "steam-branch-1",
+   "kind": "junction",
+   "system": "steam",
+   "position": [
+    -1.5,
+    8.2,
+    9.5
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -1.5,
+      8.2,
+      9.5
+     ],
+     "system": "steam"
+    }
+   }
+  },
+  {
+   "id": "flue-row-0-head",
+   "kind": "junction",
+   "system": "flue",
+   "position": [
+    10,
+    4.8,
+    -10
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      10,
+      4.8,
+      -10
+     ],
+     "system": "flue"
+    }
+   }
+  },
+  {
+   "id": "flue-branch-0",
+   "kind": "junction",
+   "system": "flue",
+   "position": [
+    10,
+    4.8,
+    -0.7
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      10,
+      4.8,
+      -0.7
+     ],
+     "system": "flue"
+    }
+   }
+  },
+  {
+   "id": "flue-branch-1",
+   "kind": "junction",
+   "system": "flue",
+   "position": [
+    10,
+    4.8,
+    8.8
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      10,
+      4.8,
+      8.8
+     ],
+     "system": "flue"
+    }
+   }
+  },
+  {
+   "id": "bottom-blowdown-row-0-head",
+   "kind": "junction",
+   "system": "blowdown",
+   "position": [
+    4.8,
+    0.25,
+    -7.7
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      4.8,
+      0.25,
+      -7.7
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "bottom-blowdown-branch-0",
+   "kind": "junction",
+   "system": "blowdown",
+   "position": [
+    4.8,
+    0.25,
+    3.8
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      4.8,
+      0.25,
+      3.8
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "bottom-blowdown-branch-1",
+   "kind": "junction",
+   "system": "blowdown",
+   "position": [
+    4.8,
+    0.25,
+    13.3
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      4.8,
+      0.25,
+      13.3
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "continuous-blowdown-row-0-head",
+   "kind": "junction",
+   "system": "blowdown",
+   "position": [
+    5.1,
+    0.5,
+    -7
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      5.1,
+      0.5,
+      -7
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "continuous-blowdown-branch-0",
+   "kind": "junction",
+   "system": "blowdown",
+   "position": [
+    5.1,
+    0.5,
+    3.65
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      5.1,
+      0.5,
+      3.65
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "continuous-blowdown-branch-1",
+   "kind": "junction",
+   "system": "blowdown",
+   "position": [
+    5.1,
+    0.5,
+    13.15
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      5.1,
+      0.5,
+      13.15
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "air-inlet-0",
+   "kind": "boundary",
+   "system": "air",
+   "position": [
+    -6.6,
+    0.9,
+    -2.6
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -6.6,
+      0.9,
+      -2.6
+     ],
+     "system": "air"
+    }
+   }
+  },
+  {
+   "id": "air-inlet-1",
+   "kind": "boundary",
+   "system": "air",
+   "position": [
+    -6.6,
+    0.9,
+    6.9
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -6.6,
+      0.9,
+      6.9
+     ],
+     "system": "air"
+    }
+   }
+  },
+  {
+   "id": "gas-supply",
+   "kind": "boundary",
+   "system": "gas",
+   "position": [
+    -22.4,
+    0.85,
+    -6.5
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -22.4,
+      0.85,
+      -6.5
+     ],
+     "system": "gas"
+    }
+   }
+  },
+  {
+   "id": "raw-water-split",
+   "kind": "junction",
+   "system": "water",
+   "position": [
+    -27,
+    0.9,
+    3
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -27,
+      0.9,
+      3
+     ],
+     "system": "water"
+    }
+   }
+  },
+  {
+   "id": "water-supply",
+   "kind": "boundary",
+   "system": "water",
+   "position": [
+    -29,
+    0.9,
+    3
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -29,
+      0.9,
+      3
+     ],
+     "system": "water"
+    }
+   }
+  },
+  {
+   "id": "steam-utility-branch",
+   "kind": "junction",
+   "system": "steam",
+   "position": [
+    -10,
+    8.2,
+    9.4
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -10,
+      8.2,
+      9.4
+     ],
+     "system": "steam"
+    }
+   }
+  },
+  {
+   "id": "deaerator-vent-outlet",
+   "kind": "boundary",
+   "system": "steam",
+   "position": [
+    -14.1,
+    10.1,
+    11
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -14.1,
+      10.1,
+      11
+     ],
+     "system": "steam"
+    }
+   }
+  },
+  {
+   "id": "flue-atmosphere",
+   "kind": "boundary",
+   "system": "flue",
+   "position": [
+    -11.5,
+    16,
+    -12
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -11.5,
+      16,
+      -12
+     ],
+     "system": "flue"
+    }
+   }
+  },
+  {
+   "id": "blowdown-cooler-inlet",
+   "kind": "junction",
+   "system": "blowdown",
+   "position": [
+    -19.6,
+    1.4,
+    32
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -19.6,
+      1.4,
+      32
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "blowdown-vent-outlet",
+   "kind": "boundary",
+   "system": "blowdown",
+   "position": [
+    -23,
+    5.5,
+    29
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -23,
+      5.5,
+      29
+     ],
+     "system": "blowdown"
+    }
+   }
+  },
+  {
+   "id": "effluent-outlet",
+   "kind": "boundary",
+   "system": "blowdown",
+   "position": [
+    -14,
+    0.4,
+    35
+   ],
+   "ports": {
+    "flow": {
+     "position": [
+      -14,
+      0.4,
+      35
+     ],
+     "system": "blowdown"
+    }
+   }
+  }
+ ],
+ "pipes": [
+  {
+   "id": "gas-row-0-segment-0",
+   "system": "gas",
+   "from": {
+    "nodeId": "gas-row-0-head",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "gas-branch-0",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -8,
+     0.85,
+     -4.5
+    ],
+    [
+     -8,
+     0.85,
+     2.12
+    ]
+   ],
+   "radius": 0.085,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "gas-row-0-segment-1",
+   "system": "gas",
+   "from": {
+    "nodeId": "gas-branch-0",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "gas-branch-1",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -8,
+     0.85,
+     2.12
+    ],
+    [
+     -8,
+     0.85,
+     11.620000000000001
+    ]
+   ],
+   "radius": 0.085,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "water-row-0-segment-0",
+   "system": "water",
+   "from": {
+    "nodeId": "water-row-0-head",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "water-branch-0",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -7.1,
+     2.15,
+     -5.1
+    ],
+    [
+     -7.1,
+     2.15,
+     3.35
+    ]
+   ],
+   "radius": 0.075,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "water-row-0-segment-1",
+   "system": "water",
+   "from": {
+    "nodeId": "water-branch-0",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "water-branch-1",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -7.1,
+     2.15,
+     3.35
+    ],
+    [
+     -7.1,
+     2.15,
+     12.85
+    ]
+   ],
+   "radius": 0.075,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "steam-row-0-segment-0",
+   "system": "steam",
+   "from": {
+    "nodeId": "steam-branch-0",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "steam-row-0-head",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -1.5,
+     8.2,
+     0
+    ],
+    [
+     -1.5,
+     8.2,
+     -6
+    ]
+   ],
+   "radius": 0.14,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "steam-row-0-segment-1",
+   "system": "steam",
+   "from": {
+    "nodeId": "steam-branch-1",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "steam-branch-0",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -1.5,
+     8.2,
+     9.5
+    ],
+    [
+     -1.5,
+     8.2,
+     0
+    ]
+   ],
+   "radius": 0.14,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "flue-row-0-segment-0",
+   "system": "flue",
+   "from": {
+    "nodeId": "flue-branch-0",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "flue-row-0-head",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     10,
+     4.8,
+     -0.7
+    ],
+    [
+     10,
+     4.8,
+     -10
+    ]
+   ],
+   "radius": 0.32,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "flue-row-0-segment-1",
+   "system": "flue",
+   "from": {
+    "nodeId": "flue-branch-1",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "flue-branch-0",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     10,
+     4.8,
+     8.8
+    ],
+    [
+     10,
+     4.8,
+     -0.7
+    ]
+   ],
+   "radius": 0.32,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "bottom-blowdown-row-0-segment-0",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "bottom-blowdown-branch-0",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "bottom-blowdown-row-0-head",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     4.8,
+     0.25,
+     3.8
+    ],
+    [
+     4.8,
+     0.25,
+     -7.7
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "bottom-blowdown-row-0-segment-1",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "bottom-blowdown-branch-1",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "bottom-blowdown-branch-0",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     4.8,
+     0.25,
+     13.3
+    ],
+    [
+     4.8,
+     0.25,
+     3.8
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "continuous-blowdown-row-0-segment-0",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "continuous-blowdown-branch-0",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "continuous-blowdown-row-0-head",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     5.1,
+     0.5,
+     3.65
+    ],
+    [
+     5.1,
+     0.5,
+     -7
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "continuous-blowdown-row-0-segment-1",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "continuous-blowdown-branch-1",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "continuous-blowdown-branch-0",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     5.1,
+     0.5,
+     13.15
+    ],
+    [
+     5.1,
+     0.5,
+     3.65
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "gas-to-boiler-0",
+   "system": "gas",
+   "from": {
+    "nodeId": "gas-branch-0",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "boiler-0",
+    "portId": "gas"
+   },
+   "points": [
+    [
+     -8,
+     0.85,
+     2.12
+    ],
+    [
+     -4.42,
+     0.85,
+     2.12
+    ],
+    [
+     -4.42,
+     0.67,
+     2.12
+    ]
+   ],
+   "radius": 0.085,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "feed-to-economizer-0",
+   "system": "water",
+   "from": {
+    "nodeId": "water-branch-0",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "economizer-0",
+    "portId": "waterIn"
+   },
+   "points": [
+    [
+     -7.1,
+     2.15,
+     3.35
+    ],
+    [
+     5.15,
+     2.15,
+     3.35
+    ],
+    [
+     5.15,
+     2.15,
+     -1.65
+    ],
+    [
+     6.4,
+     2.15,
+     -1.65
+    ],
+    [
+     6.4,
+     0.55,
+     -1.65
+    ]
+   ],
+   "radius": 0.075,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "economizer-to-boiler-0",
+   "system": "water",
+   "from": {
+    "nodeId": "economizer-0",
+    "portId": "waterOut"
+   },
+   "to": {
+    "nodeId": "boiler-0",
+    "portId": "water"
+   },
+   "points": [
+    [
+     6.4,
+     4.4,
+     -1.65
+    ],
+    [
+     6.4,
+     4.65,
+     -1.65
+    ],
+    [
+     6.4,
+     4.65,
+     3.35
+    ],
+    [
+     -2.08,
+     4.65,
+     3.35
+    ],
+    [
+     -2.08,
+     0.55,
+     3.35
+    ],
+    [
+     -2.08,
+     0.55,
+     2.1
+    ],
+    [
+     -2.08,
+     0.9,
+     2.1
+    ]
+   ],
+   "radius": 0.075,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "boiler-steam-branch-0",
+   "system": "steam",
+   "from": {
+    "nodeId": "boiler-0",
+    "portId": "steam"
+   },
+   "to": {
+    "nodeId": "steam-branch-0",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -0.9,
+     6.8,
+     0
+    ],
+    [
+     -0.9,
+     8.2,
+     0
+    ],
+    [
+     -1.5,
+     8.2,
+     0
+    ]
+   ],
+   "radius": 0.14,
+   "measurementScope": "recorded-steam-branch",
+   "boilerIndex": 0
+  },
+  {
+   "id": "boiler-to-economizer-flue-0",
+   "system": "flue",
+   "from": {
+    "nodeId": "boiler-0",
+    "portId": "flue"
+   },
+   "to": {
+    "nodeId": "economizer-0",
+    "portId": "flueIn"
+   },
+   "points": [
+    [
+     4.15,
+     5.22,
+     -0.7
+    ],
+    [
+     4.9,
+     5.22,
+     -0.7
+    ],
+    [
+     4.9,
+     4,
+     -0.7
+    ],
+    [
+     5.550000000000001,
+     4,
+     -0.7
+    ]
+   ],
+   "radius": 0.32,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "economizer-to-induced-fan-0",
+   "system": "flue",
+   "from": {
+    "nodeId": "economizer-0",
+    "portId": "flueOut"
+   },
+   "to": {
+    "nodeId": "induced-fan-0",
+    "portId": "in"
+   },
+   "points": [
+    [
+     7.25,
+     1,
+     -0.7
+    ],
+    [
+     7.75,
+     1,
+     -0.7
+    ]
+   ],
+   "radius": 0.32,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "induced-fan-to-flue-header-0",
+   "system": "flue",
+   "from": {
+    "nodeId": "induced-fan-0",
+    "portId": "out"
+   },
+   "to": {
+    "nodeId": "flue-branch-0",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     9.05,
+     0.8,
+     -0.7
+    ],
+    [
+     9.5,
+     0.8,
+     -0.7
+    ],
+    [
+     9.5,
+     4.8,
+     -0.7
+    ],
+    [
+     10,
+     4.8,
+     -0.7
+    ]
+   ],
+   "radius": 0.32,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "air-intake-0",
+   "system": "air",
+   "from": {
+    "nodeId": "air-inlet-0",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "forced-fan-0",
+    "portId": "in"
+   },
+   "points": [
+    [
+     -6.6,
+     0.9,
+     -2.6
+    ],
+    [
+     -6.6,
+     0.9,
+     -1.8
+    ]
+   ],
+   "radius": 0.15,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "fan-to-burner-air-0",
+   "system": "air",
+   "from": {
+    "nodeId": "forced-fan-0",
+    "portId": "out"
+   },
+   "to": {
+    "nodeId": "boiler-0",
+    "portId": "air"
+   },
+   "points": [
+    [
+     -5.949999999999999,
+     0.5,
+     -1.1
+    ],
+    [
+     -4.9,
+     0.5,
+     -1.1
+    ],
+    [
+     -4.9,
+     0.3,
+     -1.1
+    ],
+    [
+     -3.8,
+     0.3,
+     -1.1
+    ]
+   ],
+   "radius": 0.15,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "boiler-bottom-blowdown-0",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "boiler-0",
+    "portId": "bottomBlowdown"
+   },
+   "to": {
+    "nodeId": "bottom-blowdown-branch-0",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     2.6,
+     0.7,
+     2.12
+    ],
+    [
+     2.6,
+     0.7,
+     3.8
+    ],
+    [
+     4.8,
+     0.7,
+     3.8
+    ],
+    [
+     4.8,
+     0.25,
+     3.8
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "boiler-continuous-blowdown-0",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "boiler-0",
+    "portId": "continuousBlowdown"
+   },
+   "to": {
+    "nodeId": "continuous-blowdown-branch-0",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     2.6,
+     5.58,
+     -0.7
+    ],
+    [
+     2.6,
+     5.58,
+     -2.35
+    ],
+    [
+     5.4,
+     5.58,
+     -2.35
+    ],
+    [
+     5.4,
+     5.58,
+     3.65
+    ],
+    [
+     5.1,
+     5.58,
+     3.65
+    ],
+    [
+     5.1,
+     0.5,
+     3.65
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "gas-to-boiler-1",
+   "system": "gas",
+   "from": {
+    "nodeId": "gas-branch-1",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "boiler-1",
+    "portId": "gas"
+   },
+   "points": [
+    [
+     -8,
+     0.85,
+     11.620000000000001
+    ],
+    [
+     -4.42,
+     0.85,
+     11.620000000000001
+    ],
+    [
+     -4.42,
+     0.67,
+     11.620000000000001
+    ]
+   ],
+   "radius": 0.085,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "feed-to-economizer-1",
+   "system": "water",
+   "from": {
+    "nodeId": "water-branch-1",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "economizer-1",
+    "portId": "waterIn"
+   },
+   "points": [
+    [
+     -7.1,
+     2.15,
+     12.85
+    ],
+    [
+     5.15,
+     2.15,
+     12.85
+    ],
+    [
+     5.15,
+     2.15,
+     7.8500000000000005
+    ],
+    [
+     6.4,
+     2.15,
+     7.8500000000000005
+    ],
+    [
+     6.4,
+     0.55,
+     7.8500000000000005
+    ]
+   ],
+   "radius": 0.075,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "economizer-to-boiler-1",
+   "system": "water",
+   "from": {
+    "nodeId": "economizer-1",
+    "portId": "waterOut"
+   },
+   "to": {
+    "nodeId": "boiler-1",
+    "portId": "water"
+   },
+   "points": [
+    [
+     6.4,
+     4.4,
+     7.8500000000000005
+    ],
+    [
+     6.4,
+     4.65,
+     7.8500000000000005
+    ],
+    [
+     6.4,
+     4.65,
+     12.85
+    ],
+    [
+     -2.08,
+     4.65,
+     12.85
+    ],
+    [
+     -2.08,
+     0.55,
+     12.85
+    ],
+    [
+     -2.08,
+     0.55,
+     11.6
+    ],
+    [
+     -2.08,
+     0.9,
+     11.6
+    ]
+   ],
+   "radius": 0.075,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "boiler-steam-branch-1",
+   "system": "steam",
+   "from": {
+    "nodeId": "boiler-1",
+    "portId": "steam"
+   },
+   "to": {
+    "nodeId": "steam-branch-1",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -0.9,
+     6.8,
+     9.5
+    ],
+    [
+     -0.9,
+     8.2,
+     9.5
+    ],
+    [
+     -1.5,
+     8.2,
+     9.5
+    ]
+   ],
+   "radius": 0.14,
+   "measurementScope": "recorded-steam-branch",
+   "boilerIndex": 1
+  },
+  {
+   "id": "boiler-to-economizer-flue-1",
+   "system": "flue",
+   "from": {
+    "nodeId": "boiler-1",
+    "portId": "flue"
+   },
+   "to": {
+    "nodeId": "economizer-1",
+    "portId": "flueIn"
+   },
+   "points": [
+    [
+     4.15,
+     5.22,
+     8.8
+    ],
+    [
+     4.9,
+     5.22,
+     8.8
+    ],
+    [
+     4.9,
+     4,
+     8.8
+    ],
+    [
+     5.550000000000001,
+     4,
+     8.8
+    ]
+   ],
+   "radius": 0.32,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "economizer-to-induced-fan-1",
+   "system": "flue",
+   "from": {
+    "nodeId": "economizer-1",
+    "portId": "flueOut"
+   },
+   "to": {
+    "nodeId": "induced-fan-1",
+    "portId": "in"
+   },
+   "points": [
+    [
+     7.25,
+     1,
+     8.8
+    ],
+    [
+     7.75,
+     1,
+     8.8
+    ]
+   ],
+   "radius": 0.32,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "induced-fan-to-flue-header-1",
+   "system": "flue",
+   "from": {
+    "nodeId": "induced-fan-1",
+    "portId": "out"
+   },
+   "to": {
+    "nodeId": "flue-branch-1",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     9.05,
+     0.8,
+     8.8
+    ],
+    [
+     9.5,
+     0.8,
+     8.8
+    ],
+    [
+     9.5,
+     4.8,
+     8.8
+    ],
+    [
+     10,
+     4.8,
+     8.8
+    ]
+   ],
+   "radius": 0.32,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "air-intake-1",
+   "system": "air",
+   "from": {
+    "nodeId": "air-inlet-1",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "forced-fan-1",
+    "portId": "in"
+   },
+   "points": [
+    [
+     -6.6,
+     0.9,
+     6.9
+    ],
+    [
+     -6.6,
+     0.9,
+     7.7
+    ]
+   ],
+   "radius": 0.15,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "fan-to-burner-air-1",
+   "system": "air",
+   "from": {
+    "nodeId": "forced-fan-1",
+    "portId": "out"
+   },
+   "to": {
+    "nodeId": "boiler-1",
+    "portId": "air"
+   },
+   "points": [
+    [
+     -5.949999999999999,
+     0.5,
+     8.4
+    ],
+    [
+     -4.9,
+     0.5,
+     8.4
+    ],
+    [
+     -4.9,
+     0.3,
+     8.4
+    ],
+    [
+     -3.8,
+     0.3,
+     8.4
+    ]
+   ],
+   "radius": 0.15,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "boiler-bottom-blowdown-1",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "boiler-1",
+    "portId": "bottomBlowdown"
+   },
+   "to": {
+    "nodeId": "bottom-blowdown-branch-1",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     2.6,
+     0.7,
+     11.620000000000001
+    ],
+    [
+     2.6,
+     0.7,
+     13.3
+    ],
+    [
+     4.8,
+     0.7,
+     13.3
+    ],
+    [
+     4.8,
+     0.25,
+     13.3
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "boiler-continuous-blowdown-1",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "boiler-1",
+    "portId": "continuousBlowdown"
+   },
+   "to": {
+    "nodeId": "continuous-blowdown-branch-1",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     2.6,
+     5.58,
+     8.8
+    ],
+    [
+     2.6,
+     5.58,
+     7.15
+    ],
+    [
+     5.4,
+     5.58,
+     7.15
+    ],
+    [
+     5.4,
+     5.58,
+     13.15
+    ],
+    [
+     5.1,
+     5.58,
+     13.15
+    ],
+    [
+     5.1,
+     0.5,
+     13.15
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "site-gas-inlet",
+   "system": "gas",
+   "from": {
+    "nodeId": "gas-supply",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "gas-station",
+    "portId": "in"
+   },
+   "points": [
+    [
+     -22.4,
+     0.85,
+     -6.5
+    ],
+    [
+     -19.4,
+     0.85,
+     -6.5
+    ]
+   ],
+   "radius": 0.085,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "gas-station-to-main",
+   "system": "gas",
+   "from": {
+    "nodeId": "gas-station",
+    "portId": "out"
+   },
+   "to": {
+    "nodeId": "gas-row-0-head",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -14.6,
+     0.85,
+     -6.5
+    ],
+    [
+     -12.5,
+     0.85,
+     -6.5
+    ],
+    [
+     -12.5,
+     0.85,
+     -4.5
+    ],
+    [
+     -8,
+     0.85,
+     -4.5
+    ]
+   ],
+   "radius": 0.085,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "site-water-inlet",
+   "system": "water",
+   "from": {
+    "nodeId": "water-supply",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "raw-water-split",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -29,
+     0.9,
+     3
+    ],
+    [
+     -27,
+     0.9,
+     3
+    ]
+   ],
+   "radius": 0.075,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "raw-water-to-treatment",
+   "system": "water",
+   "from": {
+    "nodeId": "raw-water-split",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "water-treatment",
+    "portId": "in"
+   },
+   "points": [
+    [
+     -27,
+     0.9,
+     3
+    ],
+    [
+     -24.4,
+     0.9,
+     3
+    ]
+   ],
+   "radius": 0.075,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "treated-water-to-deaerator",
+   "system": "water",
+   "from": {
+    "nodeId": "water-treatment",
+    "portId": "out"
+   },
+   "to": {
+    "nodeId": "deaerator",
+    "portId": "waterIn"
+   },
+   "points": [
+    [
+     -21.6,
+     0.9,
+     3
+    ],
+    [
+     -20,
+     0.9,
+     3
+    ],
+    [
+     -20,
+     6.3,
+     3
+    ],
+    [
+     -20,
+     6.3,
+     11
+    ],
+    [
+     -14.6,
+     6.3,
+     11
+    ]
+   ],
+   "radius": 0.075,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "deaerator-to-feed-pumps",
+   "system": "water",
+   "from": {
+    "nodeId": "deaerator",
+    "portId": "out"
+   },
+   "to": {
+    "nodeId": "feedwater-pumps",
+    "portId": "in"
+   },
+   "points": [
+    [
+     -14.5,
+     2.9,
+     11.3
+    ],
+    [
+     -14.5,
+     0.6,
+     11.3
+    ],
+    [
+     -13,
+     0.6,
+     11.3
+    ],
+    [
+     -13,
+     0.6,
+     6
+    ],
+    [
+     -12.2,
+     0.6,
+     6
+    ]
+   ],
+   "radius": 0.075,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "feed-pumps-to-main",
+   "system": "water",
+   "from": {
+    "nodeId": "feedwater-pumps",
+    "portId": "out"
+   },
+   "to": {
+    "nodeId": "water-row-0-head",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -8.8,
+     0.6,
+     6
+    ],
+    [
+     -8.8,
+     2.15,
+     6
+    ],
+    [
+     -9.3,
+     2.15,
+     6
+    ],
+    [
+     -9.3,
+     2.15,
+     -5.1
+    ],
+    [
+     -7.1,
+     2.15,
+     -5.1
+    ]
+   ],
+   "radius": 0.075,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "steam-main-to-utilities",
+   "system": "steam",
+   "from": {
+    "nodeId": "steam-row-0-head",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "steam-utility-branch",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -1.5,
+     8.2,
+     -6
+    ],
+    [
+     -10,
+     8.2,
+     -6
+    ],
+    [
+     -10,
+     8.2,
+     9.4
+    ]
+   ],
+   "radius": 0.14,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "steam-to-process",
+   "system": "steam",
+   "from": {
+    "nodeId": "steam-utility-branch",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "process-consumer",
+    "portId": "steamIn"
+   },
+   "points": [
+    [
+     -10,
+     8.2,
+     9.4
+    ],
+    [
+     -10,
+     8.2,
+     25
+    ],
+    [
+     -14.8,
+     8.2,
+     25
+    ],
+    [
+     -14.8,
+     2.6,
+     25
+    ],
+    [
+     -14.8,
+     2.6,
+     26
+    ]
+   ],
+   "radius": 0.14,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "steam-to-deaerator",
+   "system": "steam",
+   "from": {
+    "nodeId": "steam-utility-branch",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "deaerator",
+    "portId": "steamIn"
+   },
+   "points": [
+    [
+     -10,
+     8.2,
+     9.4
+    ],
+    [
+     -16.3,
+     8.2,
+     9.4
+    ],
+    [
+     -16.3,
+     3.7,
+     9.4
+    ],
+    [
+     -16.3,
+     3.7,
+     10.1
+    ]
+   ],
+   "radius": 0.14,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "deaerator-vent",
+   "system": "steam",
+   "from": {
+    "nodeId": "deaerator",
+    "portId": "vent"
+   },
+   "to": {
+    "nodeId": "deaerator-vent-outlet",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -14.1,
+     7.7,
+     11
+    ],
+    [
+     -14.1,
+     10.1,
+     11
+    ]
+   ],
+   "radius": 0.14,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "process-condensate-return",
+   "system": "condensate",
+   "from": {
+    "nodeId": "process-consumer",
+    "portId": "condensateOut"
+   },
+   "to": {
+    "nodeId": "condensate-receiver",
+    "portId": "in"
+   },
+   "points": [
+    [
+     -14.8,
+     0.7,
+     27
+    ],
+    [
+     -15.4,
+     0.7,
+     27
+    ],
+    [
+     -25,
+     0.7,
+     27
+    ],
+    [
+     -25,
+     2.4,
+     27
+    ],
+    [
+     -25,
+     2.4,
+     18
+    ],
+    [
+     -24.4,
+     2.4,
+     18
+    ],
+    [
+     -24.4,
+     1.9,
+     18
+    ]
+   ],
+   "radius": 0.085,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "condensate-to-deaerator",
+   "system": "condensate",
+   "from": {
+    "nodeId": "condensate-receiver",
+    "portId": "out"
+   },
+   "to": {
+    "nodeId": "deaerator",
+    "portId": "condensateIn"
+   },
+   "points": [
+    [
+     -19.6,
+     0.5,
+     18
+    ],
+    [
+     -19.6,
+     0.5,
+     16
+    ],
+    [
+     -20.5,
+     0.5,
+     16
+    ],
+    [
+     -20.5,
+     6.3,
+     16
+    ],
+    [
+     -13.6,
+     6.3,
+     16
+    ],
+    [
+     -13.6,
+     6.3,
+     11
+    ]
+   ],
+   "radius": 0.085,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "flue-main-to-chimney",
+   "system": "flue",
+   "from": {
+    "nodeId": "flue-row-0-head",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "chimney",
+    "portId": "in"
+   },
+   "points": [
+    [
+     10,
+     4.8,
+     -10
+    ],
+    [
+     -8,
+     4.8,
+     -10
+    ],
+    [
+     -8,
+     1.2,
+     -10
+    ],
+    [
+     -8,
+     1.2,
+     -12
+    ],
+    [
+     -10.7,
+     1.2,
+     -12
+    ]
+   ],
+   "radius": 0.32,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "chimney-outlet",
+   "system": "flue",
+   "from": {
+    "nodeId": "chimney",
+    "portId": "out"
+   },
+   "to": {
+    "nodeId": "flue-atmosphere",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -11.5,
+     15,
+     -12
+    ],
+    [
+     -11.5,
+     16,
+     -12
+    ]
+   ],
+   "radius": 0.32,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "continuous-main-to-flash",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "continuous-blowdown-row-0-head",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "blowdown-flash",
+    "portId": "in"
+   },
+   "points": [
+    [
+     5.1,
+     0.5,
+     -7
+    ],
+    [
+     -12.5,
+     0.5,
+     -7
+    ],
+    [
+     -12.5,
+     0.5,
+     -8.3
+    ],
+    [
+     -27,
+     0.5,
+     -8.3
+    ],
+    [
+     -27,
+     0.5,
+     29
+    ],
+    [
+     -23.85,
+     0.5,
+     29
+    ],
+    [
+     -23.85,
+     1.5,
+     29
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "bottom-main-to-cooler",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "bottom-blowdown-row-0-head",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "blowdown-cooler-inlet",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     4.8,
+     0.25,
+     -7.7
+    ],
+    [
+     -12,
+     0.25,
+     -7.7
+    ],
+    [
+     -12,
+     0.25,
+     -8.6
+    ],
+    [
+     -28,
+     0.25,
+     -8.6
+    ],
+    [
+     -28,
+     0.25,
+     34
+    ],
+    [
+     -19.6,
+     0.25,
+     34
+    ],
+    [
+     -19.6,
+     1.4,
+     34
+    ],
+    [
+     -19.6,
+     1.4,
+     32
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "flash-liquid-to-cooler",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "blowdown-flash",
+    "portId": "out"
+   },
+   "to": {
+    "nodeId": "blowdown-cooler-inlet",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -23,
+     0.3,
+     29.8
+    ],
+    [
+     -23,
+     1.4,
+     29.8
+    ],
+    [
+     -21,
+     1.4,
+     29.8
+    ],
+    [
+     -21,
+     1.4,
+     32
+    ],
+    [
+     -19.6,
+     1.4,
+     32
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "blowdown-receiver-connection",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "blowdown-cooler-inlet",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "blowdown-cooler",
+    "portId": "in"
+   },
+   "points": [
+    [
+     -19.6,
+     1.4,
+     32
+    ],
+    [
+     -18.9,
+     1.4,
+     32
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "blowdown-cooling-water",
+   "system": "water",
+   "from": {
+    "nodeId": "raw-water-split",
+    "portId": "flow"
+   },
+   "to": {
+    "nodeId": "blowdown-cooler",
+    "portId": "cold"
+   },
+   "points": [
+    [
+     -27,
+     0.9,
+     3
+    ],
+    [
+     -27,
+     0.9,
+     30.8
+    ],
+    [
+     -17.5,
+     0.9,
+     30.8
+    ],
+    [
+     -17.5,
+     1.8,
+     30.8
+    ],
+    [
+     -17.5,
+     1.8,
+     31.3
+    ]
+   ],
+   "radius": 0.075,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "flash-vent",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "blowdown-flash",
+    "portId": "vent"
+   },
+   "to": {
+    "nodeId": "blowdown-vent-outlet",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -23,
+     3.5,
+     29
+    ],
+    [
+     -23,
+     5.5,
+     29
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  },
+  {
+   "id": "cooled-blowdown-to-effluent",
+   "system": "blowdown",
+   "from": {
+    "nodeId": "blowdown-cooler",
+    "portId": "out"
+   },
+   "to": {
+    "nodeId": "effluent-outlet",
+    "portId": "flow"
+   },
+   "points": [
+    [
+     -16.1,
+     0.4,
+     32
+    ],
+    [
+     -14,
+     0.4,
+     32
+    ],
+    [
+     -14,
+     0.4,
+     35
+    ]
+   ],
+   "radius": 0.055,
+   "measurementScope": "unavailable"
+  }
+ ],
+ "building": {
+  "min": [
+   -31,
+   0,
+   -15
+  ],
+  "max": [
+   13,
+   17,
+   38
+  ]
+ }
+}

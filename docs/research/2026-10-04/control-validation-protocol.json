@@ -1,0 +1,183 @@
+{
+  "date": "2026-10-04",
+  "status": "frozen_before_validation",
+  "horizon": 60,
+  "strategy": "balanced",
+  "cases": [
+    {
+      "case_id": "steady_nominal",
+      "scenario": "steady",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 101
+    },
+    {
+      "case_id": "surge_nominal",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 202
+    },
+    {
+      "case_id": "derating_nominal",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "nominal",
+      "seed": 303
+    },
+    {
+      "case_id": "surge_overcapacity",
+      "scenario": "surge",
+      "demand_scale": 1.4,
+      "sensor_profile": "nominal",
+      "seed": 404
+    },
+    {
+      "case_id": "surge_degraded",
+      "scenario": "surge",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 505
+    },
+    {
+      "case_id": "derating_degraded",
+      "scenario": "derating",
+      "demand_scale": 1.0,
+      "sensor_profile": "degraded",
+      "seed": 606
+    }
+  ],
+  "measurement_modes": [
+    "ideal",
+    "estimated"
+  ],
+  "controllers": [
+    "blocked_mpc",
+    "single_mpc",
+    "pi"
+  ],
+  "settings": {
+    "engine_version": "observed-sequence-experiment-1.0",
+    "data_kind": "synthetic_same_process",
+    "predictor": "fixed_nominal_physics",
+    "block_lengths": [
+      2,
+      2,
+      4
+    ],
+    "settings": {
+      "pressure_bounds_bar_abs": [
+        8.5,
+        11.5
+      ],
+      "load_bounds": [
+        0.12,
+        1.0
+      ],
+      "max_load_change_per_step": 0.14,
+      "stale_after_steps": 3,
+      "pressure_slack_weight": 300.0,
+      "terminal_inventory_weight": 5.0,
+      "terminal_inventory_scale_mj": 1000.0,
+      "slsqp_maxiter": 35,
+      "slsqp_ftol": 1e-05,
+      "observer_process_std_normalized": [
+        0.008,
+        0.008,
+        0.008,
+        0.003
+      ],
+      "observer_initial_std_normalized": [
+        0.15,
+        0.15,
+        0.15,
+        0.03
+      ]
+    },
+    "sensor_profiles": {
+      "nominal": {
+        "pressure_std_bar": 0.015,
+        "steam_std_tph": 0.12,
+        "delay_steps": 0,
+        "drop_probability": 0.0,
+        "burst_missing_steps": []
+      },
+      "degraded": {
+        "pressure_std_bar": 0.04,
+        "steam_std_tph": 0.25,
+        "delay_steps": 1,
+        "drop_probability": 0.12,
+        "burst_missing_steps": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    "nominal_predictor_parameters": {
+      "boiler_tau_s": [
+        228.0,
+        330.0,
+        258.0
+      ],
+      "tau_load_coefficient": 0.0,
+      "efficiency_multiplier": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "header_effective_volume_m3": 1200.0,
+      "steam_temperature_k": 493.15,
+      "steam_gas_constant_j_kg_k": 461.5,
+      "steam_enthalpy_j_kg": 2900000.0,
+      "feedwater_enthalpy_j_kg": 500000.0,
+      "fuel_lhv_j_kg": 50000000.0,
+      "nominal_pressure_bar_abs": 10.0,
+      "downstream_pressure_bar_abs": 2.0,
+      "relief_pressure_bar_abs": 12.0,
+      "operating_pressure_bar_abs": [
+        8.5,
+        11.5
+      ],
+      "model_pressure_domain_bar_abs": [
+        2.0,
+        14.0
+      ],
+      "step_seconds": 60.0
+    },
+    "pi_gains": {
+      "kp_tph_per_bar": 3.0,
+      "ki_tph_per_bar_min": 0.2,
+      "integral_limit_bar_min": 12.0
+    },
+    "code_sha256": {
+      "advanced_control.py": "25f0d8658bd02f63f8cf5bd10557993a5b00758a75f94873b7afc288ec8cd5d3",
+      "engine.py": "72c7f1a42199c0e2a66646b950427f1f5b982698a2952c93289bdf1fd16457ad",
+      "plant.py": "ed46e3b7e1716547805adfa9cbb79327f7d4c1d6d40bd33af20da787cd244901"
+    },
+    "limitations": [
+      "Same-family synthetic plant and nominal observer; no independent industrial validation or savings claim.",
+      "Pressure and per-boiler interval steam are measured with stated synthetic noise; boiler stored heat is never passed to estimated control.",
+      "Current demand and current available capacity are assumed observed without noise; future demand/outages are hidden.",
+      "Observer diagonal covariance omits cross-correlations; constraints project negative storage, without a safety guarantee.",
+      "Ideal mode supplies true state as an information-rich comparator, not a mathematically guaranteed performance bound.",
+      "Legacy single-move MPC and PI settings are frozen; sequence MPC additionally changes move penalty and terminal inventory cost. This is not a pure move-blocking ablation or globally tuned comparison.",
+      "Stale measurements hold the previous command and freeze PI integration; solver failure uses economic dispatch. Neither fallback is a protection system.",
+      "Time step and sensor delays are minutes; computational timings are local batch timings, not real-time guarantees."
+    ]
+  },
+  "source_sha256": {
+    "backend/api/advanced_control.py": "25f0d8658bd02f63f8cf5bd10557993a5b00758a75f94873b7afc288ec8cd5d3",
+    "backend/api/engine.py": "72c7f1a42199c0e2a66646b950427f1f5b982698a2952c93289bdf1fd16457ad",
+    "backend/api/plant.py": "ed46e3b7e1716547805adfa9cbb79327f7d4c1d6d40bd33af20da787cd244901",
+    "backend/api/predictors.py": "6669f5fe80086f5cf900e964b6023d0597307ce0e5052fbb339ae70e896b7858",
+    "backend/api/data.py": "5e82a12b1e606669fd1401b812bebb0ad9b341bfde0aa590136a375db58de2d9",
+    "scripts/research/evaluate_advanced_control.py": "0089b355a17809e137097d52d09e26d7ebb990486a0988022e70cff20373b4b1",
+    "data/processed/demand_history.json": "6e00e279704fc3d53909c4c2570d1afb72153e968a1b088bc91ec135db0c4d85"
+  },
+  "selection_policy": "All six predeclared cases, both information modes and all three controllers reported; no tuning or winner selection on these outcomes.",
+  "uncertainty": "One fixed seed per scenario, not an independent multi-seed statistical estimate. Ideal mode is an information-rich reference, not a guaranteed optimal bound."
+}

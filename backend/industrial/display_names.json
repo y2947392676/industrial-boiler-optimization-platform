@@ -1,0 +1,50 @@
+{
+  "_note": "English and Russian display names for the public data sources, keyed by source, asset and point key. The database keeps the imported (Chinese) names; the import manifests are not changed because their hash identifies an import batch. Added 2026-11-08 (Claude).",
+  "hydronic_dryad_2024_b305": {
+    "source": {"en": "US medical office building, two gas hot-water boilers: public historical data (Dryad, building 305)", "ru": "Медицинский офисный центр (США), два газовых водогрейных котла: открытые исторические данные (Dryad, здание 305)"},
+    "assets": {
+      "b305_boiler_1": {"en": "Gas hot-water boiler 1 (Raypak)", "ru": "Газовый водогрейный котёл 1 (Raypak)"},
+      "b305_boiler_2": {"en": "Gas hot-water boiler 2 (Raypak)", "ru": "Газовый водогрейный котёл 2 (Raypak)"}
+    },
+    "points": {
+      "b1_firing_rate": {"en": "Boiler 1 firing rate", "ru": "Котёл 1, мощность горелки"},
+      "b1_outlet_water_temperature_c": {"en": "Boiler 1 outlet water temperature", "ru": "Котёл 1, температура воды на выходе"},
+      "b1_inlet_water_temperature_c": {"en": "Boiler 1 inlet water temperature", "ru": "Котёл 1, температура воды на входе"},
+      "b2_firing_rate": {"en": "Boiler 2 firing rate", "ru": "Котёл 2, мощность горелки"},
+      "b2_outlet_water_temperature_c": {"en": "Boiler 2 outlet water temperature", "ru": "Котёл 2, температура воды на выходе"},
+      "b2_inlet_water_temperature_c": {"en": "Boiler 2 inlet water temperature", "ru": "Котёл 2, температура воды на входе"}
+    }
+  },
+  "tupras_boiler_2013": {
+    "source": {"en": "TUPRAS refinery steam boiler: public historical data", "ru": "Паровой котёл НПЗ TUPRAS: открытые исторические данные"},
+    "assets": {
+      "tupras_boiler_01": {"en": "TUPRAS public-data boiler", "ru": "Котёл TUPRAS (открытые данные)"}
+    },
+    "points": {
+      "feedwater_flow": {"en": "Feedwater flow", "ru": "Расход питательной воды"},
+      "feedwater_temperature_c": {"en": "Feedwater temperature", "ru": "Температура питательной воды"},
+      "feedwater_pressure": {"en": "Feedwater pressure", "ru": "Давление питательной воды"},
+      "steam_flow": {"en": "Outlet steam flow", "ru": "Расход пара на выходе"},
+      "steam_temperature_c": {"en": "Outlet steam temperature", "ru": "Температура пара на выходе"},
+      "steam_pressure": {"en": "Outlet steam pressure", "ru": "Давление пара на выходе"}
+    }
+  },
+  "zhejiang_boiler_2025": {
+    "source": {"en": "Zhejiang chemical plant coal-fired boiler: public historical data", "ru": "Угольный котёл химического завода (Чжэцзян): открытые исторические данные"},
+    "assets": {
+      "zhejiang_coal_boiler_01": {"en": "Zhejiang public-data coal-fired boiler", "ru": "Угольный котёл (Чжэцзян, открытые данные)"}
+    },
+    "points": {
+      "steam_temperature_c": {"en": "Outlet steam temperature", "ru": "Температура пара на выходе"},
+      "steam_pressure": {"en": "Outlet steam pressure", "ru": "Давление пара на выходе"},
+      "drum_pressure": {"en": "Left drum pressure", "ru": "Давление в левом барабане"},
+      "steam_flow": {"en": "Compensated main steam flow", "ru": "Расход острого пара (с компенсацией)"},
+      "primary_air_flow": {"en": "Primary air fan outlet flow", "ru": "Расход за вентилятором первичного воздуха"},
+      "secondary_air_flow": {"en": "Secondary air fan outlet flow", "ru": "Расход за вентилятором вторичного воздуха"},
+      "oxygen_left": {"en": "Flue gas O2, economizer inlet, left", "ru": "O2 в дымовых газах, вход экономайзера, слева"},
+      "oxygen_right": {"en": "Flue gas O2, economizer inlet, right", "ru": "O2 в дымовых газах, вход экономайзера, справа"},
+      "desuperheater_valve": {"en": "Stage 1 desuperheater valve signal", "ru": "Сигнал клапана пароохладителя 1-й ступени"},
+      "desuperheating_water_flow": {"en": "Stage 1 desuperheating water flow", "ru": "Расход воды на впрыск 1-й ступени"}
+    }
+  }
+}

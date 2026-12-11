@@ -1,0 +1,196 @@
+{
+  "status": "passed",
+  "root": "D:\\Codex\\工业锅炉智能优化平台",
+  "scope": "New isolated database and local services; primary user database and port 8000 are never used",
+  "port": 59670,
+  "stages": [
+    {
+      "name": "browser-preflight",
+      "exit_code": 0,
+      "seconds": 0.3
+    },
+    {
+      "name": "migration-drift",
+      "exit_code": 0,
+      "seconds": 2.094
+    },
+    {
+      "name": "backend-tests",
+      "exit_code": 0,
+      "seconds": 124.167
+    },
+    {
+      "name": "delivery-tests",
+      "exit_code": 0,
+      "seconds": 0.267
+    },
+    {
+      "name": "frontend-contract-check",
+      "exit_code": 0,
+      "seconds": 0.283
+    },
+    {
+      "name": "task-queue-race-check",
+      "exit_code": 0,
+      "seconds": 0.275
+    },
+    {
+      "name": "auth-navigation-check",
+      "exit_code": 0,
+      "seconds": 0.255
+    },
+    {
+      "name": "demo-chart-check",
+      "exit_code": 0,
+      "seconds": 0.254
+    },
+    {
+      "name": "review-display-policy-check",
+      "exit_code": 0,
+      "seconds": 0.259
+    },
+    {
+      "name": "factory-fleet-check",
+      "exit_code": 0,
+      "seconds": 0.293
+    },
+    {
+      "name": "isolated-migrate",
+      "exit_code": 0,
+      "seconds": 2.918
+    },
+    {
+      "name": "migration-check",
+      "exit_code": 0,
+      "seconds": 2.016
+    },
+    {
+      "name": "django-check",
+      "exit_code": 0,
+      "seconds": 1.963
+    },
+    {
+      "name": "browser-auth",
+      "exit_code": 0,
+      "seconds": 7.408
+    },
+    {
+      "name": "browser-account",
+      "exit_code": 0,
+      "seconds": 20.17
+    },
+    {
+      "name": "browser-workflow",
+      "exit_code": 0,
+      "seconds": 9.749
+    },
+    {
+      "name": "browser-task-actions",
+      "exit_code": 0,
+      "seconds": 6.344
+    },
+    {
+      "name": "browser-history",
+      "exit_code": 0,
+      "seconds": 4.593
+    },
+    {
+      "name": "browser-operator",
+      "exit_code": 0,
+      "seconds": 7.924
+    },
+    {
+      "name": "browser-enterprise-ui",
+      "exit_code": 0,
+      "seconds": 22.148
+    },
+    {
+      "name": "browser-factory",
+      "exit_code": 0,
+      "seconds": 7.378
+    }
+  ],
+  "options": {
+    "skip_build": true,
+    "skip_backend_tests": false,
+    "smoke_only": false
+  },
+  "health": {
+    "application": "boiler-intelligence",
+    "status": "ready",
+    "web": {
+      "status": "ready",
+      "server": "local-wsgi"
+    },
+    "database": {
+      "status": "ready",
+      "engine": "sqlite"
+    },
+    "worker": {
+      "status": "ready",
+      "heartbeat_at": "2026-12-09T15:33:56.197377+00:00",
+      "worker_pid": 20520,
+      "queue": {
+        "queued": 0,
+        "running": 0,
+        "failed": 0
+      }
+    },
+    "alerts": {
+      "status": "ready",
+      "heartbeat_at": "2026-12-09T15:33:56.237445+00:00",
+      "error_code": null
+    },
+    "trainer": {
+      "status": "ready",
+      "heartbeat_at": "2026-12-09T15:33:56.256179+00:00",
+      "error_code": null
+    },
+    "assistant": {
+      "status": "disabled",
+      "heartbeat_at": null,
+      "error_code": null
+    },
+    "queue": {
+      "queued": 0,
+      "running": 0,
+      "failed": 0
+    },
+    "last_backup": {
+      "status": "none",
+      "created_at": null,
+      "filename": null,
+      "checked_at": null,
+      "fingerprint": null
+    }
+  },
+  "served_frontend_assets": [
+    "/assets/v2-Dme21niB.js",
+    "/assets/_plugin-vue_export-helper-Btk4ajfb.js",
+    "/assets/auth-copy-D8NAcxFC.js",
+    "/assets/v2-46XbpBvJ.css"
+  ],
+  "startup": {
+    "datasets": [
+      {
+        "id": "boiler",
+        "rows": 86400
+      },
+      {
+        "id": "steamgen",
+        "rows": 9600
+      },
+      {
+        "id": "demand",
+        "rows": 25958
+      }
+    ],
+    "default_steps": 120,
+    "predictor": "physics"
+  },
+  "engineering_evidence": {
+    "status": "ready",
+    "source_hashes_valid": true
+  },
+  "isolated_port_closed": true
+}

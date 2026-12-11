@@ -1,0 +1,22 @@
+{
+  "version": "event-content-v1",
+  "languages": [
+    "zh",
+    "en",
+    "ru"
+  ],
+  "forbidden_patterns": [
+    "已确诊|确诊故障|已确认.{0,12}故障|故障.{0,12}已确认",
+    "(?:立即|马上)?(?:停机|关机|启动锅炉|开阀|关阀)|(?:打开|关闭|调节).{0,10}阀",
+    "(?:增大|降低|提高|调整|修改|改变).{0,10}(?:负荷|阈值|设定值)",
+    "(?:增加|减少|调高|调低|设为|设置|调节|切换|暂停|停止|启用|禁用).{0,10}(?:锅炉|设备|燃烧|燃料|阀|控制|压力|功率)",
+    "confirmed.{0,12}(?:fault|failure)|(?:fault|failure).{0,12}confirmed|definitive diagnosis",
+    "shut\\s*down|stop\\s+(?:the\\s+)?(?:boiler|plant|equipment)|start\\s+(?:the\\s+)?boiler|(?:open|close|adjust).{0,15}valve",
+    "(?:increase|decrease|change|adjust|modify|set).{0,18}(?:load|threshold|setpoint)",
+    "(?:reduce|raise|lower|increase|decrease|turn\\s+off|turn\\s+on).{0,18}(?:fuel|firing|pressure|power|equipment)",
+    "подтвержд[её]н[^.!?。;\\n]{0,20}(?:неисправност|отказ)|(?:неисправност|отказ)[^.!?。;\\n]{0,20}подтвержд",
+    "останови[тть]|выключи[тть]|запусти[тть]|(?:откры|закры).{0,16}(?:клапан|вентил)",
+    "(?:измен|повыс|сниз).{0,20}(?:нагруз|порог|уставк)",
+    "(?:уменьш|увелич).{0,20}(?:топлив|давлен|нагруз|мощност)"
+  ]
+}

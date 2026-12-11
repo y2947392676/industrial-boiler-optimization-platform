@@ -1,0 +1,230 @@
+{
+  "authoring": "Original geometry authored in Blender by scripts/build_dkvr_asset.py; no third-party meshes or textures.",
+  "reference_model": "DKVr-10-13 GM structural reference",
+  "reference_scope": "Drawing 00.8022.400 and manufacturer spare drum dimensions; simplified cladding, fixtures, tube sampling and access details; not as-built or fabrication CAD.",
+  "reference_index": "docs/research/2026-10-08/dkvr-model/references.json",
+  "units": "metres",
+  "gltf_axes": {
+    "up": "+Y",
+    "long_axis": "X",
+    "burner_front": "-X"
+  },
+  "root": "BoilerAssembly",
+  "groups": [
+    "CasingLeft",
+    "CasingRight",
+    "CasingRoof",
+    "CasingFront",
+    "CasingRear",
+    "Refractory",
+    "UpperDrum",
+    "LowerDrum",
+    "WaterWallsLeft",
+    "WaterWallsRight",
+    "ConvectionBank",
+    "Burner",
+    "FuelInlet",
+    "FeedwaterInlet",
+    "SteamOutlet",
+    "SafetyValves",
+    "Instruments",
+    "FlueOutlet",
+    "SupportFrame",
+    "ServiceAccess",
+    "Blowdown"
+  ],
+  "explode_vectors": {
+    "CasingLeft": [
+      3.8,
+      0.3,
+      3.8
+    ],
+    "CasingRight": [
+      0,
+      0.2,
+      -3.5
+    ],
+    "CasingRoof": [
+      0,
+      3.4,
+      0
+    ],
+    "CasingFront": [
+      -3.8,
+      0.3,
+      -3.5
+    ],
+    "CasingRear": [
+      3.0,
+      0,
+      0
+    ],
+    "Refractory": [
+      0,
+      0,
+      -4.4
+    ],
+    "UpperDrum": [
+      0,
+      1.65,
+      0
+    ],
+    "LowerDrum": [
+      -2.8,
+      0,
+      4.1
+    ],
+    "WaterWallsLeft": [
+      -0.3,
+      0,
+      1.8
+    ],
+    "WaterWallsRight": [
+      -0.3,
+      0,
+      -1.8
+    ],
+    "ConvectionBank": [
+      2.2,
+      0.25,
+      0
+    ],
+    "Burner": [
+      -2.2,
+      0,
+      0
+    ],
+    "FuelInlet": [
+      -1.5,
+      0,
+      1.5
+    ],
+    "FeedwaterInlet": [
+      0,
+      0.5,
+      2.5
+    ],
+    "SteamOutlet": [
+      0,
+      2.6,
+      0.6
+    ],
+    "SafetyValves": [
+      0,
+      2.6,
+      -0.6
+    ],
+    "Instruments": [
+      -2.2,
+      1.0,
+      0.5
+    ],
+    "FlueOutlet": [
+      3.3,
+      0.3,
+      -1.0
+    ],
+    "SupportFrame": [
+      0,
+      0,
+      0
+    ],
+    "ServiceAccess": [
+      -4.5,
+      0.2,
+      3.8
+    ],
+    "Blowdown": [
+      1.0,
+      0,
+      1.8
+    ]
+  },
+  "explode_coordinates": "glTF model-local Y-up metres",
+  "blender_bounds": {
+    "min": [
+      -4.550000190734863,
+      -2.874000072479248,
+      0.0
+    ],
+    "max": [
+      4.380000114440918,
+      1.9900000095367432,
+      7.115588188171387
+    ]
+  },
+  "gltf_bounds": {
+    "min": [
+      -4.550000190734863,
+      0.0,
+      -1.9900000095367432
+    ],
+    "max": [
+      4.380000114440918,
+      7.115588188171387,
+      2.874000072479248
+    ]
+  },
+  "reference_dimensions_m": {
+    "upper_drum_length": 6.99,
+    "lower_drum_length": 3.587,
+    "drum_bore": 1.0,
+    "drum_wall_spare_parts_variant": 0.014,
+    "upper_drum_axis_height": 5.715,
+    "lower_drum_axis_height": 2.965,
+    "burner_axis_height": 1.0,
+    "burner_spacing": 0.8,
+    "jacket_plan": [
+      6.86,
+      3.83
+    ]
+  },
+  "dimension_note": "Replacement parts and historical drawing are different published versions; dimensions do not certify one complete manufacturer's configuration.",
+  "mesh_objects": 1143,
+  "gltf_meshes": 68,
+  "gltf_triangles": 122164,
+  "external_textures": 0,
+  "gltf_anchors": {
+    "Connection_Steam": [
+      -0.9,
+      6.8,
+      0
+    ],
+    "Connection_Fuel": [
+      -4.42,
+      0.67,
+      2.12
+    ],
+    "Connection_Feedwater": [
+      -2.08,
+      0.9,
+      2.1
+    ],
+    "Connection_Flue": [
+      4.15,
+      5.22,
+      -0.7
+    ],
+    "Anchor_Label": [
+      0,
+      7.4,
+      0
+    ],
+    "Anchor_Focus": [
+      0,
+      3.4,
+      0
+    ]
+  },
+  "adjustable_material": "BurnerIndicator",
+  "not_simulated": [
+    "valve opening",
+    "drum water level",
+    "temperature field",
+    "flue gas",
+    "internal combustion",
+    "independent per-boiler pressure"
+  ],
+  "file_bytes": 3598684,
+  "glb_sha256": "873b60f525656d185638460fd318244b08d833cf998782384af3813f24dc17e6"
+}

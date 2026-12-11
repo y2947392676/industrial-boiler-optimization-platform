@@ -1,0 +1,32 @@
+{
+  "id": "data_dictionary",
+  "keywords": ["数据", "来源", "单位", "测点", "数据库", "时间", "质量", "data", "source", "unit", "measurement", "database", "timestamp", "quality", "данн", "источник", "единиц", "измерен", "баз", "врем", "指标", "过量空气", "热损失", "热出力", "效率", "indicator", "excess air", "heat loss", "efficiency", "показател", "избыток", "потер"],
+  "sources": ["docs/工业数据来源_2026-10-09.md", "sources/public_data_manifest.json", "backend/industrial/models.py", "backend/assistant/agent/adapters.py", "backend/industrial/indicators.py"],
+  "facts": {
+    "origins": {
+      "zh": "锅炉历史信号来自浙江化工厂公开历史测量；SteamGen 是蒸汽发生器仿真基准；Cogen 提供工艺蒸汽需求目标序列。它们用途不同，不可合称目标工厂实时测量。",
+      "en": "Boiler historical signals come from published measurements from a Zhejiang chemical plant. SteamGen is a steam-generator simulation benchmark. Cogen supplies process steam demand targets. These serve different purposes and are not live measurements from the target factory.",
+      "ru": "Исторические сигналы котла взяты из опубликованных измерений химического завода Чжэцзяна. SteamGen — эталон моделирования парогенератора, Cogen — последовательность целевой потребности в паре. Это разные источники, а не текущие измерения целевого завода."
+    },
+    "identity": {
+      "zh": "数据按来源、设备、测点和观测记录组织。样本索引是来源内坐标，不能当作数据库分页偏移或真实时钟；有时区的采集时间与原始时间字符串分开保存。",
+      "en": "Data is organized by source, asset, measurement point and observation. A sample index is a source coordinate, not a pagination offset or wall-clock time. Timezone-aware observation time is separate from the original time string.",
+      "ru": "Данные организованы по источникам, оборудованию, точкам и наблюдениям. Индекс отсчёта — координата источника, а не смещение страницы базы или текущее время. Время с часовым поясом хранится отдельно от исходной временной строки."
+    },
+    "units_quality": {
+      "zh": "浙江公开数据的出口蒸汽温度单位已确认，其他选用测点存在单位未确认的情况。unknown 必须保留为未知；缺失保留为空和 missing，good 仅表示数值可解析，不是设备健康结论。",
+      "en": "The outlet steam temperature unit is confirmed in the Zhejiang dataset; other selected points have unconfirmed units. Preserve unknown units. Missing readings stay null with missing quality. Good means a parseable value, not healthy equipment.",
+      "ru": "В данных Чжэцзяна подтверждена единица температуры пара на выходе; для других выбранных точек единицы не подтверждены. Неизвестные единицы сохраняются. Пропуски остаются пустыми с качеством missing, а good означает распознаваемое число, не исправность оборудования."
+    },
+    "time_scope": {
+      "zh": "浙江原始时间的时区未提供，不得猜测时区后与现场数据直接对齐。历史回放的接收时间和原始样本时间含义不同；回放或合成注入引发的事件须保留其性质标记。",
+      "en": "The Zhejiang source does not specify its timezone; do not invent one to align it with site data. Replay receipt time differs from original sample time. Events from replay or synthetic injection must retain those labels.",
+      "ru": "Часовой пояс исходного времени Чжэцзяна не указан; его нельзя угадывать для совмещения с данными объекта. Время приёма воспроизведения отличается от времени исходного отсчёта. События воспроизведения и искусственных воздействий должны сохранять свои метки."
+    },
+    "operating_indicators": {
+      "zh": "设备页的运行指标按测点角色计算：由烟气氧量估算过量空气，两侧氧量差，风汽比，减温水比例，给水与蒸汽流量差，按水和水蒸气性质表计算的蒸汽热出力，冷凝工况和低负荷时间占比，供回水温差，以及用排烟温度、助燃空气温度和氧量估算的排烟热损失和燃烧效率（一百减排烟热损失，没有扣除其他损失，总是高于锅炉效率）。缺少所需测点时只列出缺什么，不给数值。这些指标描述当前数据，不等于锅炉热效率试验的结论。",
+      "en": "Equipment-page indicators are computed from point roles: excess air from flue-gas oxygen, oxygen difference between sides, air-to-steam ratio, spray-water share, feedwater minus steam flow, heat to steam from steam tables, condensing and low-load time shares, supply-return temperature difference, flue-gas heat loss, and combustion efficiency (flue-gas loss deducted only). If a needed point is missing, only the missing role is listed. They describe current data, not a boiler efficiency test.",
+      "ru": "Показатели на странице оборудования считаются по ролям точек: избыток воздуха по кислороду, разница кислорода по сторонам, отношение воздуха к пару, доля впрыска, разница питательной воды и пара, тепло пару по таблицам свойств, доли конденсационного режима и малой нагрузки, разница температур подачи и обратки, потери с уходящими газами и КПД сгорания (вычтены только эти потери). Если точки нет, указывается только недостающая роль. Это описание текущих данных, а не испытание КПД."
+    }
+  }
+}

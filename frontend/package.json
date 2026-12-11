@@ -1,0 +1,31 @@
+{
+  "name": "steamlab-course-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit -p tsconfig.contracts.json && vue-tsc --noEmit && vite build",
+    "check:contracts": "tsc --noEmit -p tsconfig.contracts.json",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node ../scripts/verify.cjs",
+    "test:browser": "node ../scripts/verify.cjs --skip-build --skip-backend-tests",
+    "browser:install": "playwright install chromium"
+  },
+  "dependencies": {
+    "echarts": "6.1.0",
+    "katex": "0.19.0",
+    "three": "0.186.1",
+    "vue": "^3.5.22",
+    "vue-i18n": "^11.1.12"
+  },
+  "devDependencies": {
+    "@types/katex": "0.16.8",
+    "@types/three": "0.186.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "playwright": "1.62.1",
+    "typescript": "~5.9.2",
+    "vite": "^7.3.7",
+    "vue-tsc": "^3.0.8"
+  }
+}

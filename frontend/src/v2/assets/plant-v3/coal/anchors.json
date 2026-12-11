@@ -1,0 +1,541 @@
+{
+ "boilers": [
+  {
+   "unit": "boiler-0",
+   "centre": [
+    0,
+    20,
+    -6
+   ],
+   "anchors": {
+    "UpperDrum": [
+     0,
+     37,
+     -2.2
+    ],
+    "SteamOutlet": [
+     8.2,
+     20,
+     -9.6
+    ],
+    "Desuperheater": [
+     6.3,
+     33,
+     -15.5
+    ],
+    "Furnace": [
+     0,
+     12,
+     -1
+    ],
+    "BackPass": [
+     0,
+     20,
+     -12.9
+    ],
+    "FeedwaterInlet": [
+     14,
+     9.6,
+     -11
+    ],
+    "Windbox": [
+     0,
+     2.6,
+     -4
+    ]
+   }
+  }
+ ],
+ "equipment": {
+  "primary-fan-0": [
+   -11.5,
+   2,
+   -15
+  ],
+  "secondary-fan-0": [
+   11.8,
+   2,
+   -15
+  ],
+  "precipitator": [
+   0,
+   14,
+   -31.5
+  ],
+  "induced-fan-0": [
+   -3.6,
+   2.4,
+   -45.8
+  ],
+  "fgd": [
+   17.5,
+   15,
+   -46
+  ],
+  "chimney": [
+   0,
+   45,
+   -58
+  ],
+  "coal-bunker": [
+   0,
+   23,
+   8
+  ],
+  "conveyor": [
+   -30,
+   15,
+   8
+  ]
+ },
+ "tour": [
+  {
+   "title": "overview",
+   "position": [
+    78,
+    58,
+    70
+   ],
+   "target": [
+    0,
+    20,
+    -18
+   ]
+  },
+  {
+   "title": "coal",
+   "nodes": [
+    "coal-bunker",
+    "conveyor"
+   ],
+   "position": [
+    -30,
+    30,
+    42
+   ],
+   "target": [
+    -12,
+    18,
+    6
+   ]
+  },
+  {
+   "title": "furnace",
+   "nodes": [
+    "boiler-0__Furnace",
+    "boiler-0__Peep"
+   ],
+   "position": [
+    14,
+    16,
+    26
+   ],
+   "target": [
+    0,
+    12,
+    -1
+   ]
+  },
+  {
+   "title": "drum",
+   "nodes": [
+    "boiler-0__UpperDrum"
+   ],
+   "position": [
+    18,
+    42,
+    14
+   ],
+   "target": [
+    0,
+    36.5,
+    -3
+   ]
+  },
+  {
+   "title": "steam",
+   "nodes": [
+    "boiler-0__SteamOutlet",
+    "boiler-0__Desuperheater"
+   ],
+   "position": [
+    28,
+    30,
+    6
+   ],
+   "target": [
+    7,
+    24,
+    -12
+   ]
+  },
+  {
+   "title": "fans",
+   "nodes": [
+    "primary-fan-0",
+    "secondary-fan-0"
+   ],
+   "position": [
+    0,
+    14,
+    18
+   ],
+   "target": [
+    0,
+    4,
+    -15
+   ]
+  },
+  {
+   "title": "flue",
+   "nodes": [
+    "boiler-0__BackPass",
+    "precipitator",
+    "induced-fan-0"
+   ],
+   "position": [
+    34,
+    26,
+    -12
+   ],
+   "target": [
+    0,
+    10,
+    -34
+   ]
+  },
+  {
+   "title": "chimney",
+   "nodes": [
+    "chimney",
+    "fgd"
+   ],
+   "position": [
+    46,
+    60,
+    -10
+   ],
+   "target": [
+    4,
+    50,
+    -55
+   ]
+  },
+  {
+   "title": "overview",
+   "position": [
+    78,
+    58,
+    70
+   ],
+   "target": [
+    0,
+    20,
+    -18
+   ]
+  }
+ ],
+ "effects": {
+  "peep": [
+   {
+    "node": "boiler-0__Peep",
+    "boiler": 0
+   }
+  ],
+  "plumes": [
+   {
+    "anchor": "chimney__Anchor_Plume",
+    "boiler": -1,
+    "scale": 3.0,
+    "colour": "steam"
+   }
+  ],
+  "fans": [
+   {
+    "node": "primary-fan-0__Rotor",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "system": "air",
+    "boiler": 0
+   },
+   {
+    "node": "secondary-fan-0__Rotor",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "system": "air",
+    "boiler": 0
+   },
+   {
+    "node": "induced-fan-0__Rotor",
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "system": "flue",
+    "boiler": 0
+   },
+   {
+    "node": "induced-fan-1__Rotor",
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "system": "flue",
+    "boiler": 0
+   }
+  ]
+ },
+ "kind": "coal",
+ "camera": {
+  "position": [
+   78,
+   58,
+   70
+  ],
+  "target": [
+   0,
+   20,
+   -18
+  ],
+  "fov": 35
+ },
+ "note": "Reference arrangement: 75 t/h-class high-pressure CFB boiler island (assumed from the measured steam conditions); not the plant drawings.",
+ "pipe_ends": {
+  "boiler-0__Cyclone__toBackpass0": [
+   [
+    -2.7,
+    33.5,
+    -10.2
+   ],
+   [
+    -2.7,
+    33.5,
+    -13.0
+   ]
+  ],
+  "boiler-0__Cyclone__toBackpass1": [
+   [
+    2.7,
+    33.5,
+    -10.2
+   ],
+   [
+    2.7,
+    33.5,
+    -13.0
+   ]
+  ],
+  "boiler-0__UpperDrum__downcomer0": [
+   [
+    -3.0,
+    36.3,
+    -1.6
+   ],
+   [
+    -3.0,
+    4.5,
+    -0.3
+   ]
+  ],
+  "boiler-0__UpperDrum__downcomer1": [
+   [
+    3.0,
+    36.3,
+    -1.6
+   ],
+   [
+    3.0,
+    4.5,
+    -0.3
+   ]
+  ],
+  "boiler-0__SteamOutlet__mainsteam": [
+   [
+    3.0,
+    33.0,
+    -15.5
+   ],
+   [
+    52.0,
+    11.0,
+    -9.6
+   ]
+  ],
+  "boiler-0__FeedwaterInlet__line": [
+   [
+    52.0,
+    9.6,
+    -11.0
+   ],
+   [
+    3.7,
+    9.6,
+    -14.0
+   ]
+  ],
+  "boiler-0__FeedwaterInlet__ecoOut": [
+   [
+    -3.7,
+    24.0,
+    -13.0
+   ],
+   [
+    -4.4,
+    37.0,
+    -2.4
+   ]
+  ],
+  "coal-bunker_chute0": [
+   [
+    -3.0,
+    13.0,
+    6.6
+   ],
+   [
+    -1.8,
+    8.6,
+    -0.8
+   ]
+  ],
+  "coal-bunker_chute1": [
+   [
+    3.0,
+    13.0,
+    6.6
+   ],
+   [
+    1.8,
+    8.6,
+    -0.8
+   ]
+  ],
+  "primary-fan-0__duct": [
+   [
+    -11.5,
+    4.1,
+    -14.0
+   ],
+   [
+    -3.9,
+    8.0,
+    -14.0
+   ]
+  ],
+  "primary-fan-0__hotduct": [
+   [
+    -3.9,
+    7.0,
+    -17.0
+   ],
+   [
+    -3.2,
+    2.6,
+    -4.0
+   ]
+  ],
+  "secondary-fan-0__duct": [
+   [
+    11.8,
+    3.9,
+    -14.0
+   ],
+   [
+    3.9,
+    9.0,
+    -14.0
+   ]
+  ],
+  "secondary-fan-0__hotduct": [
+   [
+    3.9,
+    11.5,
+    -12.6
+   ],
+   [
+    -4.6,
+    11.5,
+    0.6
+   ]
+  ],
+  "precipitator__inletduct": [
+   [
+    0.0,
+    4.2,
+    -18.2
+   ],
+   [
+    0.0,
+    13.0,
+    -26.0
+   ]
+  ],
+  "induced-fan-0__suction": [
+   [
+    0.0,
+    14.0,
+    -39.0
+   ],
+   [
+    -3.6,
+    3.0,
+    -44.0
+   ]
+  ],
+  "induced-fan-0__discharge": [
+   [
+    -4.6,
+    4.6,
+    -45.8
+   ],
+   [
+    14.0,
+    6.0,
+    -45.8
+   ]
+  ],
+  "induced-fan-1__suction": [
+   [
+    0.0,
+    14.0,
+    -39.0
+   ],
+   [
+    3.6,
+    3.0,
+    -44.0
+   ]
+  ],
+  "induced-fan-1__discharge": [
+   [
+    4.6,
+    4.6,
+    -45.8
+   ],
+   [
+    14.0,
+    6.0,
+    -45.8
+   ]
+  ],
+  "fgd__outlet": [
+   [
+    17.5,
+    32.0,
+    -46.0
+   ],
+   [
+    4.0,
+    34.0,
+    -58.0
+   ]
+  ]
+ }
+}

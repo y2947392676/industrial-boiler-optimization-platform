@@ -1,0 +1,37 @@
+{
+  "id": "troubleshooting",
+  "keywords": ["报错", "错误", "失败", "冻结", "波动", "突变", "搁置", "frozen", "shelve", "застыв", "不更新", "没更新", "不刷新", "无法", "排查", "查哪里", "怎么查", "error", "fail", "not updating", "stale", "troubleshoot", "check", "ошиб", "не обнов", "сбой", "провер", "根因", "原因", "哪个部件", "交接班", "root cause", "which part", "handover", "причин", "узел"],
+  "sources": ["backend/assistant/agent/registry.py", "backend/assistant/agent/health.py", "backend/alerts/runtime.py", "backend/forecasting/runtime.py", "frontend/src/components/AutoForecastPanel.vue", "backend/alerts/detectors.py", "backend/alerts/rootcause.py"],
+  "facts": {
+    "signal_checks": {
+      "zh": "除缺失、上下限和超时外，还有四类按历史干净数据校准的信号形态检测：数值冻结、波动异常、数值突变和关联测点偏离。它们只说明数据形态异常，设备问题仍需现场核实；关联测点偏离无法判断哪只仪表有问题。操作员可在报警页填写原因、限时搁置报警，搁置不等于恢复。",
+      "en": "Besides missing, limit and timeout warnings, four signal-pattern checks are calibrated on clean history: frozen value, unusual variation, sudden change and related point divergence. They show unusual data only; equipment problems still need checks on site, and a divergence cannot tell which instrument is wrong. Operators can shelve an alarm for a limited time with a reason; shelving is not recovery.",
+      "ru": "Кроме пропусков, границ и тайм-аута есть четыре проверки формы сигнала по чистой истории: застывание, необычные колебания, скачок, расхождение связанных точек. Они показывают необычные данные, а не неисправность; по расхождению не видно, какой прибор неверен. Тревогу можно отложить на срок с причиной; это не восстановление."
+    },
+    "forecast_not_updating": {
+      "zh": "预测不更新时，先确定来源和测点，检查最新观测位置与质量，再查预测任务是否开启及模型是否可用，最后核对监测和训练服务。可在“数据与预测→预测与预警”查看后台服务状态。",
+      "en": "For a forecast that is not updating, identify the source and point, inspect the latest observation position and quality, check whether the forecast task is enabled and has a model, then inspect monitoring and training services. Service status is shown under Data & forecasts, Forecasts & alerts.",
+      "ru": "Если прогноз не обновляется: найдите источник и точку, проверьте позицию и качество последних измерений, включена ли задача и есть ли модель, затем службы мониторинга и обучения (вкладка прогнозов в разделе данных)."
+    },
+    "tool_coverage": {
+      "zh": "助手可查询系统状态与错误摘要，读取已有服务心跳、最新数据位置、预测任务和模型关联，以及受权限限制的失败任务类别。它不读取原始日志；心跳不可用不能直接认定进程已退出，错误为空也不能证明服务正常。",
+      "en": "The assistant can query system status and error summaries: recorded service heartbeats, latest data positions, forecast tasks, model links and authorized failure categories. It does not read raw logs. An unavailable heartbeat does not prove a stopped process, and empty errors do not establish healthy services.",
+      "ru": "Помощник запрашивает сигналы служб, позиции последних данных, задачи, связи моделей и разрешённые категории ошибок; исходные журналы не читает. Нет сигнала — не значит, что процесс остановлен; нет ошибок — не значит, что службы исправны."
+    },
+    "database_read_error": {
+      "zh": "数据库读取失败应核对当前网页地址、后台是否可达和接口返回的错误，再判断连接或权限问题。离线演练使用独立临时库与临时端口；演练退出后旧标签页仍可能显示页面，但无法继续读取后台。",
+      "en": "For database read failures, check the current page address, backend reachability and returned API error before attributing a connection or permission problem. Offline rehearsals use a separate temporary database and port. An old tab can remain visible after the rehearsal exits while backend reads fail.",
+      "ru": "При ошибке чтения базы сначала проверьте адрес страницы, доступность сервера и ответ интерфейса, потом соединение и права. Офлайн-демонстрация использует отдельную временную базу и порт; после её завершения старая вкладка видна, но чтение уже не работает."
+    },
+    "current_truth": {
+      "zh": "知识资料描述模块关系和排查方法，不证明当前服务正常、存在异常或故障原因。回答当前状态必须使用本次工具证据；无法查询的部分明确列为待核查。",
+      "en": "Documentation describes module relationships and troubleshooting methods. It does not establish current service health, an active warning or its cause. Current-state answers require evidence from this run; inaccessible checks must remain unresolved.",
+      "ru": "Документация описывает модули и способы проверки, но не текущее состояние служб, событие или причину. Ответ о текущем состоянии требует данных инструментов этого запроса; непроверенное остаётся неподтверждённым."
+    },
+    "root_cause_leads": {
+      "zh": "报警详情里的“可能相关的部件”和助手的根因工具，比较同一设备各测点在报警前后的变化，按三维模型中的部件归类，并给出固定的查看与核对建议，同时列出同时出现的报警和操作员记录。它只提示先看哪里，不是诊断：变化大的测点可能是结果而不是原因，报警窗口里缺数更像采集问题。",
+      "en": "Possible related parts in the alarm detail, and the assistant root-cause tool, compare how each point of the same asset moved before the alarm, group them by plant part, and give a fixed look-and-compare check, together with alarms at the same time and operator records. It only suggests where to look first and is not a diagnosis: a point that moved most may be a consequence, and missing data in the alarm window points to acquisition.",
+      "ru": "«Возможно связанные узлы» в карточке тревоги и инструмент помощника сравнивают сдвиг точек того же оборудования перед тревогой, группируют их по узлам, дают типовую проверку и показывают одновременные тревоги и записи операторов. Это подсказка, куда смотреть, а не диагноз: сильнее всего сдвинувшаяся точка может быть следствием, а пропуски указывают на сбор данных."
+    }
+  }
+}

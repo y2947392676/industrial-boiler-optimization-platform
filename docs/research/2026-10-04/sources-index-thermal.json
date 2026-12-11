@@ -1,0 +1,33 @@
+{
+  "research_date": "2026-10-04",
+  "project": "工业锅炉智能优化平台",
+  "scope": "Official property-interface references for an isolated synthetic M/U header experiment. No target-plant specifications or industrial validation.",
+  "report": "thermal-header.md",
+  "result": "thermal-header.json",
+  "sources": [
+    {
+      "id": "coolprop-low-level-2026-10-04",
+      "url": "https://coolprop.org/coolprop/LowLevelAPI.html",
+      "title": "CoolProp 8.0.0 Low Level Interface",
+      "accessed_on": "2026-10-04",
+      "type": "official_documentation",
+      "used_for": "AbstractState update/accessors, input pairs, phase detection, one reusable state object per model. Implementation deliberately does not impose gas phase.",
+      "verification": "Official page opened and read; HEOS DmassUmass input pair executed against isolated CoolProp 8.0.0 on this machine."
+    },
+    {
+      "id": "coolprop-high-level-2026-10-04",
+      "url": "https://coolprop.org/coolprop/HighLevelAPI.html",
+      "title": "CoolProp 8.0.0 High-Level Interface",
+      "accessed_on": "2026-10-04",
+      "type": "official_documentation",
+      "used_for": "Published saturated-water temperature example at 101325 Pa, reference value 373.12429584766636 K; not an industrial model validation.",
+      "verification": "Official page opened; example reproduced in thermal-header.json."
+    }
+  ],
+  "prior_project_evidence": [
+    "docs/research/2026-10-03/modeling-control.md",
+    "docs/research/2026-10-03/steam-property-probe.md",
+    "docs/research/2026-10-03/sources-index-modeling.json"
+  ],
+  "assumption_provenance": "Research implementation choices, including all flow coefficients, UA, domain, volume and initial state; none are requirements extracted from teacher files or factory measurements."
+}

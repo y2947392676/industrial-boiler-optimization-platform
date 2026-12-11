@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "units": "metres",
+  "up": "+Y",
+  "scope": "Authored reference boiler-house arrangement; port coordinates describe visual connections, not site installation dimensions.",
+  "grid": {"columns": 4, "rowPitch": 18, "columnPitch": 9.5},
+  "boilerPorts": {
+    "gas": {"position": [-4.42, 0.67, 2.12], "system": "gas"},
+    "water": {"position": [-2.08, 0.9, 2.1], "system": "water"},
+    "steam": {"position": [-0.9, 6.8, 0], "system": "steam"},
+    "flue": {"position": [4.15, 5.22, -0.7], "system": "flue"},
+    "air": {"position": [-3.8, 0.3, -1.1], "system": "air"},
+    "bottomBlowdown": {"position": [2.6, 0.7, 2.12], "system": "blowdown"},
+    "continuousBlowdown": {"position": [2.6, 5.58, -0.7], "system": "blowdown"}
+  },
+  "assets": {
+    "GasStation": {"system": "gas", "ports": {"in": {"position": [-2.4, 0.85, 0], "system": "gas"}, "out": {"position": [2.4, 0.85, 0], "system": "gas"}}},
+    "WaterTreatment": {"system": "water", "ports": {"in": {"position": [-1.4, 0.9, 0], "system": "water"}, "out": {"position": [1.4, 0.9, 0], "system": "water"}}},
+    "Deaerator": {"system": "water", "ports": {"waterIn": {"position": [0.9, 6.3, 0], "system": "water"}, "condensateIn": {"position": [1.9, 6.3, 0], "system": "condensate"}, "steamIn": {"position": [-0.8, 3.7, -0.9], "system": "steam"}, "out": {"position": [1, 2.9, 0.3], "system": "water"}, "vent": {"position": [1.4, 7.7, 0], "system": "steam"}}},
+    "FeedwaterPumps": {"system": "water", "ports": {"in": {"position": [-1.7, 0.6, 0], "system": "water"}, "out": {"position": [1.7, 0.6, 0], "system": "water"}}},
+    "CondensateReceiver": {"system": "condensate", "ports": {"in": {"position": [-1.4, 1.9, 0], "system": "condensate"}, "out": {"position": [3.4, 0.5, 0], "system": "condensate"}}},
+    "ProcessConsumer": {"system": "steam", "ports": {"steamIn": {"position": [-1.8, 2.6, 0], "system": "steam"}, "condensateOut": {"position": [-1.8, 0.7, 1.0], "system": "condensate"}}},
+    "BlowdownFlash": {"system": "blowdown", "ports": {"in": {"position": [-0.85, 1.5, 0], "system": "blowdown"}, "out": {"position": [0, 0.3, 0.8], "system": "blowdown"}, "vent": {"position": [0, 3.5, 0], "system": "blowdown"}}},
+    "BlowdownCooler": {"system": "blowdown", "ports": {"in": {"position": [-1.4, 1.4, 0], "system": "blowdown"}, "cold": {"position": [0, 1.8, -0.7], "system": "water"}, "out": {"position": [1.4, 0.4, 0], "system": "blowdown"}}},
+    "Chimney": {"system": "flue", "ports": {"in": {"position": [0.8, 1.2, 0], "system": "flue"}, "out": {"position": [0, 15, 0], "system": "flue"}}},
+    "Economizer": {"system": "flue", "ports": {"flueIn": {"position": [-0.85, 4, 0], "system": "flue"}, "flueOut": {"position": [0.85, 1, 0], "system": "flue"}, "waterIn": {"position": [0, 0.55, -0.95], "system": "water"}, "waterOut": {"position": [0, 4.4, -0.95], "system": "water"}}},
+    "ForcedFan": {"system": "air", "ports": {"in": {"position": [0, 0.9, -0.7], "system": "air"}, "out": {"position": [0.65, 0.5, 0], "system": "air"}}},
+    "InducedFan": {"system": "flue", "ports": {"in": {"position": [-0.65, 1, 0], "system": "flue"}, "out": {"position": [0.65, 0.8, 0], "system": "flue"}}}
+  },
+  "equipment": [
+    {"id": "gas-station", "assetGroup": "GasStation", "position": [-17, 0, -6.5]},
+    {"id": "water-treatment", "assetGroup": "WaterTreatment", "position": [-23, 0, 3]},
+    {"id": "deaerator", "assetGroup": "Deaerator", "position": [-15.5, 0, 11]},
+    {"id": "feedwater-pumps", "assetGroup": "FeedwaterPumps", "position": [-10.5, 0, 6]},
+    {"id": "condensate-receiver", "assetGroup": "CondensateReceiver", "position": [-23, 0, 18]},
+    {"id": "process-consumer", "assetGroup": "ProcessConsumer", "position": [-13, 0, 26]},
+    {"id": "blowdown-flash", "assetGroup": "BlowdownFlash", "position": [-23, 0, 29]},
+    {"id": "blowdown-cooler", "assetGroup": "BlowdownCooler", "position": [-17.5, 0, 32]},
+    {"id": "chimney", "assetGroup": "Chimney", "position": [-11.5, 0, -12]}
+  ],
+  "perBoiler": [
+    {"idPrefix": "economizer", "assetGroup": "Economizer", "offset": [6.4, 0, -0.7]},
+    {"idPrefix": "forced-fan", "assetGroup": "ForcedFan", "offset": [-6.6, 0, -1.1]},
+    {"idPrefix": "induced-fan", "assetGroup": "InducedFan", "offset": [8.4, 0, -0.7]}
+  ],
+  "radii": {"gas": 0.085, "water": 0.075, "steam": 0.14, "condensate": 0.085, "flue": 0.32, "air": 0.15, "blowdown": 0.055}
+}

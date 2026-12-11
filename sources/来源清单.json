@@ -1,0 +1,785 @@
+{
+  "project": "工业锅炉智能优化平台",
+  "initialized_on": "2026-10-01",
+  "provenance": "用户提供的两份课程文件与一张老师白板照片；仅复制资料，未生成实验结果。",
+  "files": [
+    {
+      "original_absolute_path": "D:\\Russian Study Abroad Courseware\\Third Semester\\可重构混合计算系统的设计\\Киберфизическая_платформа_оптимизации.pdf",
+      "project_relative_path": "sources/Киберфизическая_платформа_оптимизации.pdf",
+      "bytes": 397017,
+      "sha256": "05fb16a544c2f10154f8a16074ada375c2e6d6bd51f4e2620280ec8af066d4fb",
+      "copy_verified": true
+    },
+    {
+      "original_absolute_path": "D:\\Russian Study Abroad Courseware\\Third Semester\\可重构混合计算系统的设计\\Innov Project Manag for 1 year st.pptx",
+      "project_relative_path": "sources/Innov Project Manag for 1 year st.pptx",
+      "bytes": 184642983,
+      "sha256": "1c5ba0195c4b28db0d2f7481ec27ef3b59e82121856eb1368e7998a5409df6bb",
+      "copy_verified": true
+    },
+    {
+      "original_absolute_path": "C:\\Users\\hywu\\AppData\\Local\\Temp\\codex-clipboard-60dd4949-a782-4bf8-9d55-750606d50728.png",
+      "project_relative_path": "sources/老师白板要求_2026-10-01.png",
+      "bytes": 709442,
+      "sha256": "5576a09973066559521c2ab32def50e220a5e43841fa6362c27259949fcc6afb",
+      "copy_verified": true
+    }
+  ],
+  "related_manifests": [
+    {
+      "project_relative_path": "sources/public_data_manifest.json",
+      "kind": "public_research_data",
+      "bytes": 5628,
+      "sha256": "f4c41d8a5ab07af8759e955aaaded82296c4458ff5e22ec9fba21038cc5880a3",
+      "source_ids": [
+        "zhejiang_boiler_2025",
+        "daisy_steamgen_98_003",
+        "sustaingym_cogen"
+      ],
+      "verified_on": "2026-10-01"
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-03/sources-index-industrial.json",
+      "kind": "industrial_system_research_industrial",
+      "bytes": 77991,
+      "sha256": "f9d112427511451c03b7f2240e6e21ea7feee00204fd92298e3a33431dc90824",
+      "verified_on": "2026-10-03",
+      "scope": "Official references and bounded local research; not original teacher requirements or factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-03/sources-index-ui.json",
+      "kind": "industrial_system_research_ui",
+      "bytes": 10765,
+      "sha256": "dbda1400c8496750a0bcabf9c1cec8c9ddeed2821c2abb419ca1a48d4a3ac382",
+      "verified_on": "2026-10-03",
+      "scope": "Official references and bounded local research; not original teacher requirements or factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-03/sources-index-modeling.json",
+      "kind": "industrial_system_research_modeling",
+      "bytes": 23480,
+      "sha256": "b7518de43c9550d53011e605fbf72f34e92013798d1a2c5f34a8dcd2f15627d4",
+      "verified_on": "2026-10-03",
+      "scope": "Official references and bounded local research; not original teacher requirements or factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-03/sources-index-architecture.json",
+      "kind": "industrial_system_research_architecture",
+      "bytes": 2268,
+      "sha256": "d089d7bc18190ee1b793cc2c243f12a9f31444743d934c1e3f763f505eb0e858",
+      "verified_on": "2026-10-03",
+      "scope": "Official references and bounded local research; not original teacher requirements or factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-04/sources-index-thermal.json",
+      "kind": "nonisothermal_header_research_sources",
+      "bytes": 1801,
+      "sha256": "e8e791b717e3b89e325fe5de35a95a1fb6652beeaa2e2919e41a38e9e40ee219",
+      "verified_on": "2026-10-04",
+      "scope": "Official CoolProp interface references and isolated synthetic M/U header experiment; not target-factory parameters or field acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-04/frontend/sources-index.json",
+      "kind": "frontend_design_and_dependency_references",
+      "bytes": 2030,
+      "sha256": "84c5ad54bde4b07a35d902a3534b7547a07f5e6247575ffac6ab32a1e1b4ff09",
+      "note": "2026-10-04 六页工作台重构的实际依赖、参考范围与前序可行性研究；原始课程资料未变。"
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-04/second-review/validation.json",
+      "kind": "local_system_audit_validation",
+      "bytes": 17891,
+      "sha256": "5beb1cb9fd981e89763d3caf3b4e6404dc5c0b1cc2cc9d600f27b2834b93bc9f",
+      "note": "2026-10-04 二次复查：本地测试、浏览器夹具与真实实验21分别记录；不是新增工厂数据。"
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-04/reliability/validation.json",
+      "kind": "local_runtime_and_review_workflow_validation",
+      "bytes": 5372,
+      "sha256": "4e095852cd20f0f8308a713a88c6b71d23ed40f1b0b1ff3a1daf01d05c0bf1fe",
+      "verified_on": "2026-10-04",
+      "note": "95 backend tests, isolated UI/API checks, explicit browser fixtures, process and backup recovery proofs; original 21 experiments preserved. Not factory validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-04/refinement/validation.json",
+      "kind": "local_frontend_history_contracts_and_software_delivery_validation",
+      "bytes": 26124,
+      "sha256": "20838a21cc21f9c11149da1226bb8891077a67501408e922b7a71c9bf4cc443d",
+      "verified_on": "2026-10-04",
+      "note": "112 backend tests; isolated real UI/history checks and explicit browser fixtures; strict core contracts; main 21 experiments unchanged; 302 software files verified and fresh-directory startup. No factory validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-04/auth/validation.json",
+      "kind": "local_authentication_and_registration_validation",
+      "bytes": 25400,
+      "sha256": "1a9e9013abc0517c0d7df9bf1218928975250399cb14b3aec33d8aca74f45db8",
+      "verified_on": "2026-10-04",
+      "note": "126 backend tests, 55 real isolated authentication checks, original workflows and main-service read-only checks; 21 original experiments unchanged; no test accounts in main DB. No factory validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-04/auth-redesign/reference-notes.json",
+      "kind": "open_source_authentication_interface_references",
+      "bytes": 10036,
+      "sha256": "5ef52759d0614013d6475a4f3388085b68f059991d502c95aff27a71936cb6be",
+      "verified_on": "2026-10-04",
+      "note": "Official open-source reference research and local account experience redesign. Real isolated browser checks, original accounts and 21 experiments unchanged. Not factory validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-04/auth-redesign/validation.json",
+      "kind": "local_authentication_account_experience_redesign_validation",
+      "bytes": 14294,
+      "sha256": "041a8b15e79fdab26a0ce95d39e06beb33dd2e32192c465d8a6cd437504e30f5",
+      "verified_on": "2026-10-04",
+      "note": "Official open-source reference research and local account experience redesign. Real isolated browser checks, original accounts and 21 experiments unchanged. Not factory validation."
+    },
+    {
+      "project_relative_path": ".agents/skills/ui-ux-pro-max/INSTALLATION.json",
+      "kind": "project_scoped_ui_design_skill_installation",
+      "bytes": 24372,
+      "sha256": "84ed0d2adeac3037fdb316fd5a25ae39ab25ecba6bb1575b6a4a24590e2f9e15",
+      "verified_on": "2026-10-04",
+      "note": "UI UX Pro Max pinned commit 477bcb28c9812b385cb51a4605ddf30d7b2266e2; local UI design skill only, MIT license, upstream/current SHA256 and smoke checks. No page redesign or industrial validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-04/ui-pro-max/validation.json",
+      "bytes": 10979,
+      "sha256": "57576fe85cf38ec014a62f737c09ff5ff33831a8e6742993f050dc9f56c2ee81",
+      "kind": "ui_pro_max_workspace_design_and_accessibility_validation",
+      "verified_on": "2026-10-04",
+      "note": "Project-local UI UX Pro Max; six pages, responsive navigation and chart controls. 126 backend tests and actual isolated workflows passed; read-only multilingual layout checks and explicitly labeled synthetic chart/candidate fixtures. Final CSS build and 3D/focus checks; no factory validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-08/sources-index.json",
+      "kind": "industrial_frontend_and_settings_research",
+      "bytes": 2518,
+      "sha256": "89dc3658fa5e3ea4d036e91d8fe1ced11c1211f7663d1d732aec5ae1470ff190",
+      "verified_on": "2026-10-08",
+      "note": "Official UI research, exact limitations and project decisions. Original source files and their hashes preserved; not industrial acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-08/factory-overview/validation.json",
+      "kind": "factory_overview_ui_validation",
+      "bytes": 6366,
+      "sha256": "682b27f572976df4539418a74583bdaedde11d1412cb933abadcbafe843098ff",
+      "verified_on": "2026-10-08",
+      "note": "Configurable example network, identity mapping, 17 semantic checks, 65 factory UI checks and 49 operator fixture checks. Existing experiments preserved; no plant or model expansion claim."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-08/dkvr-model/references.json",
+      "bytes": 11730,
+      "sha256": "7d156ee90048e1642dafec9adcf9b459ad08bd901dca64a6a8a8938aad73f6b0",
+      "kind": "russian_boiler_geometry_references",
+      "verified_on": "2026-10-08",
+      "note": "Original DKVr reference geometry; documented drawing/catalogue limits; local 307-check UI verification. Not manufacturer or factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-08/dkvr-model/validation.json",
+      "bytes": 6936,
+      "sha256": "1f2f828d2c29bb47b7a86d11a06d26ca48528ecdc86450d4e0e0e5aaa0fcc43e",
+      "kind": "separable_boiler_asset_and_ui_validation",
+      "verified_on": "2026-10-08",
+      "note": "Original DKVr reference geometry; documented drawing/catalogue limits; local 307-check UI verification. Not manufacturer or factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-08/plant-3d/references.json",
+      "bytes": 15306,
+      "sha256": "8ffc41917e9b0f5709f1423dca917d8eea8cc986e33474f00f2aa03ab79ff0e6",
+      "kind": "boiler_house_ancillary_process_references",
+      "verified_on": "2026-10-08",
+      "note": "Original 8-boiler, 33-utility reference scene; actual local 3D UI, graph and native geometry verification. Auxiliary measurements remain unconnected. Not factory acceptance."
+    },
+    {
+      "project_relative_path": "assets/plant/asset-manifest.json",
+      "bytes": 7292,
+      "sha256": "a8f86f0421fd16f0872ee322e48fe73f2a8d573549a51b99ddf0e21d5c23d0ec",
+      "kind": "original_ancillary_equipment_and_boiler_house_assets",
+      "verified_on": "2026-10-08",
+      "note": "Original 8-boiler, 33-utility reference scene; actual local 3D UI, graph and native geometry verification. Auxiliary measurements remain unconnected. Not factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-08/plant-3d/validation.json",
+      "bytes": 7247,
+      "sha256": "212e23cc870669d499ff9c4c62612da4f42298df7a770a9d4f3cea3b75a82598",
+      "kind": "full_process_3d_and_local_ui_validation",
+      "verified_on": "2026-10-08",
+      "note": "Original 8-boiler, 33-utility reference scene; actual local 3D UI, graph and native geometry verification. Auxiliary measurements remain unconnected. Not factory acceptance."
+    },
+    {
+      "project_relative_path": "sources/industrial_data_manifest_2026-10-09.json",
+      "kind": "mysql_industrial_data_integration_evidence",
+      "bytes": 2008,
+      "sha256": "0d763e09c6f252a44cc1a09a0c2a23fd72bcc8c88c57a1de0c7076cb0c43d048",
+      "verified_on": "2026-10-09",
+      "note": "Local MySQL integration and public historical industrial measurements; no target-factory data or deployment claim."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-09/database/migration-verification.json",
+      "kind": "mysql_industrial_data_integration_evidence",
+      "bytes": 946,
+      "sha256": "1a3c8fdba453450acebbf8fb56790e4085cacfb57973438963d4e88c7e89195f",
+      "verified_on": "2026-10-09",
+      "note": "Local MySQL integration and public historical industrial measurements; no target-factory data or deployment claim."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-09/database/industrial-import-verification.json",
+      "kind": "mysql_industrial_data_integration_evidence",
+      "bytes": 513,
+      "sha256": "faa65e8b5c07b5c4683bc3c3a64d0da591cdb5557770743b54b9e47673261397",
+      "verified_on": "2026-10-09",
+      "note": "Local MySQL integration and public historical industrial measurements; no target-factory data or deployment claim."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-09/database/ui-validation.json",
+      "kind": "mysql_industrial_data_integration_evidence",
+      "bytes": 1500,
+      "sha256": "9dcc91b7f21c82be3c551ec178ffc6ef207183eac36b4af2fb3459b134f8d4d5",
+      "verified_on": "2026-10-09",
+      "note": "Local MySQL integration and public historical industrial measurements; no target-factory data or deployment claim."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-09/database/deployment-verification.json",
+      "kind": "mysql_industrial_data_integration_evidence",
+      "bytes": 426,
+      "sha256": "ca4828d83cce9f245601182e59e1198336cdfa6e17e7dfadab3bf4a7106179a2",
+      "verified_on": "2026-10-09",
+      "note": "Local MySQL integration and public historical industrial measurements; no target-factory data or deployment claim."
+    },
+    {
+      "project_relative_path": "sources/equipment_alerts_manifest_2026-10-09.json",
+      "bytes": 4544,
+      "sha256": "6026fc428d8e9fa87f5cf5761d1a690498b4b95d7f6e22c68d825b80a334c300",
+      "kind": "equipment_warnings_implementation_and_validation",
+      "verified_on": "2026-10-09",
+      "scope": "用户授权本地设备与测点预警；规则条件识别，不声称真实故障根因或现场验收。"
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/screen/ui-references.json",
+      "kind": "automatic_forecasting_screen_reference",
+      "bytes": 3694,
+      "sha256": "41e4e555a3d51996e0a1be37e83c5b5bd1a77cca14f9d9357aa24d6233c02198",
+      "verified_on": "2026-10-10",
+      "scope": "Local authorized implementation and official product references; public historical MySQL data and isolated synthetic tests. No target factory validation, deployment, or confirmed fault diagnosis."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/screen/ui-validation.json",
+      "kind": "automatic_forecasting_screen_implementation_evidence",
+      "bytes": 4825,
+      "sha256": "7920b0b4aa88d176f1744676680df5c30880b2596ef8e4f23caaaf696f537bcd",
+      "verified_on": "2026-10-10",
+      "scope": "Local authorized implementation and official product references; public historical MySQL data and isolated synthetic tests. No target factory validation, deployment, or confirmed fault diagnosis."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/forecasting/mysql-public-results.json",
+      "kind": "automatic_forecasting_screen_implementation_evidence",
+      "bytes": 20847,
+      "sha256": "fb9002b13cecfaac77e60c66973f4e507c6a27e344364f5e9443ce3f3c725ae0",
+      "verified_on": "2026-10-10",
+      "scope": "Local authorized implementation and official product references; public historical MySQL data and isolated synthetic tests. No target factory validation, deployment, or confirmed fault diagnosis."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/forecasting/live-smoke.json",
+      "kind": "automatic_forecasting_screen_implementation_evidence",
+      "bytes": 770,
+      "sha256": "d23aa3e4ccddd5e0330da7dc9180648a8701f07506a4de7ca222f551db64742b",
+      "verified_on": "2026-10-10",
+      "scope": "Local authorized implementation and official product references; public historical MySQL data and isolated synthetic tests. No target factory validation, deployment, or confirmed fault diagnosis."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/forecasting/admin-browser/forecast-admin-browser.json",
+      "kind": "automatic_forecasting_screen_implementation_evidence",
+      "bytes": 1024,
+      "sha256": "ec23e7b3e89190f92e10843cdd304d133512c89069a8596edab5e60f57737540",
+      "verified_on": "2026-10-10",
+      "scope": "Local authorized implementation and official product references; public historical MySQL data and isolated synthetic tests. No target factory validation, deployment, or confirmed fault diagnosis."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/forecasting/validation-summary.json",
+      "kind": "automatic_forecasting_screen_implementation_evidence",
+      "bytes": 14009,
+      "sha256": "3f7f906954d039d22f5c0306f209587c088b418f6991b693b9819a3b38182254",
+      "verified_on": "2026-10-10",
+      "scope": "Local authorized implementation and official product references; public historical MySQL data and isolated synthetic tests. No target factory validation, deployment, or confirmed fault diagnosis."
+    },
+    {
+      "project_relative_path": "docs/自动预测与工业大屏_2026-10-10.md",
+      "kind": "automatic_forecasting_screen_implementation_evidence",
+      "bytes": 6156,
+      "sha256": "fcedd917c333b4415594528c7a1ef5fc25c85f039fa8abc1ee1394d559f54a61",
+      "verified_on": "2026-10-10",
+      "scope": "Authorized local implementation and verification; no target factory performance guarantee."
+    },
+    {
+      "project_relative_path": "docs/自动预测模型与异常判断.md",
+      "kind": "automatic_forecasting_screen_implementation_evidence",
+      "bytes": 6515,
+      "sha256": "6a43705d91f20d74ff0c876c00f69d440f904342cbc07a63861752b77a56f4af",
+      "verified_on": "2026-10-10",
+      "scope": "Local authorized implementation and official product references; public historical MySQL data and isolated synthetic tests. No target factory validation, deployment, or confirmed fault diagnosis."
+    },
+    {
+      "project_relative_path": "docs/自动预测接口.md",
+      "kind": "automatic_forecasting_screen_implementation_evidence",
+      "bytes": 8034,
+      "sha256": "f06e15052df393b904145f2d5771ab33961a1c826536256b39f542fcfbdf9a3c",
+      "verified_on": "2026-10-10",
+      "scope": "Local authorized implementation and official product references; public historical MySQL data and isolated synthetic tests. No target factory validation, deployment, or confirmed fault diagnosis."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/forecasting/mysql-backend-tests.log",
+      "kind": "automatic_forecasting_screen_implementation_evidence",
+      "bytes": 726,
+      "sha256": "9eed251d550d7d47159c85fe741e2d84206e415fc3446634801c73d7ac24b33e",
+      "verified_on": "2026-10-10",
+      "scope": "Authorized local implementation and verification; no target factory performance guarantee."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/forecasting/frontend-build.log",
+      "kind": "automatic_forecasting_screen_implementation_evidence",
+      "bytes": 8316,
+      "sha256": "d422aff04e8e0d959770284eaa88742a86817c4d017998040b8c7ebece590178",
+      "verified_on": "2026-10-10",
+      "scope": "Authorized local implementation and verification; no target factory performance guarantee."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-visual-review/sources-index.json",
+      "kind": "claude_desktop_readonly_visual_review",
+      "bytes": 3606,
+      "sha256": "cb0008eba79f829e3a96635d1c61435502c52bd3beca4629ace922073cc0cb50",
+      "verified_on": "2026-10-10",
+      "scope": "Actual user-authorized Claude Desktop read-only screenshot integration, client review or related bounded validation. Advice retains coverage and evidence limitations; no UI implementation or factory acceptance claim."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-visual-review/verification-summary.json",
+      "kind": "claude_desktop_readonly_visual_review",
+      "bytes": 6669,
+      "sha256": "7b1c8581ddce6c89a1b72ae7baa8e206d29d080d756b440aa99aaf1a9bb0903b",
+      "verified_on": "2026-10-10",
+      "scope": "Earlier local stdio/SDK and four screenshot checks. Actual subsequent client integration and review are recorded separately in client-verification.json; no factory acceptance."
+    },
+    {
+      "project_relative_path": "tools/visual_review/README.md",
+      "kind": "claude_source_review_and_ui_refinement",
+      "bytes": 16137,
+      "sha256": "80d1854c83b643a87662ef4a750ef84a6b11212871c648ae23ae07894113caf5",
+      "verified_on": "2026-10-11",
+      "scope": "Current local screenshot and bounded interaction guide; actual short-client confirmation evidence kept separate from prior records."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-visual-review/claude-client-review-uia.json",
+      "kind": "claude_desktop_readonly_visual_review",
+      "bytes": 25708,
+      "sha256": "7c076154d0b1d668147b49dd76e74e52afc3f7590bf40a785b84e1e21faa395d",
+      "verified_on": "2026-10-10",
+      "scope": "Actual user-authorized Claude Desktop read-only screenshot integration, client review or related bounded validation. Advice retains coverage and evidence limitations; no UI implementation or factory acceptance claim."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-visual-review/Claude界面评审摘要.txt",
+      "kind": "claude_review_ui_refinement_evidence",
+      "bytes": 6777,
+      "sha256": "f1cdba2b08ead010cf4821c1f2a5966d9f5ffb3b8a8bfba65424f3e19f9ea45b",
+      "verified_on": "2026-10-10",
+      "scope": "User-authorized local UI refinement after corrected Claude review; separate initial and final read-only checks. No changed models, main database writes, deployment or target factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-visual-review/client-verification.json",
+      "kind": "claude_desktop_readonly_visual_review",
+      "bytes": 2651,
+      "sha256": "a953758283f1ad0d94622283e718ad5039262f68d8215da0b4e713b863a7f3ab",
+      "verified_on": "2026-10-10",
+      "scope": "Actual user-authorized Claude Desktop read-only screenshot integration, client review or related bounded validation. Advice retains coverage and evidence limitations; no UI implementation or factory acceptance claim."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-visual-review/default-overview-readiness.json",
+      "kind": "claude_desktop_readonly_visual_review",
+      "bytes": 1051,
+      "sha256": "211a74b515b40b67c45207dddf407c2085b6e97be7406559451c8c3ca6718a37",
+      "verified_on": "2026-10-10",
+      "scope": "Actual user-authorized Claude Desktop read-only screenshot integration, client review or related bounded validation. Advice retains coverage and evidence limitations; no UI implementation or factory acceptance claim."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-visual-review/visible-text-verification.json",
+      "kind": "claude_desktop_readonly_visual_review",
+      "bytes": 2957,
+      "sha256": "9495e5954664843cfaf000ea95b44f24642ceef652282865e1abce1277325467",
+      "verified_on": "2026-10-10",
+      "scope": "Actual user-authorized Claude Desktop read-only screenshot integration, client review or related bounded validation. Advice retains coverage and evidence limitations; no UI implementation or factory acceptance claim."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-visual-review/claude-client-errata-uia.json",
+      "kind": "claude_desktop_readonly_visual_review",
+      "bytes": 7858,
+      "sha256": "4e8f75a4a974b0212e2ed75d333acd2c44a9dd47011fe7d3ff9217ff9225b576",
+      "verified_on": "2026-10-10",
+      "scope": "Actual user-authorized Claude Desktop read-only screenshot integration, client review or related bounded validation. Advice retains coverage and evidence limitations; no UI implementation or factory acceptance claim."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-ui-refinement/sources-index.json",
+      "bytes": 12898,
+      "sha256": "57bc73280c81d392f0f5a68f21752b7d65bc55dbfb4be30ace0b3052681dc781",
+      "kind": "claude_review_ui_refinement_evidence",
+      "verified_on": "2026-10-10",
+      "scope": "User-authorized local UI refinement after corrected Claude review; separate initial and final read-only checks. No changed models, main database writes, deployment or target factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-ui-refinement/validation-summary.json",
+      "bytes": 8258,
+      "sha256": "810bddbaa30dd71f10f854b3cf4966f04e82c956f24c59624f36eae0fa6ca955",
+      "kind": "claude_review_ui_refinement_evidence",
+      "verified_on": "2026-10-10",
+      "scope": "User-authorized local UI refinement after corrected Claude review; separate initial and final read-only checks. No changed models, main database writes, deployment or target factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-ui-refinement/verification.json",
+      "bytes": 41397,
+      "sha256": "dc3d5e97377b118d0969f15095ba0313832d593b9ac55d829c095b30074094d9",
+      "kind": "claude_review_ui_refinement_evidence",
+      "verified_on": "2026-10-10",
+      "scope": "User-authorized local UI refinement after corrected Claude review; separate initial and final read-only checks. No changed models, main database writes, deployment or target factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-ui-refinement/helper-checks.json",
+      "bytes": 14160,
+      "sha256": "e83eebde96f3d0a4e621f0cbcc145aa207b76d8243a6d72ea34a2612b69caa59",
+      "kind": "claude_review_ui_refinement_evidence",
+      "verified_on": "2026-10-10",
+      "scope": "User-authorized local UI refinement after corrected Claude review; separate initial and final read-only checks. No changed models, main database writes, deployment or target factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-ui-refinement/forecast-layout-recheck.json",
+      "bytes": 5395,
+      "sha256": "f1c5451224376153c26b3de97b21785fbab07776d37a386469ce1484bee4d627",
+      "kind": "claude_review_ui_refinement_evidence",
+      "verified_on": "2026-10-10",
+      "scope": "User-authorized local UI refinement after corrected Claude review; separate initial and final read-only checks. No changed models, main database writes, deployment or target factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-ui-refinement/plant-config-recheck.json",
+      "bytes": 2282,
+      "sha256": "51c18708e5f712ca57cab8a22cdef8fc5d0fcbe021d1dfa9093ab2f32fc872e5",
+      "kind": "claude_review_ui_refinement_evidence",
+      "verified_on": "2026-10-10",
+      "scope": "User-authorized local UI refinement after corrected Claude review; separate initial and final read-only checks. No changed models, main database writes, deployment or target factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-ui-refinement/build-initial.log",
+      "bytes": 8393,
+      "sha256": "aa126b914448bb1e1fed8b68bc0e55766aee5d8be513e57c83138a3425dc762c",
+      "kind": "claude_review_ui_refinement_evidence",
+      "verified_on": "2026-10-10",
+      "scope": "User-authorized local UI refinement after corrected Claude review; separate initial and final read-only checks. No changed models, main database writes, deployment or target factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-ui-refinement/build-final.log",
+      "bytes": 8393,
+      "sha256": "dbb602d76a40593d92f332c81b4dde6cf4f01e2bdd0f9ab74d228e240609f552",
+      "kind": "claude_review_ui_refinement_evidence",
+      "verified_on": "2026-10-10",
+      "scope": "User-authorized local UI refinement after corrected Claude review; separate initial and final read-only checks. No changed models, main database writes, deployment or target factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/sources-index.json",
+      "bytes": 3130,
+      "sha256": "b3756f1d11de9f74cd202010d4deca9a04c37e4228a43fe98e1654546f508190",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Immutable first uploaded review snapshot; verified UI refinement and separate updated local export."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/upload-verification.json",
+      "bytes": 4339,
+      "sha256": "9e99eb2544084322ce4e13827da9094a3e7bcf2d6142e0f297c456aebcbce448",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Actual bounded source review and independently verified local UI refinement; stage-specific screenshots/builds, no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/client-upload-message-uia.json",
+      "bytes": 1646,
+      "sha256": "d687abfaf811d312f1aaefbd5f28bdf18aeafc5a2da1510571a28c70161de5ae",
+      "kind": "claude_source_review_package_receipt",
+      "verified_on": "2026-10-10",
+      "scope": "Bounded source and screenshot export with actual Claude Desktop upload/extraction receipt; no arbitrary file tool, live sync or factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/client-receipt-streaming-uia.json",
+      "bytes": 736,
+      "sha256": "d43e597104a81244daa3cf47e26c7316865fa70880f0b26a72bed89dc9c74528",
+      "kind": "claude_source_review_package_receipt",
+      "verified_on": "2026-10-10",
+      "scope": "Bounded source and screenshot export with actual Claude Desktop upload/extraction receipt; no arbitrary file tool, live sync or factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/client-code-review-uia.json",
+      "bytes": 40251,
+      "sha256": "f8a8c6c788a3bc030ca0d72e33f2c84afbd85f077c6c5116bd4cc45fb7697a7c",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Actual bounded source review and independently verified local UI refinement; stage-specific screenshots/builds, no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/Claude源码评审与处理摘要.txt",
+      "bytes": 3779,
+      "sha256": "04d5fbb2d5dd21cf4c4647c8f2bd79c6778abf63d9da8c3f86187a9f1b00af78",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Actual bounded source review and independently verified local UI refinement; stage-specific screenshots/builds, no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/refinement/validation-summary.json",
+      "bytes": 25108,
+      "sha256": "8560310351b3d59605057b79d5623da05ce0e2d2c32b4f603d3646232d9ba0b9",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Actual bounded source review and independently verified local UI refinement; stage-specific screenshots/builds, no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/refinement/sources-index.json",
+      "bytes": 21564,
+      "sha256": "14e63a1b1d3f4ae9923dcc3550aa99a22d215b7ca183e024d890670162c86260",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Immutable first uploaded review snapshot; verified UI refinement and separate updated local export."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/refinement/focused-verification.json",
+      "bytes": 42018,
+      "sha256": "4b319b2fc95066e5cdee85dffa40920e6768b194589d705fc23d5ec8b5f2699c",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Actual bounded source review and independently verified local UI refinement; stage-specific screenshots/builds, no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/refinement/origin-final-recheck.json",
+      "bytes": 28364,
+      "sha256": "a0be0c4a9ae3f6b70fd98cf4a43beb3364d31f75ad933b4ac231b16db3546d89",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Actual bounded source review and independently verified local UI refinement; stage-specific screenshots/builds, no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/refinement/task-selection-final.json",
+      "bytes": 1548,
+      "sha256": "9dbaefee7db26101574bf322d418e3c6cc795f99a6028e566d1c83a42c3f5446",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Actual bounded source review and independently verified local UI refinement; stage-specific screenshots/builds, no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/refinement/localized-screen-verification.json",
+      "bytes": 34926,
+      "sha256": "6ada6325dc5ce6f77c967ed1e8f8a573172fee387637ac0fce5fe350ff5ebbb3",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Actual bounded source review and independently verified local UI refinement; stage-specific screenshots/builds, no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/refinement/label-helper-checks.json",
+      "bytes": 16119,
+      "sha256": "2ff2aa6da3eee83e0da66db16be89c92c1999e234b49a9481aea624c630c82c4",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Actual bounded source review and independently verified local UI refinement; stage-specific screenshots/builds, no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/refinement/current-captures.json",
+      "bytes": 19627,
+      "sha256": "d2a733308e006cf08d39758a8c005a270a5df97b465fee4d0ee1cc4d7991138a",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Actual bounded source review and independently verified local UI refinement; stage-specific screenshots/builds, no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/refinement/served-build-diagnosis.json",
+      "bytes": 47605,
+      "sha256": "49cff98914aef66c45227c337f6f8feecf95a6efce018a0a636af66b7422fb42",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Actual bounded source review and independently verified local UI refinement; stage-specific screenshots/builds, no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/refinement/origin-resize-diagnosis.json",
+      "bytes": 18530,
+      "sha256": "502ba1fdad197a0541005bdf1b89d5d122947328b008b3dbe34823fec22c6b00",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Actual bounded source review and independently verified local UI refinement; stage-specific screenshots/builds, no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/review-export.json",
+      "bytes": 1393,
+      "sha256": "b48eb0528eb8ab77384bc17738e69909ae9c2c83c17d5b253f987a9d878c48ec",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Immutable first uploaded review snapshot; verified UI refinement and separate updated local export."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-source-review/refinement/bundle-guard-check.json",
+      "bytes": 313,
+      "sha256": "36ff1812801c2522a5c6f3196aff61ac604c4f0d1f3a48f8e130ea008c22af59",
+      "kind": "claude_source_review_and_ui_refinement",
+      "verified_on": "2026-10-10",
+      "scope": "Immutable first uploaded review snapshot; verified UI refinement and separate updated local export."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-10/claude-interactive-review/sources-index.json",
+      "bytes": 15193,
+      "sha256": "0ef29dcfd52f6ec452a92fe3cf44b55aebe967ceb76865db01e57c750b024012",
+      "kind": "claude_local_interaction_verification",
+      "verified_on": "2026-10-10",
+      "scope": "Bounded local anonymous browser interaction, separate independent tests and actual Claude client evidence; no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-11/claude-session-close-feedback/sources-index.json",
+      "bytes": 4576,
+      "sha256": "ae5dfde9b0b2df6d1475a48b2a561af9c6f4e82de42257f51273917f53aa18b5",
+      "kind": "claude_session_close_feedback_verification",
+      "verified_on": "2026-10-11",
+      "scope": "User and actual client followup, independent recent-close validation and reload evidence; no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-11/claude-mobile-followup/sources-index.json",
+      "bytes": 16494,
+      "sha256": "84a29240707809d4fe38be5ea08a892c8fda3208b87b548adc1a2654bf5ee5ce",
+      "kind": "claude_mobile_followup_and_tool_deadline_verification",
+      "verified_on": "2026-10-11",
+      "scope": "Current mobile UI refinements, independent checks and actual Claude short close receipt. Not field acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-11/sidebar-redesign/sources-index.json",
+      "bytes": 26435,
+      "sha256": "22b86b2ab54db53bfc1d9d473bf28b698c651a9b19e99b349374562d36c5a543",
+      "kind": "desktop_sidebar_redesign_verification",
+      "verified_on": "2026-10-11",
+      "scope": "Desktop sidebar implementation, preserved mobile behavior, independent screenshots and current build evidence. No factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-11/claude-sidebar-review/sources-index.json",
+      "bytes": 2922,
+      "sha256": "d33b138d91953953e69ac54f3a1323c3551fea4014c5890041db5e8a37449866",
+      "kind": "actual_claude_sidebar_review_delivery",
+      "verified_on": "2026-10-11",
+      "scope": "Actual authorized client upload, archive/image opening and free-quota pause; review incomplete, no product change or factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-11/sidebar-review-refinement/sources-index.json",
+      "bytes": 13892,
+      "sha256": "94d575797afdab07d57fdd8f183d66139f21741449b418db01eddd57957dffa4",
+      "kind": "desktop_sidebar_review_refinement",
+      "verified_on": "2026-10-11",
+      "scope": "Three desktop sidebar clarifications after user-provided re-review; separate current-build browser evidence and preserved prior records. No external message, model or database change."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-11/codex-review-after-claude/sources-index.json",
+      "bytes": 13966,
+      "sha256": "847649b9b7cb4e834dbb9b0ae2979654ac06336ba407471f3f70fb51a96433ad",
+      "kind": "read_only_current_review_after_claude_changes",
+      "verified_on": "2026-10-11",
+      "scope": "Fresh anonymous UI captures, bounded controls, API timings and service evidence; no fixes or field acceptance claimed."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-13/project-status/sources-index.json",
+      "bytes": 11749,
+      "sha256": "c4c2511a34e2fde618263c2b50601a84c7a49c05df4412cc3b99449321de67f7",
+      "kind": "current_project_status_and_shutdown",
+      "verified_on": "2026-10-13",
+      "scope": "Current local read-only inspection and verified platform shutdown; no business source or database mutation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-14/platform-preview-start/sources-index.json",
+      "bytes": 2253,
+      "sha256": "cc5c861f8b10f188be097a3a09fc7ac1732b01586395b30e4e33e655d47651c1",
+      "kind": "platform_preview_start",
+      "verified_on": "2026-10-14",
+      "scope": "Local build and current platform preview startup; no source redesign or complete regression claimed."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-14/presentation-brief/最新资料汇总_给ChatGPT对比和做PPT.md",
+      "bytes": 33559,
+      "sha256": "3760f3440cafd634109df17df6bc952924345cf5bd1bbe3192beaf4b5c3f7581",
+      "kind": "current_presentation_summary",
+      "verified_on": "2026-10-14",
+      "scope": "Local Claude summary prioritized by the user for presentation comparison; SHA256 verification is document integrity, not independent experimental validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-14/materials-comparison/sources-index.json",
+      "bytes": 6993,
+      "sha256": "45eb4c2d9744314d05a4f62f955a30845a5dc0603d5d1c7ef66f62ef295fdc4f",
+      "kind": "presentation_materials_comparison",
+      "verified_on": "2026-10-14",
+      "scope": "Read-only source comparison, preserved A-only items, pending user confirmation before PPT creation. No new model or field validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-14/presentation-outline/title-selection-evidence.json",
+      "bytes": 1054,
+      "sha256": "4b59f220babcea419f9afe5018dc8fdaba4c08debeb44d363ba955b96800b2ea",
+      "kind": "historical_user_topic_selection_excerpt",
+      "verified_on": "2026-10-14",
+      "scope": "Verified user-selected English title and proposed 17-page outline. No PPT created, no new industrial/model validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-14/presentation-outline/sources-index.json",
+      "bytes": 1746,
+      "sha256": "5365784252df4ac7cb7a5f0db13c852dfc2fb1561c323c69a3089a1fe0aa684b",
+      "kind": "system_introduction_presentation_outline",
+      "verified_on": "2026-10-14",
+      "scope": "Verified user-selected English title and proposed 17-page outline. No PPT created, no new industrial/model validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-14/teacher-requirements-review/history_teacher_context_excerpt.json",
+      "bytes": 600,
+      "sha256": "55caad34f8f4a90be60213aa38661c8677c98cd1cd5000b763577a38e40c4300",
+      "kind": "historical_teacher_context_excerpt",
+      "verified_on": "2026-10-14",
+      "scope": "Original teacher source verification and bounded user-context excerpt; no new requirements, PPT, model tests or field validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-14/teacher-requirements-review/sources-index.json",
+      "bytes": 2649,
+      "sha256": "d759907563dadf6825c9a88415d1a666f80a4e6dec54f64bbeec4a1ca9275062",
+      "kind": "original_teacher_requirements_review",
+      "verified_on": "2026-10-14",
+      "scope": "Original teacher source verification and bounded user-context excerpt; no new requirements, PPT, model tests or field validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-14/presentation-outline-revision/sources-index.json",
+      "bytes": 3025,
+      "sha256": "f3d07b9d7b6dd770769eb7c009dbbddf1fc687f5a14c06e90e06c0fb1ba8109f",
+      "kind": "teacher_aligned_presentation_outline_revision",
+      "verified_on": "2026-10-14",
+      "scope": "Proposed 18-page outline, verified user title and teacher requirement mapping. No PPT or new model/field validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-15/bilingual-presentation/sources-index.json",
+      "kind": "bilingual_presentation_authoring_evidence",
+      "bytes": 6251,
+      "sha256": "3126a1aba37cc5c1b0a31b26bb8dafe2519a274906f09b775ff3783908db88a0",
+      "verified_on": "2026-10-15",
+      "scope": "2026-10-14 B-based bilingual 18-slide review decks, classroom title, bounded primary research and read-only UI capture. Not new model training or field validation."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-16/detailed-system-report/sources-index.json",
+      "kind": "detailed_bilingual_system_report_sources_and_actual_captures",
+      "bytes": 72117,
+      "sha256": "996c0d8eabf4045a9ced38765e4cffa4d2072758d9e84952465201091598e72f",
+      "verified_on": "2026-10-16",
+      "scope": "Current code, existing data/model evidence, actual anonymous UI captures and official method references; no factory acceptance."
+    },
+    {
+      "project_relative_path": "docs/research/2026-10-19/project-goals-complete/sources-index.json",
+      "kind": "complete_product_goal_memory_provenance",
+      "bytes": 9463,
+      "sha256": "a66c1e88f7bd028856afbd617742b5095dbcbccb2efb560e61227f5dfd99af31",
+      "verified_on": "2026-10-19",
+      "scope": "Bounded project user-message evidence, existing shared decisions and source documents; no external integration or runtime validation."
+    },
+    {
+      "project_relative_path": "sources/articles/articles_manifest.json",
+      "kind": "literature_references",
+      "bytes": 6126,
+      "sha256": "2ec7b8dee41580f0e9b5f0241a4dc1b7e6a304f8d58f02736e4f681e6c0bf020",
+      "verified_on": "2026-12-03",
+      "scope": "Reference PDFs for the course report; main reference Chaveliparambil Jayan, Malykhina & Arseniev (2026, Applied Sciences, PDF pending manual download). Not teacher requirements or factory data."
+    }
+  ],
+  "updated_on": "2026-12-03"
+}

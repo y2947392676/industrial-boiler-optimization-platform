@@ -1,0 +1,32 @@
+{
+  "id": "prediction_workflow",
+  "keywords": ["预测", "模型", "训练", "偏差", "forecast", "predict", "model", "train", "residual", "прогноз", "модел", "обучен", "отклон"],
+  "sources": ["backend/forecasting/models.py", "backend/forecasting/monitor.py", "backend/forecasting/training.py", "backend/assistant/agent/adapters.py", "frontend/src/components/AutoForecastPanel.vue"],
+  "facts": {
+    "pipeline": {
+      "zh": "预测链路为测点观测入库、配置预测任务、后台训练产生模型版本、后台监测检查可用数据、保存预测与偏差事件。训练与监测由独立后台服务负责，打开网页不等于后台已经就绪。",
+      "en": "The forecast pipeline stores point observations, configures a forecast task, trains a model version in the background, monitors available data, then saves forecasts and deviation events. Training and monitoring are separate background services; an open page does not establish their readiness.",
+      "ru": "Цепочка прогноза включает сохранение измерений, настройку задачи, фоновое обучение версии модели, проверку доступных данных и сохранение прогнозов с событиями отклонения. Обучение и мониторинг выполняются отдельными службами; открытая страница не подтверждает их готовность."
+    },
+    "model_evaluation": {
+      "zh": "自动训练按时间划分数据，比较持续值基线、Ridge、ANN，以及加入同一设备其他测点近期变化的 Ridge 候选。学到的模型必须在验证段和校准段都胜过持续值基线才采用，否则沿用基线；其他测点读数缺失时，该次预测退回持续值。预测区间取校准段残差的有限样本分位数。不能把已有算法名称当作当前模型已训练或效果优于基线的证据。",
+      "en": "Automatic training splits data chronologically and compares persistence, Ridge, ANN and a Ridge candidate that adds recent changes of other points on the same asset. A learned model is used only if it beats persistence on both the validation and calibration blocks; a forecast falls back to persistence when another point is missing. Bands use a finite-sample quantile of calibration residuals. An algorithm name alone does not prove a trained model exists or beats the baseline.",
+      "ru": "Обучение делит данные по времени и сравнивает сохранение последнего значения, Ridge, ANN и Ridge с недавними изменениями других точек того же агрегата. Обученная модель применяется, только если она лучше базовой и на проверочном, и на калибровочном участке; без показания другой точки прогноз возвращается к базовому. Полоса задаётся конечновыборочным квантилем остатков. Название алгоритма не подтверждает наличие модели или её превосходство."
+    },
+    "event_meaning": {
+      "zh": "预测偏差预警依据实测与预测的残差、模型阈值及连续偏差配置产生，证据保留样本位置和模型关联。统计偏差不能确定设备故障原因，模型阈值不等于设备安全限值。",
+      "en": "Forecast warnings depend on actual-versus-predicted residuals, model thresholds and consecutive-deviation configuration. Evidence preserves positions and model links. Statistical deviation does not determine an equipment cause, and a model threshold is not an equipment safety limit.",
+      "ru": "Предупреждения прогноза зависят от остатка между измерением и прогнозом, порога модели и настройки последовательных отклонений. Записи сохраняют координаты и связь с моделью. Статистическое отклонение не подтверждает неисправность, а порог модели не является пределом безопасности."
+    },
+    "history_replay": {
+      "zh": "公开历史批量检查与模拟实时接入的历史回放使用不同的时间语义。没有新增观测、任务暂停、模型缺失或配置变化都可能影响更新；具体原因须查询，不能仅凭页面无变化判断。",
+      "en": "Batch review of public history and historical replay that simulates streaming have different time semantics. No new observations, paused tasks, missing models or configuration changes can affect updates. Query records before attributing a stalled display to a cause.",
+      "ru": "Пакетная проверка открытой истории и воспроизведение потока имеют разную временную семантику. На обновление могут влиять отсутствие новых данных, пауза задачи, отсутствие модели или изменение настройки. Причину нужно проверять по записям, а не по неподвижной странице."
+    },
+    "repeat_checks": {
+      "zh": "后台每次检查都会计数。没有新观测时，状态、模型和最新数据位置都相同的连续检查合并为同一条记录：更新检查时间，并在证据的 repeat_count 中累计次数。出现新观测或状态变化时产生新记录。",
+      "en": "Every background check is counted. Without new observations, consecutive checks with the same status, model and latest data position share one record: its check time is updated and evidence repeat_count accumulates. A new observation or a status change starts a new record.",
+      "ru": "Каждая фоновая проверка учитывается. Без новых измерений подряд идущие проверки с тем же статусом, моделью и последней позицией данных объединяются в одну запись: обновляется время проверки, а repeat_count в доказательствах накапливается. Новое измерение или смена статуса создают новую запись."
+    }
+  }
+}

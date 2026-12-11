@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-10-09",
+  "selection": [
+    "zhejiang_boiler_2025"
+  ],
+  "decision": "Reuse unchanged archived CC0 industrial measurements; online publisher metadata and original paper rechecked.",
+  "not_imported": [
+    {
+      "source": "daisy_steamgen_98_003",
+      "reason": "Simulation benchmark, not factory measurements"
+    },
+    {
+      "source": "sustaingym_cogen",
+      "reason": "Operating targets, not confirmed measured consumption; Cogen-specific noncommercial share-alike license"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/raw/zhejiang/xinan_uncompleted_data.csv.zip",
+      "bytes": 5516334,
+      "sha256": "1d71829dab7f57b19a7609909a6fee2c5ef4a58863372b609065d99ada398a20"
+    },
+    {
+      "path": "data/public_ingestion/evidence/figshare_28868849_2026-10-09.json",
+      "bytes": 6117,
+      "sha256": "9853087069f4496df7f919e9899bfd36f51858e4591b3aa6d7eba2c7d4234421"
+    },
+    {
+      "path": "data/public_ingestion/zhejiang_boiler_2025/manifest.json",
+      "bytes": 6682,
+      "sha256": "8bcc086a194e95bc19d89cddc04d02f0b2fb04e1f9259cabe7c112fc9fd60e02"
+    },
+    {
+      "path": "data/public_ingestion/zhejiang_boiler_2025/observations.csv",
+      "bytes": 47228642,
+      "sha256": "93861aa12bc4f0b204f6254d53af583a362bb68751ca9ead4b16b253afb418b2"
+    },
+    {
+      "path": "data/public_ingestion/zhejiang_boiler_2025/quality_report.json",
+      "bytes": 6328,
+      "sha256": "7cae901bfe0a2bc91dec7d0da34c60708d4920c0e0d5b21611653db4987f1a46"
+    },
+    {
+      "path": "data/public_ingestion/prepare_zhejiang.py",
+      "bytes": 12529,
+      "sha256": "f7c63e6b151da46f7f1b826826239621969ea9ee00c96c399aca3e9d7501d837"
+    }
+  ],
+  "source_urls": {
+    "paper": "https://www.nature.com/articles/s41597-025-05096-4",
+    "publisher_api": "https://api.figshare.com/v2/articles/28868849",
+    "download": "https://ndownloader.figshare.com/files/53975393",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

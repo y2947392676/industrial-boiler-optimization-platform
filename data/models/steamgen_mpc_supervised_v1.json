@@ -1,0 +1,309 @@
+{
+ "schema": "steamgen-mpc-supervised-v1",
+ "script_sha256": "b0d1695903718b4be963d40f51f1a2dc2955da02d12eb70938f961a4c89ddde4",
+ "supervisor_sha256": "d1ced273049aaab709dc778446ce2873bece6a08f864c18601b310caa400b0df",
+ "controller_model_from": "data/models/steamgen_mpc_v3.json",
+ "pi_gains": {
+  "kp_p": 0.01,
+  "ti_p": 15.0,
+  "ratio": 1.315912059901781,
+  "kp_o": 0.02,
+  "ti_o": 10.0
+ },
+ "mpc_weights": {
+  "w_o2": 1.2,
+  "w_move": 0.02
+ },
+ "watchdog": {
+  "threshold": 5.245841908944338,
+  "tuning_peak": 3.4972279392962253,
+  "margin": 1.5,
+  "alpha": 0.1,
+  "hold_steps": 5,
+  "calibrated_on": "three tuning plants, tuning scenario, seeds 7-9"
+ },
+ "runs": [
+  {
+   "plant": "refit",
+   "controller": "pi",
+   "mean": {
+    "pressure_rmse_psi": 2.2798,
+    "o2_rmse_pct": 0.5342,
+    "o2_below_min_s": 31.0,
+    "fuel_mean": 0.5481,
+    "input_travel": 5.2358,
+    "objective": 0.6891
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "plant": "refit",
+   "controller": "mpc_data_driven",
+   "mean": {
+    "pressure_rmse_psi": 1.5505,
+    "o2_rmse_pct": 0.4022,
+    "o2_below_min_s": 0.0,
+    "fuel_mean": 0.5446,
+    "input_travel": 9.4049,
+    "objective": 0.1932
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "plant": "refit",
+   "controller": "mpc_supervised",
+   "mean": {
+    "pressure_rmse_psi": 1.5505,
+    "o2_rmse_pct": 0.4022,
+    "o2_below_min_s": 0.0,
+    "fuel_mean": 0.5446,
+    "input_travel": 9.4049,
+    "objective": 0.1932
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ],
+   "fallback_s": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "plant": "slower_stronger",
+   "controller": "pi",
+   "mean": {
+    "pressure_rmse_psi": 2.5083,
+    "o2_rmse_pct": 0.4714,
+    "o2_below_min_s": 28.0,
+    "fuel_mean": 0.532,
+    "input_travel": 6.4567,
+    "objective": 0.6652
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "plant": "slower_stronger",
+   "controller": "mpc_data_driven",
+   "mean": {
+    "pressure_rmse_psi": 5.4992,
+    "o2_rmse_pct": 2.3223,
+    "o2_below_min_s": 859.0,
+    "fuel_mean": 0.5527,
+    "input_travel": 24.5071,
+    "objective": 13.7971
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "plant": "slower_stronger",
+   "controller": "mpc_supervised",
+   "mean": {
+    "pressure_rmse_psi": 2.5243,
+    "o2_rmse_pct": 0.5479,
+    "o2_below_min_s": 35.0,
+    "fuel_mean": 0.532,
+    "input_travel": 7.1368,
+    "objective": 0.7854
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ],
+   "fallback_s": [
+    132.0,
+    123.0,
+    141.0
+   ]
+  },
+  {
+   "plant": "weaker",
+   "controller": "pi",
+   "mean": {
+    "pressure_rmse_psi": 3.0128,
+    "o2_rmse_pct": 1.007,
+    "o2_below_min_s": 89.0,
+    "fuel_mean": 0.5698,
+    "input_travel": 5.3005,
+    "objective": 1.8615
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "plant": "weaker",
+   "controller": "mpc_data_driven",
+   "mean": {
+    "pressure_rmse_psi": 2.3378,
+    "o2_rmse_pct": 0.8174,
+    "o2_below_min_s": 25.0,
+    "fuel_mean": 0.5637,
+    "input_travel": 9.1833,
+    "objective": 0.8695
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "plant": "weaker",
+   "controller": "mpc_supervised",
+   "mean": {
+    "pressure_rmse_psi": 2.3378,
+    "o2_rmse_pct": 0.8174,
+    "o2_below_min_s": 25.0,
+    "fuel_mean": 0.5637,
+    "input_travel": 9.1833,
+    "objective": 0.8695
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ],
+   "fallback_s": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "plant": "delay_only_3",
+   "controller": "pi",
+   "mean": {
+    "pressure_rmse_psi": 4.2554,
+    "o2_rmse_pct": 1.1795,
+    "o2_below_min_s": 124.0,
+    "fuel_mean": 0.5477,
+    "input_travel": 9.0302,
+    "objective": 2.8001
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "plant": "delay_only_3",
+   "controller": "mpc_data_driven",
+   "mean": {
+    "pressure_rmse_psi": 5.5215,
+    "o2_rmse_pct": 2.1135,
+    "o2_below_min_s": 798.0,
+    "fuel_mean": 0.5677,
+    "input_travel": 20.5996,
+    "objective": 12.9097
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "plant": "delay_only_3",
+   "controller": "mpc_supervised",
+   "mean": {
+    "pressure_rmse_psi": 4.2391,
+    "o2_rmse_pct": 1.2152,
+    "o2_below_min_s": 135.0,
+    "fuel_mean": 0.5477,
+    "input_travel": 9.5879,
+    "objective": 2.9559
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ],
+   "fallback_s": [
+    129.0,
+    114.0,
+    132.0
+   ]
+  },
+  {
+   "plant": "stronger_only",
+   "controller": "pi",
+   "mean": {
+    "pressure_rmse_psi": 1.7848,
+    "o2_rmse_pct": 0.3066,
+    "o2_below_min_s": 17.0,
+    "fuel_mean": 0.5289,
+    "input_travel": 5.6537,
+    "objective": 0.3539
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "plant": "stronger_only",
+   "controller": "mpc_data_driven",
+   "mean": {
+    "pressure_rmse_psi": 2.0833,
+    "o2_rmse_pct": 0.6227,
+    "o2_below_min_s": 55.0,
+    "fuel_mean": 0.527,
+    "input_travel": 15.9658,
+    "objective": 0.9565
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "plant": "stronger_only",
+   "controller": "mpc_supervised",
+   "mean": {
+    "pressure_rmse_psi": 2.0744,
+    "o2_rmse_pct": 0.2708,
+    "o2_below_min_s": 0.0,
+    "fuel_mean": 0.5271,
+    "input_travel": 10.1394,
+    "objective": 0.2162
+   },
+   "seeds": [
+    7,
+    8,
+    9
+   ],
+   "fallback_s": [
+    1332.0,
+    1416.0,
+    1410.0
+   ]
+  }
+ ],
+ "duration_s": 107.3,
+ "nature": "Simulation on identified surrogate plants of the public SteamGen benchmark; not plant results."
+}

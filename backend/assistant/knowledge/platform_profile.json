@@ -1,0 +1,27 @@
+{
+  "id": "platform_profile",
+  "keywords": ["系统", "平台", "system", "platform", "систем", "платформ"],
+  "sources": ["frontend/src/App.vue", "frontend/src/navigation.ts", "backend/assistant/agent/registry.py", "backend/operations/permissions.py"],
+  "facts": {
+    "purpose": {
+      "zh": "本平台围绕锅炉运行开展数据查看、预测与异常预警、负荷分配、动态仿真和实验追溯；运维助手负责解释资料并查询证据。",
+      "en": "This boiler operations platform provides data inspection, forecasting and warnings, load allocation, dynamic simulation and experiment records. The operations assistant explains documentation and queries evidence.",
+      "ru": "Платформа для котельной объединяет просмотр данных, прогнозирование и предупреждения, распределение нагрузки, динамическое моделирование и записи экспериментов. Помощник объясняет документацию и запрашивает подтверждающие данные."
+    },
+    "boundaries": {
+      "zh": "平台区分公开历史、历史回放、仿真与现场来源。已有本地数据和仿真能力不代表已连接目标工厂或完成工业验证；实际接入情况须查当前记录。",
+      "en": "The platform distinguishes public history, historical replay, simulation and live sources. Local data and simulation capabilities do not establish a connection to the target factory or industrial validation; connection status requires current records.",
+      "ru": "Платформа различает открытые исторические данные, воспроизведение, моделирование и данные объекта. Локальные данные и расчёты не подтверждают подключение целевого завода или промышленную проверку; состояние подключения нужно проверять по актуальным записям."
+    },
+    "architecture": {
+      "zh": "网页使用 Vue 和 TypeScript，后端使用 Django；数据、预测监测、模型训练、计算任务和助手有各自模块。本机部署可使用 MySQL，隔离演练使用 SQLite。",
+      "en": "The web interface uses Vue and TypeScript with a Django backend. Data, forecast monitoring, model training, calculation jobs and the assistant have separate modules. Local deployments can use MySQL; isolated rehearsals use SQLite.",
+      "ru": "Интерфейс использует Vue и TypeScript, сервер — Django. Данные, мониторинг прогнозов, обучение моделей, расчётные задачи и помощник разделены по модулям. Локальная установка может использовать MySQL, изолированная демонстрация — SQLite."
+    },
+    "assistant_scope": {
+      "zh": "操作员和管理员可向助手提问。助手通过受限工具查询记录，仿真或优化提议须人工确认后提交本地计算，不直接操作设备。语言跟随界面的中文、英语或俄语设置。",
+      "en": "Operators and administrators can ask the assistant questions. It queries records through restricted tools; simulation or optimization proposals need human confirmation before local calculation. It does not operate equipment. Its language follows the Chinese, English or Russian interface setting.",
+      "ru": "Оператор и администратор могут задавать вопросы помощнику. Он читает записи через ограниченные инструменты; предложения моделирования или оптимизации требуют подтверждения человеком перед локальным расчётом. Оборудованием он не управляет. Язык ответа следует настройке интерфейса: китайский, английский или русский."
+    }
+  }
+}

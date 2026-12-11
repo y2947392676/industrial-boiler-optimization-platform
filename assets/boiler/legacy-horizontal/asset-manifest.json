@@ -1,0 +1,100 @@
+{
+  "authoring": "Original geometry generated in Blender by scripts/build_boiler_asset.py; no downloaded mesh or texture.",
+  "reference_scope": "Generic industrial form informed by a user-approved public reference screenshot, no copied manufacturer's asset or branding.",
+  "units": "metres",
+  "gltf_axes": {
+    "up": "+Y",
+    "long_axis": "X",
+    "burner_front": "-X"
+  },
+  "blender_bounds": {
+    "min": [
+      -3.2385001182556152,
+      -1.5350000858306885,
+      0.0
+    ],
+    "max": [
+      2.615000009536743,
+      1.1100000143051147,
+      3.5830001831054688
+    ]
+  },
+  "gltf_bounds": {
+    "min": [
+      -3.2385001182556152,
+      0.0,
+      -1.1100000143051147
+    ],
+    "max": [
+      2.615000009536743,
+      3.5830001831054688,
+      1.5350000858306885
+    ]
+  },
+  "mesh_objects": 361,
+  "gltf_meshes": 51,
+  "gltf_triangles": 70456,
+  "external_textures": 0,
+  "root": "BoilerAssembly",
+  "groups": [
+    "Anchor_Focus",
+    "Anchor_Label",
+    "Burner",
+    "Connection_Feedwater",
+    "Connection_Flue",
+    "Connection_Fuel",
+    "Connection_Steam",
+    "FeedwaterInlet",
+    "FlueOutlet",
+    "FrontServiceDoor",
+    "FuelInlet",
+    "Instruments",
+    "PressureVessel",
+    "SafetyValves",
+    "ServiceAccess",
+    "SteamOutlet",
+    "SupportFrame"
+  ],
+  "gltf_anchors": {
+    "Connection_Steam": [
+      1.54,
+      3.4,
+      -0.04
+    ],
+    "Connection_Fuel": [
+      -1.59,
+      0.64,
+      0.81
+    ],
+    "Connection_Feedwater": [
+      2.34,
+      0.63,
+      1.08
+    ],
+    "Connection_Flue": [
+      2.31,
+      3.12,
+      -0.05
+    ],
+    "Anchor_Label": [
+      0.1,
+      3.78,
+      0
+    ],
+    "Anchor_Focus": [
+      0.1,
+      1.65,
+      0
+    ]
+  },
+  "adjustable_material": "BurnerIndicator",
+  "not_simulated": [
+    "valve opening",
+    "drum water level",
+    "temperature field",
+    "flue gas",
+    "internal combustion",
+    "independent per-boiler pressure"
+  ],
+  "file_bytes": 2281012
+}
