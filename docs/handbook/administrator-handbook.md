@@ -1,6 +1,6 @@
 # Boiler Operation Platform: Administrator Handbook
 
-Version: 2026-10-31 (phase 0). Below, "platform folder" means the folder the platform is installed in (on the development computer it was `D:\Codex\工业锅炉智能优化平台`).
+Version: 2026-10-31 (phase 0). Below, "platform folder" means the folder the platform is installed in.
 
 ## 1. Components
 
@@ -19,8 +19,8 @@ Double-click **`平台运维.cmd`** ("platform operations") in the platform fold
 | Number / argument | Purpose |
 | --- | --- |
 | 1 / status | Shows the status of the web service and each background service, MySQL84, the latest backup and the latest restore drill |
-| 2 / start | Starts the platform (starting MySQL84 first if needed); same as the desktop shortcut "启动锅炉平台" ("Start boiler platform") |
-| 3 / stop | Stops the platform and shuts down MySQL84 properly; same as the desktop shortcut "关闭锅炉平台" ("Stop boiler platform") |
+| 2 / start | Starts the platform (starting MySQL84 first if needed); same as the desktop shortcut "Start boiler platform" |
+| 3 / stop | Stops the platform and shuts down MySQL84 properly; same as the desktop shortcut "Stop boiler platform" |
 | 4 / backup | Makes an online logical backup immediately; MySQL84 must be running |
 | 5 / drill | Rehearses restoring the latest backup on a newly created temporary MySQL instance, without connecting to the production database |
 | 6 / build | Rebuilds the front end (after changing the interface); refresh with Ctrl+F5 when done |
@@ -63,7 +63,7 @@ Adding a Defender exclusion for the data directory is not recommended: the 10-29
 - Back-end tests run only on an isolated SQLite database or on a temporary MySQL instance created automatically by `scripts\verify_mysql.py`. **Never create a test database on the production instance on port 3306**, even if its name contains "test".
 - Browser checks use an isolated preview created by `scripts\verify_agent.py --preview` (separate database, random port, synthetic accounts).
 - After changing a source file of the assistant's knowledge (listed in `backend\assistant\knowledge\loader.py`), review the knowledge material and bump the version with `scripts\update_agent_knowledge.py --write --version <new version> --reviewed-on <date>`; otherwise the assistant refuses to run with `knowledge_source_changed`.
-- After changing `backend\api\engine.py`, `advanced_control.py`, `plant.py`, `predictors.py` or `data.py`, the control validation under "Engineering evidence" becomes stale (it records fingerprints of these files). Rerun `scripts\research\evaluate_advanced_control.py --output-directory docs\research\<date>\... --report-date <date>`, confirm the control results match the previous report, then point the `control` path in `backend\api\engineering_reports.py` to the new report. From 2026-11-13 to 11-23 it stayed stale for exactly this reason (see `docs\research\2026-11-23\system-check\说明.md`).
+- After changing `backend\api\engine.py`, `advanced_control.py`, `plant.py`, `predictors.py` or `data.py`, the control validation under "Engineering evidence" becomes stale (it records fingerprints of these files). Rerun `scripts\research\evaluate_advanced_control.py --output-directory docs\research\<date>\... --report-date <date>`, confirm the control results match the previous report, then point the `control` path in `backend\api\engineering_reports.py` to the new report. From 2026-11-13 to 11-23 it stayed stale for exactly this reason (see the November 23 system-check notes in the local archive).
 - After changing code, run the unified acceptance check `node scripts\verify.cjs --output <folder>` once (isolated database and services, browser checks included) and confirm that every stage passes.
 
 ## 6a. Efficiency curves in the boiler house configuration
@@ -82,7 +82,7 @@ Adding a Defender exclusion for the data directory is not recommended: the 10-29
 
 ## 8. Temporary external sharing
 
-The desktop shortcuts "开启临时网址" ("Open temporary link") and "关闭临时网址" ("Close temporary link") are for temporary remote demonstrations: visitors from outside can only view, not sign in or change anything. The free account allows at most 4 hours per session and 1 GB of traffic per month. This feature should be disabled in a production deployment at a plant.
+The desktop shortcuts "Open temporary link" and "Close temporary link" are for temporary remote demonstrations: visitors from outside can only view, not sign in or change anything. The free account allows at most 4 hours per session and 1 GB of traffic per month. This feature should be disabled in a production deployment at a plant.
 
 ### Plant mode (since 2026-11-08)
 

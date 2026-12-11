@@ -2,7 +2,7 @@
 
 A Django + Vue platform for analysing the operation of multiple boilers. The interface is available in English, Chinese and Russian. It covers data ingestion and replay, a 3D process overview, boiler status and alarms, ANN forecasting, multi-objective optimization, simplified MPC, a knowledge graph and an operations assistant.
 
-![Process overview of the Zhejiang coal-fired boiler](docs/research/2026-12-09/cutaway-3d/v2/zhejiang_boiler_2025-shown.png)
+![English overview of the Zhejiang coal-fired boiler in historical replay](docs/research/2026-12-09/bigscreen/overview-en.png)
 
 ## Running from source
 
@@ -34,6 +34,7 @@ The local address is [http://127.0.0.1:8000/v2/](http://127.0.0.1:8000/v2/). A f
 - [Operator trial tasks](docs/handbook/operator-trial-tasks.md)
 - [Pilot package](docs/handbook/pilot-package.md)
 - [Data sources, processing and licences](data/README.md)
+- [Engineering documentation and reference notes](docs/index.md)
 
 ## Local verification
 
@@ -42,7 +43,7 @@ pnpm --dir frontend exec playwright install chromium
 .\.venv\Scripts\python.exe scripts/verify_system.py
 ```
 
-The verification run uses its own SQLite database and a random loopback port. The [3D interaction and acceptance record](docs/research/2026-12-09/cutaway-3d/说明.md) (Chinese) keeps the interaction results and screenshots from local development.
+The verification run uses its own SQLite database and a random loopback port. The [3D interaction and acceptance record](docs/research/2026-12-09/cutaway-3d/implementation-notes.md) keeps the interaction results and screenshots from local development.
 
 ## Scope of the data and results
 

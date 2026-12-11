@@ -1,6 +1,6 @@
 # Plant Integration Guide
 
-Version: 2026-11-01 (phase 3). For the engineers connecting the platform to a boiler house, and for the plant's IT or automation staff. The commands, scripts and templates used in this guide are all in the project folder and have been verified end to end against local simulated devices (see `docs/research/2026-11-01/phase3/说明.md`). **They have not yet been run at a real plant.**
+Version: 2026-11-01 (phase 3). For the engineers connecting the platform to a boiler house, and for the plant's IT or automation staff. The commands, scripts and templates used in this guide are all in the project folder and have been verified end to end against local simulated devices (see the November 1 gateway validation notes in the local archive). **They have not yet been run at a real plant.**
 
 ## 1. Overall approach: read-only, bypass, shadow operation first
 
@@ -93,7 +93,7 @@ Add the following to the `opcua` section of `gateway.json` (fill in the actual p
 
 ## 5. Data volume and performance (load test results)
 
-See section 3 of `docs/research/2026-11-01/phase3/说明.md`. On a temporary MySQL instance with 300 points sampled every 5 seconds, write throughput and query latency were measured, and the daily and yearly data volumes were projected from them. Keeping more than a year of raw data needs summary tables and a retention policy, or a switch to a time-series database; that is a decision for the person in charge.
+See section 3 of the November 1 gateway validation notes in the local archive. On a temporary MySQL instance with 300 points sampled every 5 seconds, write throughput and query latency were measured, and the daily and yearly data volumes were projected from them. Keeping more than a year of raw data needs summary tables and a retention policy, or a switch to a time-series database; that is a decision for the person in charge.
 
 ## 6. Shadow operation pilot plan (4 weeks)
 
