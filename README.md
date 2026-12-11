@@ -25,12 +25,14 @@ Before the first full run of the models and checks, restore the SteamGen simulat
 
 If the DaISy website is temporarily unreachable, put saved copies of `steamgen.dat.gz` and `steamgen.txt` into `data/raw/steamgen/`, then run `scripts/prepare_public_data.py --offline --restore` to verify them and generate the processed files.
 
-The local address is [http://127.0.0.1:8000/v2/](http://127.0.0.1:8000/v2/). A fresh installation uses SQLite by default; create an administrator when the page asks for one. The CSV files, manifests and preparation scripts for the three public historical data sources are in [data/public_ingestion](data/public_ingestion). MySQL installation, data ingestion and day-to-day operation are described in the handbooks below (written in Chinese):
+The local address is [http://127.0.0.1:8000/v2/](http://127.0.0.1:8000/v2/). A fresh installation uses SQLite by default; create an administrator when the page asks for one. The CSV files, manifests and preparation scripts for the three public historical data sources are in [data/public_ingestion](data/public_ingestion). MySQL installation, data ingestion and day-to-day operation are described in the handbooks below (the Chinese originals are kept next to them in [docs/handbook](docs/handbook)):
 
-- [Installation guide](docs/handbook/安装手册.md)
-- [Operator handbook](docs/handbook/操作员手册.md)
-- [Administrator handbook](docs/handbook/管理员手册.md)
-- [Plant integration guide](docs/handbook/工厂接入指南.md)
+- [Installation guide](docs/handbook/installation-guide.md)
+- [Operator handbook](docs/handbook/operator-handbook.md)
+- [Administrator handbook](docs/handbook/administrator-handbook.md)
+- [Plant integration guide](docs/handbook/plant-integration-guide.md) and [tag mapping template](docs/handbook/tag-mapping-template.csv)
+- [Operator trial tasks](docs/handbook/operator-trial-tasks.md)
+- [Pilot package](docs/handbook/pilot-package.md)
 - [Data sources, processing and licences](data/README.md)
 
 ## Local verification

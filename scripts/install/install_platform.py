@@ -167,7 +167,7 @@ def main():
             except subprocess.TimeoutExpired:
                 web.kill()
     print('\nNext: create the first administrator with\n  .venv\\Scripts\\python.exe backend\\manage.py createsuperuser\n'
-          'then start the platform with 平台运维.cmd start (see docs/handbook/安装手册.md).')
+          'then start the platform with 平台运维.cmd start (see docs/handbook/installation-guide.md).')
     return finish(target, report, started, 0 if all(s['ok'] for s in report['steps']) else 1)
 
 
