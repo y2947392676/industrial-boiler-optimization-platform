@@ -1,6 +1,6 @@
 # Pilot Package (one-page summary for teachers or a plant)
 
-Version: 2026-11-08. Chinese original: [试点材料包.md](试点材料包.md).
+Version: 2026-11-08.
 
 ## What the platform is
 

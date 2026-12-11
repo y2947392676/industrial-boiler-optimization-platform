@@ -1,6 +1,6 @@
 # Boiler Operation Platform: Installation Guide (new computer)
 
-Version: 2026-11-08. For installing the platform from scratch on a Windows computer at the plant. Day-to-day operation is covered in the [Administrator handbook](administrator-handbook.md); connecting site measurement points is covered in the [Plant integration guide](plant-integration-guide.md). Chinese original: [安装手册.md](安装手册.md).
+Version: 2026-11-08. For installing the platform from scratch on a Windows computer at the plant. Day-to-day operation is covered in the [Administrator handbook](administrator-handbook.md); connecting site measurement points is covered in the [Plant integration guide](plant-integration-guide.md).
 
 ## 1. What you need
 

@@ -1,6 +1,6 @@
 # Boiler Operation Platform: Administrator Handbook
 
-Version: 2026-10-31 (phase 0). Below, "platform folder" means the folder the platform is installed in (on the development computer it was `D:\Codex\工业锅炉智能优化平台`). Chinese original: [管理员手册.md](管理员手册.md).
+Version: 2026-10-31 (phase 0). Below, "platform folder" means the folder the platform is installed in (on the development computer it was `D:\Codex\工业锅炉智能优化平台`).
 
 ## 1. Components
 

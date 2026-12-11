@@ -1,6 +1,6 @@
 # Plant Integration Guide
 
-Version: 2026-11-01 (phase 3). For the engineers connecting the platform to a boiler house, and for the plant's IT or automation staff. The commands, scripts and templates used in this guide are all in the project folder and have been verified end to end against local simulated devices (see `docs/research/2026-11-01/phase3/说明.md`). **They have not yet been run at a real plant.** Chinese original: [工厂接入指南.md](工厂接入指南.md).
+Version: 2026-11-01 (phase 3). For the engineers connecting the platform to a boiler house, and for the plant's IT or automation staff. The commands, scripts and templates used in this guide are all in the project folder and have been verified end to end against local simulated devices (see `docs/research/2026-11-01/phase3/说明.md`). **They have not yet been run at a real plant.**
 
 ## 1. Overall approach: read-only, bypass, shadow operation first
 
@@ -15,7 +15,7 @@ DCS / PLC / OPC UA server ──(read-only)──> acquisition gateway ──HTT
 
 ## 2. Preparing the tag mapping table
 
-Template: [`docs/handbook/tag-mapping-template.csv`](tag-mapping-template.csv) (UTF-8; Chinese version: [测点映射模板.csv](测点映射模板.csv)). One row per measurement point:
+Template: [`docs/handbook/tag-mapping-template.csv`](tag-mapping-template.csv) (UTF-8). One row per measurement point:
 
 | Column | Meaning | Example |
 | --- | --- | --- |

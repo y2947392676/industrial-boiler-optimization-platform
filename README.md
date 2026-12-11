@@ -25,7 +25,7 @@ Before the first full run of the models and checks, restore the SteamGen simulat
 
 If the DaISy website is temporarily unreachable, put saved copies of `steamgen.dat.gz` and `steamgen.txt` into `data/raw/steamgen/`, then run `scripts/prepare_public_data.py --offline --restore` to verify them and generate the processed files.
 
-The local address is [http://127.0.0.1:8000/v2/](http://127.0.0.1:8000/v2/). A fresh installation uses SQLite by default; create an administrator when the page asks for one. The CSV files, manifests and preparation scripts for the three public historical data sources are in [data/public_ingestion](data/public_ingestion). MySQL installation, data ingestion and day-to-day operation are described in the handbooks below (the Chinese originals are kept next to them in [docs/handbook](docs/handbook)):
+The local address is [http://127.0.0.1:8000/v2/](http://127.0.0.1:8000/v2/). A fresh installation uses SQLite by default; create an administrator when the page asks for one. The CSV files, manifests and preparation scripts for the three public historical data sources are in [data/public_ingestion](data/public_ingestion). MySQL installation, data ingestion and day-to-day operation are described in the handbooks below:
 
 - [Installation guide](docs/handbook/installation-guide.md)
 - [Operator handbook](docs/handbook/operator-handbook.md)

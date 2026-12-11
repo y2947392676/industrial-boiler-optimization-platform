@@ -1,6 +1,6 @@
 # Boiler Operation Platform: Operator Handbook
 
-Version: 2026-11-25 (trends and forecast page reorganised: demand forecast and model comparison added; efficiency calculation moved to the equipment page). Applies to the new interface at http://127.0.0.1:8000/ (the old address /v2/ still works). The old interface remains at http://127.0.0.1:8000/legacy/ and can also be opened from "Old interface" at the bottom of the left navigation; editing site information, the audit log, simulation playback and forecast task management are for now only available in the old interface. Chinese original: [操作员手册.md](操作员手册.md).
+Version: 2026-11-25 (trends and forecast page reorganised: demand forecast and model comparison added; efficiency calculation moved to the equipment page). Applies to the new interface at http://127.0.0.1:8000/ (the old address /v2/ still works). The old interface remains at http://127.0.0.1:8000/legacy/ and can also be opened from "Old interface" at the bottom of the left navigation; editing site information, the audit log, simulation playback and forecast task management are for now only available in the old interface.
 
 ## 1. What the platform can and cannot do
 

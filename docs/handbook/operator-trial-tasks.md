@@ -1,6 +1,6 @@
 # Operator Trial Tasks (3–5 people, about 30 minutes each)
 
-Version: 2026-11-08. Purpose: before real operators are available, ask classmates or teachers to try the platform from an operator's point of view, note where they get confused or stuck, and improve the interface accordingly. **Trials take place only in the offline rehearsal environment and never touch the production database.** Chinese original: [操作员试用任务.md](操作员试用任务.md).
+Version: 2026-11-08. Purpose: before real operators are available, ask classmates or teachers to try the platform from an operator's point of view, note where they get confused or stuck, and improve the interface accordingly. **Trials take place only in the offline rehearsal environment and never touch the production database.**
 
 ## 1. Preparation
 
